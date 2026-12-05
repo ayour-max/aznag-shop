@@ -129,7 +129,7 @@ function render(){
  const list=products.filter(p=>currentFilter==="Tous"||p.category===currentFilter);
  document.getElementById("products").innerHTML=list.map(p=>`
  <article class="card">
-  <div class="photo">👗<span>${p.category}</span></div>
+  <div class="photo">🥼<span>${p.category}</span></div>
   <div class="info">
    <h3>${p.name}</h3>
    <div class="price">${p.price} DH</div>
