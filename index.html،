@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZNAG SHOP | Mode Marocaine</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#faf8f4;color:#29251f}
+header{background:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#a17b48}
+button{cursor:pointer;border:0;font:inherit}
+.cartbtn{background:#29251f;color:white;padding:11px 16px;border-radius:30px}
+.hero{background:#29251f;color:#fff;padding:55px 7%;text-align:center}
+.hero small{color:#d9bd91;letter-spacing:3px}
+.hero h1{font-size:clamp(32px,7vw,58px);margin:18px 0}
+.hero p{color:#ddd;line-height:1.8}
+.hero a{display:inline-block;margin-top:22px;background:#c6a16d;color:#211b13;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold}
+main{padding:35px 5%;max-width:1200px;margin:auto}
+.sectiontitle{text-align:center;margin-bottom:25px}
+.sectiontitle h2{font-size:28px;margin-bottom:8px}
+.sectiontitle p{color:#777}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
+.filters button{padding:10px 18px;border-radius:25px;background:#eee;color:#333}
+.filters button.active{background:#29251f;color:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 15px #00000008}
+.photo{height:190px;background:linear-gradient(145deg,#e8dfd0,#c9b69b);display:flex;align-items:center;justify-content:center;font-size:65px;position:relative}
+.photo span{position:absolute;bottom:12px;left:12px;font-size:11px;background:#ffffffd9;padding:6px 9px;border-radius:20px}
+.info{padding:14px}
+.info h3{font-size:16px;margin-bottom:8px}
+.price{font-weight:bold;color:#9b713b;font-size:18px;margin-bottom:12px}
+.info button{width:100%;padding:11px;background:#29251f;color:white;border-radius:8px}
+footer{text-align:center;padding:30px;background:#29251f;color:#ddd;margin-top:35px;line-height:2}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:#fff;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:24px}
+.modal h2{margin-bottom:18px}
+.close{float:right;background:#eee;border-radius:50%;width:32px;height:32px}
+label{display:block;margin:13px 0 6px;font-size:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;background:white;font:inherit}
+.primary{width:100%;background:#287c48;color:white;padding:15px;border-radius:10px;margin-top:18px;font-weight:bold}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.cartline button{background:#eee;padding:5px 9px;border-radius:6px}
+.total{font-size:20px;font-weight:bold;text-align:right;margin-top:18px}
+.empty{text-align:center;color:#777;padding:20px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.photo{height:250px}.overlay{align-items:center}.modal{border-radius:20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AZNAG <span>SHOP</span></div>
+  <button class="cartbtn" onclick="openCart()">🛍️ Panier <b id="count">0</b></button>
+</header>
+
+<section class="hero">
+  <small>COLLECTION MAROCAINE</small>
+  <h1>Élégance au quotidien</h1>
+  <p>Découvrez notre collection de vêtements<br>avec style, confort et élégance.</p>
+  <a href="#catalogue">DÉCOUVRIR LA COLLECTION</a>
+</section>
+
+<main id="catalogue">
+  <div class="sectiontitle">
+    <h2>Notre Collection</h2>
+    <p>Choisissez votre modèle préféré</p>
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="filter('Tous',this)">Tous</button>
+    <button onclick="filter('Ensemble',this)">Ensembles</button>
+    <button onclick="filter('Jupe',this)">Jupes</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</main>
+
+<footer>
+  <b>AZNAG SHOP</b><br>
+  Mode marocaine • Livraison au Maroc<br>
+  Commande facile sur WhatsApp
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" onclick="closeCart()">✕</button>
+    <h2>Votre panier</h2>
+    <div id="cartitems"></div>
+    <div class="total" id="total">Total : 0 DH</div>
+
+    <div id="checkout">
+      <label>Nom complet</label>
+      <input id="customer" placeholder="Votre nom">
+
+      <label>Téléphone</label>
+      <input id="phone" type="tel" placeholder="06XXXXXXXX">
+
+      <label>Ville</label>
+      <input id="city" placeholder="Votre ville">
+
+      <label>Adresse de livraison</label>
+      <textarea id="address" placeholder="Adresse complète"></textarea>
+
+      <button class="primary" onclick="sendOrder()">Commander sur WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Remplace ce numéro par ton numéro WhatsApp
+const WHATSAPP = "2126XXXXXXXX";
+
+const products = [
+ {id:1,name:"Ensemble MASILYA",category:"Ensemble",price:250,colors:["Sable","Noir","Bordeaux","Kaki"],sizes:["S","M","L","XL","XXL","XXXL"]},
+ {id:2,name:"JUPE YARA",category:"Jupe",price:200,colors:["Noir","Beige","Marron"],sizes:["S","M","L","XL","XXL"]},
+ {id:3,name:"Ensemble ATENA",category:"Ensemble",price:300,colors:["Bordeaux","Noir","Beige"],sizes:["S","M","L","XL","XXL"]},
+ {id:4,name:"Ensemble YARA",category:"Ensemble",price:300,colors:["Beige","Noir","Marron"],sizes:["S","M","L","XL","XXL"]}
+];
+
+let cart=[];
+let currentFilter="Tous";
+
+function render(){
+ const list=products.filter(p=>currentFilter==="Tous"||p.category===currentFilter);
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <article class="card">
+  <div class="photo">👗<span>${p.category}</span></div>
+  <div class="info">
+   <h3>${p.name}</h3>
+   <div class="price">${p.price} DH</div>
+   <button onclick="choose(${p.id})">Choisir</button>
+  </div>
+ </article>`).join("");
+}
+
+function filter(category,btn){
+ currentFilter=category;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+
+function choose(id){
+ const p=products.find(x=>x.id===id);
+ const color=prompt("Choisissez la couleur :\n"+p.colors.join(", "));
+ if(!color)return;
+ const size=prompt("Choisissez la taille :\n"+p.sizes.join(", "));
+ if(!size)return;
+ const qty=parseInt(prompt("Quantité :", "1"));
+ if(!qty||qty<1)return;
+ cart.push({id:p.id,name:p.name,price:p.price,color,size,qty});
+ updateCart();
+ alert("Produit ajouté au panier !");
+}
+
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartitems").innerHTML=cart.length?cart.map((x,i)=>`
+ <div class="cartline">
+ <div>${x.name}<br><small>${x.color} / ${x.size} × ${x.qty}</small><br>${x.price*x.qty} DH</div>
+ <button onclick="removeItem(${i})">✕</button>
+ </div>`).join(""):'<div class="empty">Votre panier est vide</div>';
+ document.getElementById("total").textContent="Total : "+cart.reduce((s,x)=>s+x.price*x.qty,0)+" DH";
+}
+
+function removeItem(i){cart.splice(i,1);updateCart()}
+
+function openCart(){
+ updateCart();
+ document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+
+function sendOrder(){
+ if(!cart.length){alert("Votre panier est vide");return}
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const city=document.getElementById("city").value.trim();
+ const address=document.getElementById("address").value.trim();
+ if(!name||!phone||!city||!address){alert("Veuillez remplir tous les champs");return}
+ const items=cart.map(x=>`- ${x.name} | ${x.color} | ${x.size} | Qté ${x.qty} | ${x.price*x.qty} DH`).join("\n");
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const msg=`Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
+ if(WHATSAPP.includes("X")){alert("Remplace le numéro WhatsApp dans le code avant de commander.");return}
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+render();
+updateCart();
+</script>
+</body>
+</html>
