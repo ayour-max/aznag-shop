@@ -394,18 +394,59 @@ body.rtl .photo span {
 }
 .info button:hover { background: white; }
 
-/* FOOTER */
+/* FOOTER & POLICIES */
 footer {
   text-align: center;
-  padding: 32px 20px;
+  padding: 36px 5% 32px;
   background: #050505;
   color: #D4E0E1;
   border-top: 1px solid #12383c;
   margin-top: 35px;
-  line-height: 2;
+  line-height: 1.8;
 }
 footer b { color: var(--cyan); letter-spacing: 2px; }
 body.rtl footer b { letter-spacing: 0; }
+.footer-grid {
+  max-width: 1100px;
+  margin: 22px auto 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+body.rtl .footer-grid { text-align: right; }
+.policy-box {
+  background: #0d1314;
+  border: 1px solid #20373a;
+  border-radius: 14px;
+  padding: 16px;
+}
+.policy-box h4 {
+  color: var(--cyan);
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.policy-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #C7D6D8;
+}
+.policy-box li::before {
+  content: "• ";
+  color: var(--cyan);
+  font-weight: 900;
+}
+.footer-bottom {
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid #14272a;
+  max-width: 1100px;
+  margin: auto;
+}
 
 /* CART MODAL */
 .overlay {
@@ -685,7 +726,7 @@ body.rtl .total { text-align: left; }
 
     <div class="drawer-section address-card">
       <span class="drawer-label" id="addressLabel">Adresse de la boutique</span>
-      <p id="shopAddressText">Boutique AZNAG SHOP, Ouisselsate, Maroc — Livraison partout au Maroc.</p>
+      <p id="shopAddressText">Boutique AZNAG SHOP, Ouisselsate, Maroc — Livraison dans toutes les villes du Maroc.</p>
       <a class="map-btn" id="mapLinkBtn" href="https://www.google.com/maps/search/?api=1&query=Ouisselsate+Morocco" target="_blank" rel="noopener noreferrer">
         📍 Voir sur Maps
       </a>
@@ -717,8 +758,20 @@ body.rtl .total { text-align: left; }
 
 <footer>
   <b>AZNAG SHOP</b><br>
-  <span id="footerLine1">Mode marocaine • Livraison au Maroc</span><br>
-  <span id="footerLine2">Commande facile sur WhatsApp</span>
+  <span id="footerLine1">Mode marocaine • Livraison dans toutes les villes du Maroc</span>
+
+  <div class="footer-grid">
+    <div class="policy-box">
+      <h4 id="polDeliveryTitle">🚚 Livraison & Inspection</h4>
+      <ul id="polDeliveryList"></ul>
+    </div>
+    <div class="policy-box">
+      <h4 id="polTermsTitle">📜 Politique, Échange & Remboursement</h4>
+      <ul id="polTermsList"></ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom" id="footerBottom"></div>
 </footer>
 
 <div class="overlay" id="overlay">
@@ -796,7 +849,7 @@ const UI_TEXT = {
     langLabel: "Langue / اللغة",
     socialLabel: "Réseaux sociaux",
     addressLabel: "Adresse de la boutique",
-    shopAddress: "Boutique AZNAG SHOP, Ouisselsate, Maroc — Livraison partout au Maroc.",
+    shopAddress: "Boutique AZNAG SHOP, Ouisselsate, Maroc — Livraison dans toutes les villes du Maroc.",
     mapBtn: "📍 Voir sur Maps",
     heroTag: "AZNAG SHOP • COLLECTION MAROCAINE",
     heroTitle: "Élégance au quotidien",
@@ -808,8 +861,19 @@ const UI_TEXT = {
     filterEnsemble: "Ensembles",
     filterJupe: "Jupes",
     chooseBtn: "Choisir",
-    footer1: "Mode marocaine • Livraison au Maroc",
-    footer2: "Commande facile sur WhatsApp",
+    footer1: "Mode marocaine • Livraison dans toutes les villes du Maroc",
+    polDeliveryTitle: "🚚 Livraison dans tout le Maroc",
+    polDeliveryItems: [
+      "Livraison disponible vers toutes les villes et régions du Maroc.",
+      "Vous pouvez ouvrir le colis et vérifier la qualité de la pièce lors de la réception."
+    ],
+    polTermsTitle: "📜 Politique, Échange & Remboursement",
+    polTermsItems: [
+      "Nous ne sommes pas responsables en cas de changement d'avis sur la couleur après commande ; si vous souhaitez l'échanger, les frais de livraison sont à votre charge.",
+      "Le remboursement n'est effectué qu'après réception de la pièce par nos soins, avec déduction de 35 DH correspondant à la livraison de la première commande, et les frais de retour de la pièce restent à la charge du client.",
+      "Remises automatiques : -25 DH/pièce dès 2 pièces et tarif gros 120 DH/pièce dès 10 pièces."
+    ],
+    footerBottom: "© AZNAG SHOP — Tous droits réservés • Livraison dans toutes les villes du Maroc",
     cartTitle: "Votre panier",
     emptyCart: "Votre panier est vide",
     totalPrefix: "Total : ",
@@ -839,7 +903,7 @@ const UI_TEXT = {
     langLabel: "اللغة / Langue",
     socialLabel: "وسائل التواصل الاجتماعي",
     addressLabel: "عنوان المحل",
-    shopAddress: "محل AZNAG SHOP، الوسلاتية، المغرب — توصيل إلى جميع المدن المغربية.",
+    shopAddress: "محل AZNAG SHOP، الوسلاتية، المغرب — التوصيل متوفر لجميع المدن المغربية.",
     mapBtn: "📍 عرض على الخريطة",
     heroTag: "AZNAG SHOP • تشكيلة مغربية",
     heroTitle: "أناقة كل يوم",
@@ -851,8 +915,19 @@ const UI_TEXT = {
     filterEnsemble: "أطقم",
     filterJupe: "تنانير",
     chooseBtn: "اختيار",
-    footer1: "أزياء مغربية • توصيل لجميع مدن المغرب",
-    footer2: "طلب سهل ومباشر عبر واتساب",
+    footer1: "أزياء مغربية • التوصيل متوفر لجميع المدن المغربية",
+    polDeliveryTitle: "🚚 التوصيل لجميع المدن المغربية",
+    polDeliveryItems: [
+      "نوفر التوصيل إلى جميع المدن المغربية.",
+      "يمكن للزبون فتح الطلب ومعاينة الجودة عند الاستلام."
+    ],
+    polTermsTitle: "📜 السياسة والشروط",
+    polTermsItems: [
+      "لا نتحمّل المسؤولية عند طلب لون ثم الرغبة في تغييره بعد ذلك؛ وإذا أراد الزبون تبديله فتكون مصاريف الشحن على حسابه.",
+      "في حالة استرجاع النقود، لا يتوصل الزبون بمبلغه إلا بعد أن تصلنا القطعة، ويُقتطع منه 35 درهم مقابل توصيل الطلب الأول، كما يتحمّل الزبون مصاريف إرجاع القطعة.",
+      "تخفيض -25 درهم للقطعة ابتداءً من قطعتين وثمن الجملة 120 درهم من 10 قطع يُحتسب تلقائياً."
+    ],
+    footerBottom: "© AZNAG SHOP — جميع الحقوق محفوظة • التوصيل لجميع المدن المغربية",
     cartTitle: "سلة المشتريات",
     emptyCart: "السلة فارغة حالياً",
     totalPrefix: "المجموع : ",
@@ -925,6 +1000,20 @@ function handleBackdropClick(e) {
   }
 }
 
+function renderPolicyLists(tr) {
+  document.getElementById("polDeliveryTitle").textContent = tr.polDeliveryTitle;
+  document.getElementById("polDeliveryList").innerHTML = tr.polDeliveryItems
+    .map(item => `<li>${item}</li>`)
+    .join("");
+
+  document.getElementById("polTermsTitle").textContent = tr.polTermsTitle;
+  document.getElementById("polTermsList").innerHTML = tr.polTermsItems
+    .map(item => `<li>${item}</li>`)
+    .join("");
+
+  document.getElementById("footerBottom").textContent = tr.footerBottom;
+}
+
 function setLanguage(lang) {
   currentLang = lang === "ar" ? "ar" : "fr";
   document.documentElement.lang = currentLang;
@@ -955,7 +1044,7 @@ function setLanguage(lang) {
   document.getElementById("filterJupe").textContent = tr.filterJupe;
 
   document.getElementById("footerLine1").textContent = tr.footer1;
-  document.getElementById("footerLine2").textContent = tr.footer2;
+  renderPolicyLists(tr);
 
   document.getElementById("cartModalTitle").textContent = tr.cartTitle;
   document.getElementById("lblName").textContent = tr.lblName;
@@ -1210,6 +1299,7 @@ function sendOrder() {
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
+renderPolicyLists(t());
 render();
 updateCart();
 </script>
