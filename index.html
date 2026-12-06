@@ -979,4 +979,248 @@ function setLanguage(lang) {
   document.getElementById("lblColor").textContent = tr.lblColor;
   document.getElementById("lblSize").textContent = tr.lblSize;
   document.getElementById("lblQty").textContent = tr.lblQty;
-  document.getElementById("addToCartBtn").textContent
+  document.getElementById("addToCartBtn").textContent = tr.addToCart;
+
+  render();
+  updateCart();
+  updatePickerPricing();
+}
+
+function getUnitPrice(basePrice, qty) {
+  if (qty >= WHOLESALE_MIN_QTY) {
+    return WHOLESALE_PRICE;
+  }
+  if (qty >= 2) {
+    return Math.max(0, basePrice - MULTI_DISCOUNT);
+  }
+  return basePrice;
+}
+
+function getTierLabel(basePrice, qty) {
+  const tr = t();
+  if (qty >= WHOLESALE_MIN_QTY) {
+    return tr.tierWholesale(WHOLESALE_PRICE);
+  }
+  if (qty >= 2) {
+    return tr.tierDiscount(MULTI_DISCOUNT, getUnitPrice(basePrice, qty));
+  }
+  return tr.tierBase(MULTI_DISCOUNT, WHOLESALE_PRICE);
+}
+
+function render() {
+  const tr = t();
+  const list = products.filter(p => currentFilter === "Tous" || p.category === currentFilter);
+  document.getElementById("products").innerHTML = list.map(p => `
+    <article class="card">
+      <div class="photo">${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;background:#080B0C;">` : "👗"}<span>${p.category}</span></div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <div class="price">${p.price} DH</div>
+        <button type="button" onclick="choose(${p.id})">${tr.chooseBtn}</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function filter(category, btn) {
+  currentFilter = category;
+  document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function updatePickerPricing() {
+  if (!selectedProduct) return;
+  const tr = t();
+  const unitPrice = getUnitPrice(selectedProduct.price, selectedQty);
+  const lineTotal = unitPrice * selectedQty;
+
+  document.getElementById("pickerPrice").textContent = unitPrice + " DH";
+  document.getElementById("pickerPromoNote").textContent = getTierLabel(selectedProduct.price, selectedQty);
+  document.getElementById("pickerSubtotal").textContent = `${tr.subtotalPrefix}${lineTotal} DH`;
+}
+
+function choose(id) {
+  selectedProduct = products.find(x => x.id === id);
+  if (!selectedProduct) return;
+
+  selectedColor = selectedProduct.colors[0] || "";
+  selectedSize = selectedProduct.sizes[0] || "";
+  selectedQty = 1;
+
+  galleryImages = (selectedProduct.images && selectedProduct.images.length)
+    ? selectedProduct.images
+    : (selectedProduct.image ? [selectedProduct.image] : []);
+  galleryIndex = 0;
+
+  document.getElementById("pickerTitle").textContent = selectedProduct.name;
+  document.getElementById("pickerQty").textContent = selectedQty;
+  updatePickerPricing();
+
+  renderGallery();
+
+  document.getElementById("colorChips").innerHTML = selectedProduct.colors.map(c =>
+    `<button type="button" class="chip ${c === selectedColor ? "active" : ""}" onclick="selectColor('${c}', this)">${c}</button>`
+  ).join("");
+
+  document.getElementById("sizeChips").innerHTML = selectedProduct.sizes.map(s =>
+    `<button type="button" class="chip ${s === selectedSize ? "active" : ""}" onclick="selectSize('${s}', this)">${s}</button>`
+  ).join("");
+
+  document.getElementById("pickerOverlay").classList.add("show");
+}
+
+function renderGallery() {
+  const wrap = document.getElementById("galleryWrap");
+  const thumbs = document.getElementById("pickerThumbs");
+  const mainImg = document.getElementById("pickerMainImg");
+  const prevBtn = document.getElementById("galPrev");
+  const nextBtn = document.getElementById("galNext");
+
+  if (!galleryImages.length) {
+    wrap.style.display = "none";
+    thumbs.style.display = "none";
+    return;
+  }
+
+  wrap.style.display = "flex";
+  mainImg.src = galleryImages[galleryIndex];
+  mainImg.alt = selectedProduct.name;
+
+  const hasMultiple = galleryImages.length > 1;
+  prevBtn.style.display = hasMultiple ? "block" : "none";
+  nextBtn.style.display = hasMultiple ? "block" : "none";
+  thumbs.style.display = hasMultiple ? "flex" : "none";
+
+  thumbs.innerHTML = hasMultiple ? galleryImages.map((src, idx) =>
+    `<img src="${src}" class="thumb ${idx === galleryIndex ? "active" : ""}" onclick="setPhoto(${idx})">`
+  ).join("") : "";
+}
+
+function stepPhoto(dir) {
+  if (galleryImages.length <= 1) return;
+  galleryIndex = (galleryIndex + dir + galleryImages.length) % galleryImages.length;
+  renderGallery();
+}
+
+function setPhoto(idx) {
+  galleryIndex = idx;
+  renderGallery();
+}
+
+function selectColor(color, btn) {
+  selectedColor = color;
+  document.querySelectorAll("#colorChips .chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function selectSize(size, btn) {
+  selectedSize = size;
+  document.querySelectorAll("#sizeChips .chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function changeQty(delta) {
+  selectedQty = Math.max(1, selectedQty + delta);
+  document.getElementById("pickerQty").textContent = selectedQty;
+  updatePickerPricing();
+}
+
+function closePicker() {
+  document.getElementById("pickerOverlay").classList.remove("show");
+}
+
+function confirmPicker() {
+  if (!selectedProduct || !selectedColor || !selectedSize) return;
+  cart.push({
+    id: selectedProduct.id,
+    name: selectedProduct.name,
+    basePrice: selectedProduct.price,
+    color: selectedColor,
+    size: selectedSize,
+    qty: selectedQty
+  });
+  updateCart();
+  closePicker();
+  openCart();
+}
+
+function getCartItemDetails(item) {
+  const tr = t();
+  const qty = item.qty;
+  const basePrice = item.basePrice ?? item.price ?? 0;
+  const unitPrice = getUnitPrice(basePrice, qty);
+  const lineTotal = unitPrice * qty;
+  let tag = tr.normalTag;
+  if (qty >= WHOLESALE_MIN_QTY) tag = tr.wholesaleTag;
+  else if (qty >= 2) tag = tr.discountTag(MULTI_DISCOUNT);
+  return { qty, basePrice, unitPrice, lineTotal, tag };
+}
+
+function updateCart() {
+  const tr = t();
+  document.getElementById("count").textContent = cart.reduce((s, x) => s + x.qty, 0);
+
+  document.getElementById("cartitems").innerHTML = cart.length
+    ? cart.map((x, i) => {
+      const info = getCartItemDetails(x);
+      return `
+        <div class="cartline">
+          <div>${x.name}<br><small>${x.color} / ${x.size} × ${info.qty} (${info.unitPrice} DH • ${info.tag})</small><br>${info.lineTotal} DH</div>
+          <button type="button" onclick="removeItem(${i})">✕</button>
+        </div>
+      `;
+    }).join("")
+    : `<div class="empty">${tr.emptyCart}</div>`;
+
+  const grandTotal = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+  document.getElementById("total").textContent = tr.totalPrefix + grandTotal + " DH";
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  updateCart();
+}
+
+function openCart() {
+  updateCart();
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function sendOrder() {
+  if (!cart.length) {
+    alert(currentLang === "ar" ? "السلة فارغة" : "Votre panier est vide");
+    return;
+  }
+
+  const name = document.getElementById("customer").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const city = document.getElementById("city").value.trim();
+  const address = document.getElementById("address").value.trim();
+
+  if (!name || !phone || !city || !address) {
+    alert(currentLang === "ar" ? "المرجو ملء جميع الحقول" : "Veuillez remplir tous les champs");
+    return;
+  }
+
+  const items = cart.map(x => {
+    const info = getCartItemDetails(x);
+    return `- ${x.name} | ${x.color} | ${x.size} | Qté ${info.qty} | ${info.unitPrice} DH/pièce (${info.tag}) | ${info.lineTotal} DH`;
+  }).join("\n");
+
+  const total = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+
+  const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
+
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+render();
+updateCart();
+</script>
+</body>
+</html>
