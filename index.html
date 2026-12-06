@@ -51,7 +51,38 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radiu
 .cartline button{background:#eee;padding:5px 9px;border-radius:6px}
 .total{font-size:20px;font-weight:bold;text-align:right;margin-top:18px}
 .empty{text-align:center;color:#777;padding:20px}
-@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.photo{height:250px}.overlay{align-items:center}.modal{border-radius:20px}}
+ @media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.photo{height:250px}.overlay{align-items:center}.modal{border-radius:20px}}
+.panier-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: #0b0b0b;
+  border: 1.5px solid #4de3f5;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panier-icon {
+  color: #4de3f5;
+}
+
+.panier-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: #4de3f5;
+  color: #0b0b0b;
+  font-size: 12px;
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
