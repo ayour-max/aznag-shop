@@ -394,59 +394,27 @@ body.rtl .photo span {
 }
 .info button:hover { background: white; }
 
-/* FOOTER & POLICIES */
+/* FOOTER */
 footer {
   text-align: center;
-  padding: 36px 5% 32px;
+  padding: 32px 20px;
   background: #050505;
   color: #D4E0E1;
   border-top: 1px solid #12383c;
   margin-top: 35px;
-  line-height: 1.8;
+  line-height: 2;
 }
 footer b { color: var(--cyan); letter-spacing: 2px; }
 body.rtl footer b { letter-spacing: 0; }
-.footer-grid {
-  max-width: 1100px;
-  margin: 22px auto 18px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
-  text-align: left;
-}
-body.rtl .footer-grid { text-align: right; }
-.policy-box {
-  background: #0d1314;
-  border: 1px solid #20373a;
-  border-radius: 14px;
-  padding: 16px;
-}
-.policy-box h4 {
+.terms-link {
+  display: inline-block;
+  margin-top: 8px;
   color: var(--cyan);
-  font-size: 15px;
-  margin-bottom: 8px;
+  text-decoration: underline;
+  font-weight: 800;
+  font-size: 14px;
 }
-.policy-box ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  color: #C7D6D8;
-}
-.policy-box li::before {
-  content: "• ";
-  color: var(--cyan);
-  font-weight: 900;
-}
-.footer-bottom {
-  font-size: 13px;
-  color: var(--muted);
-  padding-top: 10px;
-  border-top: 1px solid #14272a;
-  max-width: 1100px;
-  margin: auto;
-}
+.terms-link:hover { color: var(--white); }
 
 /* CART MODAL */
 .overlay {
@@ -758,20 +726,8 @@ body.rtl .total { text-align: left; }
 
 <footer>
   <b>AZNAG SHOP</b><br>
-  <span id="footerLine1">Mode marocaine • Livraison dans toutes les villes du Maroc</span>
-
-  <div class="footer-grid">
-    <div class="policy-box">
-      <h4 id="polDeliveryTitle">🚚 Livraison & Inspection</h4>
-      <ul id="polDeliveryList"></ul>
-    </div>
-    <div class="policy-box">
-      <h4 id="polTermsTitle">📜 Politique, Échange & Remboursement</h4>
-      <ul id="polTermsList"></ul>
-    </div>
-  </div>
-
-  <div class="footer-bottom" id="footerBottom"></div>
+  <span id="footerLine1">Mode marocaine • Livraison dans toutes les villes du Maroc</span><br>
+  <a class="terms-link" id="termsLink" href="conditions.html">البنود والشروط</a>
 </footer>
 
 <div class="overlay" id="overlay">
@@ -862,18 +818,7 @@ const UI_TEXT = {
     filterJupe: "Jupes",
     chooseBtn: "Choisir",
     footer1: "Mode marocaine • Livraison dans toutes les villes du Maroc",
-    polDeliveryTitle: "🚚 Livraison dans tout le Maroc",
-    polDeliveryItems: [
-      "Livraison disponible vers toutes les villes et régions du Maroc.",
-      "Vous pouvez ouvrir le colis et vérifier la qualité de la pièce lors de la réception."
-    ],
-    polTermsTitle: "📜 Politique, Échange & Remboursement",
-    polTermsItems: [
-      "Nous ne sommes pas responsables en cas de changement d'avis sur la couleur après commande ; si vous souhaitez l'échanger, les frais de livraison sont à votre charge.",
-      "Le remboursement n'est effectué qu'après réception de la pièce par nos soins, avec déduction de 35 DH correspondant à la livraison de la première commande, et les frais de retour de la pièce restent à la charge du client.",
-      "Remises automatiques : -25 DH/pièce dès 2 pièces et tarif gros 120 DH/pièce dès 10 pièces."
-    ],
-    footerBottom: "© AZNAG SHOP — Tous droits réservés • Livraison dans toutes les villes du Maroc",
+    termsLink: "البنود والشروط",
     cartTitle: "Votre panier",
     emptyCart: "Votre panier est vide",
     totalPrefix: "Total : ",
@@ -916,18 +861,7 @@ const UI_TEXT = {
     filterJupe: "تنانير",
     chooseBtn: "اختيار",
     footer1: "أزياء مغربية • التوصيل متوفر لجميع المدن المغربية",
-    polDeliveryTitle: "🚚 التوصيل لجميع المدن المغربية",
-    polDeliveryItems: [
-      "نوفر التوصيل إلى جميع المدن المغربية.",
-      "يمكن للزبون فتح الطلب ومعاينة الجودة عند الاستلام."
-    ],
-    polTermsTitle: "📜 السياسة والشروط",
-    polTermsItems: [
-      "لا نتحمّل المسؤولية عند طلب لون ثم الرغبة في تغييره بعد ذلك؛ وإذا أراد الزبون تبديله فتكون مصاريف الشحن على حسابه.",
-      "في حالة استرجاع النقود، لا يتوصل الزبون بمبلغه إلا بعد أن تصلنا القطعة، ويُقتطع منه 35 درهم مقابل توصيل الطلب الأول، كما يتحمّل الزبون مصاريف إرجاع القطعة.",
-      "تخفيض -25 درهم للقطعة ابتداءً من قطعتين وثمن الجملة 120 درهم من 10 قطع يُحتسب تلقائياً."
-    ],
-    footerBottom: "© AZNAG SHOP — جميع الحقوق محفوظة • التوصيل لجميع المدن المغربية",
+    termsLink: "البنود والشروط",
     cartTitle: "سلة المشتريات",
     emptyCart: "السلة فارغة حالياً",
     totalPrefix: "المجموع : ",
@@ -1000,20 +934,6 @@ function handleBackdropClick(e) {
   }
 }
 
-function renderPolicyLists(tr) {
-  document.getElementById("polDeliveryTitle").textContent = tr.polDeliveryTitle;
-  document.getElementById("polDeliveryList").innerHTML = tr.polDeliveryItems
-    .map(item => `<li>${item}</li>`)
-    .join("");
-
-  document.getElementById("polTermsTitle").textContent = tr.polTermsTitle;
-  document.getElementById("polTermsList").innerHTML = tr.polTermsItems
-    .map(item => `<li>${item}</li>`)
-    .join("");
-
-  document.getElementById("footerBottom").textContent = tr.footerBottom;
-}
-
 function setLanguage(lang) {
   currentLang = lang === "ar" ? "ar" : "fr";
   document.documentElement.lang = currentLang;
@@ -1044,7 +964,7 @@ function setLanguage(lang) {
   document.getElementById("filterJupe").textContent = tr.filterJupe;
 
   document.getElementById("footerLine1").textContent = tr.footer1;
-  renderPolicyLists(tr);
+  document.getElementById("termsLink").textContent = tr.termsLink;
 
   document.getElementById("cartModalTitle").textContent = tr.cartTitle;
   document.getElementById("lblName").textContent = tr.lblName;
@@ -1059,249 +979,4 @@ function setLanguage(lang) {
   document.getElementById("lblColor").textContent = tr.lblColor;
   document.getElementById("lblSize").textContent = tr.lblSize;
   document.getElementById("lblQty").textContent = tr.lblQty;
-  document.getElementById("addToCartBtn").textContent = tr.addToCart;
-
-  render();
-  updateCart();
-  updatePickerPricing();
-}
-
-function getUnitPrice(basePrice, qty) {
-  if (qty >= WHOLESALE_MIN_QTY) {
-    return WHOLESALE_PRICE;
-  }
-  if (qty >= 2) {
-    return Math.max(0, basePrice - MULTI_DISCOUNT);
-  }
-  return basePrice;
-}
-
-function getTierLabel(basePrice, qty) {
-  const tr = t();
-  if (qty >= WHOLESALE_MIN_QTY) {
-    return tr.tierWholesale(WHOLESALE_PRICE);
-  }
-  if (qty >= 2) {
-    return tr.tierDiscount(MULTI_DISCOUNT, getUnitPrice(basePrice, qty));
-  }
-  return tr.tierBase(MULTI_DISCOUNT, WHOLESALE_PRICE);
-}
-
-function render() {
-  const tr = t();
-  const list = products.filter(p => currentFilter === "Tous" || p.category === currentFilter);
-  document.getElementById("products").innerHTML = list.map(p => `
-    <article class="card">
-      <div class="photo">${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;background:#080B0C;">` : "👗"}<span>${p.category}</span></div>
-      <div class="info">
-        <h3>${p.name}</h3>
-        <div class="price">${p.price} DH</div>
-        <button type="button" onclick="choose(${p.id})">${tr.chooseBtn}</button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function filter(category, btn) {
-  currentFilter = category;
-  document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  render();
-}
-
-function updatePickerPricing() {
-  if (!selectedProduct) return;
-  const tr = t();
-  const unitPrice = getUnitPrice(selectedProduct.price, selectedQty);
-  const lineTotal = unitPrice * selectedQty;
-
-  document.getElementById("pickerPrice").textContent = unitPrice + " DH";
-  document.getElementById("pickerPromoNote").textContent = getTierLabel(selectedProduct.price, selectedQty);
-  document.getElementById("pickerSubtotal").textContent = `${tr.subtotalPrefix}${lineTotal} DH`;
-}
-
-function choose(id) {
-  selectedProduct = products.find(x => x.id === id);
-  if (!selectedProduct) return;
-
-  selectedColor = selectedProduct.colors[0] || "";
-  selectedSize = selectedProduct.sizes[0] || "";
-  selectedQty = 1;
-
-  galleryImages = (selectedProduct.images && selectedProduct.images.length)
-    ? selectedProduct.images
-    : (selectedProduct.image ? [selectedProduct.image] : []);
-  galleryIndex = 0;
-
-  document.getElementById("pickerTitle").textContent = selectedProduct.name;
-  document.getElementById("pickerQty").textContent = selectedQty;
-  updatePickerPricing();
-
-  renderGallery();
-
-  document.getElementById("colorChips").innerHTML = selectedProduct.colors.map(c =>
-    `<button type="button" class="chip ${c === selectedColor ? "active" : ""}" onclick="selectColor('${c}', this)">${c}</button>`
-  ).join("");
-
-  document.getElementById("sizeChips").innerHTML = selectedProduct.sizes.map(s =>
-    `<button type="button" class="chip ${s === selectedSize ? "active" : ""}" onclick="selectSize('${s}', this)">${s}</button>`
-  ).join("");
-
-  document.getElementById("pickerOverlay").classList.add("show");
-}
-
-function renderGallery() {
-  const wrap = document.getElementById("galleryWrap");
-  const thumbs = document.getElementById("pickerThumbs");
-  const mainImg = document.getElementById("pickerMainImg");
-  const prevBtn = document.getElementById("galPrev");
-  const nextBtn = document.getElementById("galNext");
-
-  if (!galleryImages.length) {
-    wrap.style.display = "none";
-    thumbs.style.display = "none";
-    return;
-  }
-
-  wrap.style.display = "flex";
-  mainImg.src = galleryImages[galleryIndex];
-  mainImg.alt = selectedProduct.name;
-
-  const hasMultiple = galleryImages.length > 1;
-  prevBtn.style.display = hasMultiple ? "block" : "none";
-  nextBtn.style.display = hasMultiple ? "block" : "none";
-  thumbs.style.display = hasMultiple ? "flex" : "none";
-
-  thumbs.innerHTML = hasMultiple ? galleryImages.map((src, idx) =>
-    `<img src="${src}" class="thumb ${idx === galleryIndex ? "active" : ""}" onclick="setPhoto(${idx})">`
-  ).join("") : "";
-}
-
-function stepPhoto(dir) {
-  if (galleryImages.length <= 1) return;
-  galleryIndex = (galleryIndex + dir + galleryImages.length) % galleryImages.length;
-  renderGallery();
-}
-
-function setPhoto(idx) {
-  galleryIndex = idx;
-  renderGallery();
-}
-
-function selectColor(color, btn) {
-  selectedColor = color;
-  document.querySelectorAll("#colorChips .chip").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-}
-
-function selectSize(size, btn) {
-  selectedSize = size;
-  document.querySelectorAll("#sizeChips .chip").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-}
-
-function changeQty(delta) {
-  selectedQty = Math.max(1, selectedQty + delta);
-  document.getElementById("pickerQty").textContent = selectedQty;
-  updatePickerPricing();
-}
-
-function closePicker() {
-  document.getElementById("pickerOverlay").classList.remove("show");
-}
-
-function confirmPicker() {
-  if (!selectedProduct || !selectedColor || !selectedSize) return;
-  cart.push({
-    id: selectedProduct.id,
-    name: selectedProduct.name,
-    basePrice: selectedProduct.price,
-    color: selectedColor,
-    size: selectedSize,
-    qty: selectedQty
-  });
-  updateCart();
-  closePicker();
-  openCart();
-}
-
-function getCartItemDetails(item) {
-  const tr = t();
-  const qty = item.qty;
-  const basePrice = item.basePrice ?? item.price ?? 0;
-  const unitPrice = getUnitPrice(basePrice, qty);
-  const lineTotal = unitPrice * qty;
-  let tag = tr.normalTag;
-  if (qty >= WHOLESALE_MIN_QTY) tag = tr.wholesaleTag;
-  else if (qty >= 2) tag = tr.discountTag(MULTI_DISCOUNT);
-  return { qty, basePrice, unitPrice, lineTotal, tag };
-}
-
-function updateCart() {
-  const tr = t();
-  document.getElementById("count").textContent = cart.reduce((s, x) => s + x.qty, 0);
-
-  document.getElementById("cartitems").innerHTML = cart.length
-    ? cart.map((x, i) => {
-      const info = getCartItemDetails(x);
-      return `
-        <div class="cartline">
-          <div>${x.name}<br><small>${x.color} / ${x.size} × ${info.qty} (${info.unitPrice} DH • ${info.tag})</small><br>${info.lineTotal} DH</div>
-          <button type="button" onclick="removeItem(${i})">✕</button>
-        </div>
-      `;
-    }).join("")
-    : `<div class="empty">${tr.emptyCart}</div>`;
-
-  const grandTotal = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
-  document.getElementById("total").textContent = tr.totalPrefix + grandTotal + " DH";
-}
-
-function removeItem(i) {
-  cart.splice(i, 1);
-  updateCart();
-}
-
-function openCart() {
-  updateCart();
-  document.getElementById("overlay").classList.add("show");
-}
-
-function closeCart() {
-  document.getElementById("overlay").classList.remove("show");
-}
-
-function sendOrder() {
-  if (!cart.length) {
-    alert(currentLang === "ar" ? "السلة فارغة" : "Votre panier est vide");
-    return;
-  }
-
-  const name = document.getElementById("customer").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const city = document.getElementById("city").value.trim();
-  const address = document.getElementById("address").value.trim();
-
-  if (!name || !phone || !city || !address) {
-    alert(currentLang === "ar" ? "المرجو ملء جميع الحقول" : "Veuillez remplir tous les champs");
-    return;
-  }
-
-  const items = cart.map(x => {
-    const info = getCartItemDetails(x);
-    return `- ${x.name} | ${x.color} | ${x.size} | Qté ${info.qty} | ${info.unitPrice} DH/pièce (${info.tag}) | ${info.lineTotal} DH`;
-  }).join("\n");
-
-  const total = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
-
-  const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
-
-  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
-renderPolicyLists(t());
-render();
-updateCart();
-</script>
-</body>
-</html>
+  document.getElementById("addToCartBtn").textContent
