@@ -980,62 +980,20 @@ const UI_TEXT = {
   }
 };
 
-const ALL_JUPE_IMAGES = [
-  "11CC1FAD-426A-4741-8E4D-F6626BFC63B0.png",
-  "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
-  "647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",
-  "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
-  "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png"
-];
-
 const products = [
   {
-    id: 1,
-    name: "JUPE YARA 1",
-    category: "Jupe",
-    price: 219,
-    image: "11CC1FAD-426A-4741-8E4D-F6626BFC63B0.png",
-    images: ALL_JUPE_IMAGES,
-    colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
-    sizes: ["M", "L", "XL", "XXL", "XXXL"]
-  },
-  {
     id: 2,
-    name: "JUPE YARA 2",
+    name: "JUPE YARA",
     category: "Jupe",
     price: 219,
     image: "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
-    images: ALL_JUPE_IMAGES,
-    colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
-    sizes: ["M", "L", "XL", "XXL", "XXXL"]
-  },
-  {
-    id: 3,
-    name: "JUPE YARA 3",
-    category: "Jupe",
-    price: 219,
-    image: "647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",
-    images: ALL_JUPE_IMAGES,
-    colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
-    sizes: ["M", "L", "XL", "XXL", "XXXL"]
-  },
-  {
-    id: 4,
-    name: "JUPE YARA 4",
-    category: "Jupe",
-    price: 219,
-    image: "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
-    images: ALL_JUPE_IMAGES,
-    colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
-    sizes: ["M", "L", "XL", "XXL", "XXXL"]
-  },
-  {
-    id: 5,
-    name: "JUPE YARA 5",
-    category: "Jupe",
-    price: 219,
-    image: "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png",
-    images: ALL_JUPE_IMAGES,
+    images: [
+      "11CC1FAD-426A-4741-8E4D-F6626BFC63B0.png",
+      "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
+      "647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",
+      "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
+      "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png"
+    ],
     colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
     sizes: ["M", "L", "XL", "XXL", "XXXL"]
   }
@@ -1198,8 +1156,7 @@ function choose(id) {
   galleryImages = (selectedProduct.images && selectedProduct.images.length)
     ? selectedProduct.images
     : (selectedProduct.image ? [selectedProduct.image] : []);
-  const startIdx = galleryImages.indexOf(selectedProduct.image);
-  galleryIndex = startIdx >= 0 ? startIdx : 0;
+  galleryIndex = 0;
 
   document.getElementById("pickerTitle").textContent = selectedProduct.name;
   document.getElementById("pickerQty").textContent = selectedQty;
