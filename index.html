@@ -259,31 +259,74 @@ body.rtl .social-link:hover {
   color: #001114;
 }
 
-/* HERO */
+/* HERO WITH ANIMATED IMAGE */
 .hero {
   background: radial-gradient(ellipse at 50% 0%, #07383d 0%, #050505 62%);
   color: var(--white);
-  padding: 65px 7% 70px;
+  padding: 46px 7% 62px;
   text-align: center;
   border-bottom: 1px solid #12383c;
 }
+.hero-inner {
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+@media (min-width: 820px) {
+  .hero-inner {
+    grid-template-columns: 1.05fr 1fr;
+    text-align: left;
+  }
+  body.rtl .hero-inner {
+    text-align: right;
+  }
+}
+.hero-media {
+  position: relative;
+  border-radius: 22px;
+  padding: 6px;
+  background: linear-gradient(135deg, #12DCEB66, #092c30 55%, #12DCEB33);
+  box-shadow: 0 14px 38px #000000aa, 0 0 28px #12DCEB26;
+  animation: heroFloat 4.6s ease-in-out infinite;
+}
+.hero-media img {
+  width: 100%;
+  max-height: 410px;
+  object-fit: cover;
+  border-radius: 17px;
+  display: block;
+  animation: heroZoomGlow 6.5s ease-in-out infinite alternate;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes heroZoomGlow {
+  0% { transform: scale(1); filter: brightness(1); }
+  100% { transform: scale(1.035); filter: brightness(1.06); }
+}
+
 .hero small {
   color: var(--cyan);
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   font-weight: 800;
+  display: inline-block;
 }
 body.rtl .hero small { letter-spacing: 0; }
 .hero h1 {
   color: white;
-  font-size: clamp(32px, 7vw, 58px);
-  margin: 18px 0;
+  font-size: clamp(30px, 6.2vw, 52px);
+  margin: 14px 0;
   letter-spacing: .5px;
 }
 body.rtl .hero h1 { letter-spacing: 0; }
 .hero p { color: #D4E0E1; line-height: 1.8; }
 .hero a {
   display: inline-block;
-  margin-top: 25px;
+  margin-top: 22px;
   background: var(--cyan);
   color: #001114;
   padding: 14px 26px;
@@ -291,7 +334,7 @@ body.rtl .hero h1 { letter-spacing: 0; }
   text-decoration: none;
   font-weight: 900;
   letter-spacing: .5px;
-  box-shadow: 0 0 24px #12DCEB30;
+  box-shadow: 0 0 24px #12DCEB35;
   transition: transform .2s ease, background .2s ease;
 }
 body.rtl .hero a { letter-spacing: 0; }
@@ -796,10 +839,17 @@ body.rtl .total { text-align: left; }
 </aside>
 
 <section class="hero">
-  <small id="heroTag">AZNAG SHOP • COLLECTION MAROCAINE</small>
-  <h1 id="heroTitle">Élégance au quotidien</h1>
-  <p id="heroDesc">Découvrez notre collection de vêtements<br>avec style, confort et élégance.</p>
-  <a href="#catalogue" id="heroCta">DÉCOUVRIR LA COLLECTION</a>
+  <div class="hero-inner">
+    <div class="hero-media">
+      <img id="heroImg" src="hero-banner.jpg" alt="AZNAG SHOP Collection">
+    </div>
+    <div>
+      <small id="heroTag">AZNAG SHOP • COLLECTION MAROCAINE</small>
+      <h1 id="heroTitle">Élégance au quotidien</h1>
+      <p id="heroDesc">Découvrez notre collection de vêtements<br>avec style, confort et élégance.</p>
+      <a href="#catalogue" id="heroCta">DÉCOUVRIR LA COLLECTION</a>
+    </div>
+  </div>
 </section>
 
 <main id="catalogue">
