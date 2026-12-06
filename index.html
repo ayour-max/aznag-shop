@@ -280,6 +280,134 @@ input::placeholder, textarea::placeholder { color: #829194; }
 }
 .empty { text-align: center; color: var(--muted); padding: 20px; }
 
+/* PROFESSIONAL OPTION & GALLERY MODAL */
+.picker-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000cc;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.picker-overlay.show { display: flex; }
+.picker-box {
+  background: #101010;
+  color: #FFFFFF;
+  border: 1px solid #245057;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 35px #00000099;
+}
+.picker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.picker-head h3 { color: var(--cyan); font-size: 18px; }
+.gallery-wrap {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  background: #080B0C;
+  border: 1px solid #26383A;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.gallery-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #000000aa;
+  color: #FFFFFF;
+  border: 1px solid #2c474b;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-weight: 900;
+}
+.gal-prev { left: 8px; }
+.gal-next { right: 8px; }
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+}
+.thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  opacity: 0.65;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.thumb.active {
+  border-color: var(--cyan);
+  opacity: 1;
+}
+.picker-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 6px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #162022;
+  color: #FFFFFF;
+  border: 1px solid #2c474b;
+  font-size: 13px;
+}
+.chip.active {
+  background: var(--cyan);
+  color: #001114;
+  border-color: var(--cyan);
+  font-weight: 800;
+}
+.qty-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #080B0C;
+  border: 1px solid #34494C;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+.qty-box button {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #1d2b2d;
+  color: #FFFFFF;
+  font-weight: 900;
+}
+.qty-box b { min-width: 20px; text-align: center; color: var(--cyan); }
+
 @media (min-width: 700px) {
   .products { grid-template-columns: repeat(4, 1fr); }
   .photo { height: 250px; }
@@ -353,19 +481,70 @@ input::placeholder, textarea::placeholder { color: #829194; }
     </div>
   </div>
 </div>
+
+<div class="picker-overlay" id="pickerOverlay">
+  <div class="picker-box">
+    <div class="picker-head">
+      <h3 id="pickerTitle">Choisir les options</h3>
+      <button class="close" onclick="closePicker()">✕</button>
+    </div>
+
+    <div class="gallery-wrap" id="galleryWrap">
+      <button type="button" class="gal-nav gal-prev" id="galPrev" onclick="stepPhoto(-1)">‹</button>
+      <img id="pickerMainImg" src="" alt="">
+      <button type="button" class="gal-nav gal-next" id="galNext" onclick="stepPhoto(1)">›</button>
+    </div>
+    <div class="thumbs" id="pickerThumbs"></div>
+
+    <div id="pickerPrice" class="price" style="margin-bottom:4px;"></div>
+
+    <span class="picker-label">Couleur</span>
+    <div class="chips" id="colorChips"></div>
+
+    <span class="picker-label">Taille</span>
+    <div class="chips" id="sizeChips"></div>
+
+    <span class="picker-label">Quantité</span>
+    <div class="qty-box">
+      <button type="button" onclick="changeQty(-1)">−</button>
+      <b id="pickerQty">1</b>
+      <button type="button" onclick="changeQty(1)">+</button>
+    </div>
+
+    <button class="primary" onclick="confirmPicker()">Ajouter au panier</button>
+  </div>
+</div>
+
 <script>
 const WHATSAPP = "212642149046";
 
 const products = [
-  {id:2,name:"JUPE YARA",category:"Jupe",price:219,image:"17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",colors:["Noir","Beige","Marron","Bordeaux","Bleu marine"],sizes:["M","L","XL","XXL","XXXL"]},
-  {id:21,name:"JUPE YARA",category:"Jupe",price:219,image:"647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",colors:["Noir","Beige","Marron","Bordeaux","Bleu marine"],sizes:["M","L","XL","XXL","XXXL"]},
-  {id:22,name:"JUPE YARA",category:"Jupe",price:219,image:"D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",colors:["Noir","Beige","Marron","Bordeaux","Bleu marine"],sizes:["M","L","XL","XXL","XXXL"]},
-  {id:23,name:"JUPE YARA",category:"Jupe",price:219,image:"صورة-4.jpg",colors:["Noir","Beige","Marron","Bordeaux","Bleu marine"],sizes:["M","L","XL","XXL","XXXL"]},
-  {id:24,name:"JUPE YARA",category:"Jupe",price:219,image:"صورة-5.jpg",colors:["Noir","Beige","Marron","Bordeaux","Bleu marine"],sizes:["M","L","XL","XXL","XXXL"]}
+  {
+    id: 2,
+    name: "JUPE YARA",
+    category: "Jupe",
+    price: 219,
+    image: "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
+    images: [
+      "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
+      "647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",
+      "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
+      "صورة-4.jpg",
+      "صورة-5.jpg"
+    ],
+    colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
+    sizes: ["M", "L", "XL", "XXL", "XXXL"]
+  }
 ];
 
 let cart = [];
 let currentFilter = "Tous";
+let selectedProduct = null;
+let selectedColor = "";
+let selectedSize = "";
+let selectedQty = 1;
+let galleryImages = [];
+let galleryIndex = 0;
 
 function render() {
   const list = products.filter(p => currentFilter === "Tous" || p.category === currentFilter);
@@ -389,33 +568,123 @@ function filter(category, btn) {
 }
 
 function choose(id) {
-  const p = products.find(x => x.id === id);
-  const color = prompt("Choisissez la couleur :\n" + p.colors.join(", "));
-  if (!color) return;
-  const size = prompt("Choisissez la taille :\n" + p.sizes.join(", "));
-  if (!size) return;
-  const qty = parseInt(prompt("Quantité :", "1"), 10);
-  if (!qty || qty < 1) return;
+  selectedProduct = products.find(x => x.id === id);
+  if (!selectedProduct) return;
 
-  cart.push({id:p.id,name:p.name,price:p.price,color,size,qty});
+  selectedColor = selectedProduct.colors[0] || "";
+  selectedSize = selectedProduct.sizes[0] || "";
+  selectedQty = 1;
+
+  galleryImages = (selectedProduct.images && selectedProduct.images.length)
+    ? selectedProduct.images
+    : (selectedProduct.image ? [selectedProduct.image] : []);
+  galleryIndex = 0;
+
+  document.getElementById("pickerTitle").textContent = selectedProduct.name;
+  document.getElementById("pickerPrice").textContent = selectedProduct.price + " DH";
+  document.getElementById("pickerQty").textContent = selectedQty;
+
+  renderGallery();
+
+  document.getElementById("colorChips").innerHTML = selectedProduct.colors.map(c =>
+    `<button type="button" class="chip ${c === selectedColor ? "active" : ""}" onclick="selectColor('${c}', this)">${c}</button>`
+  ).join("");
+
+  document.getElementById("sizeChips").innerHTML = selectedProduct.sizes.map(s =>
+    `<button type="button" class="chip ${s === selectedSize ? "active" : ""}" onclick="selectSize('${s}', this)">${s}</button>`
+  ).join("");
+
+  document.getElementById("pickerOverlay").classList.add("show");
+}
+
+function renderGallery() {
+  const wrap = document.getElementById("galleryWrap");
+  const thumbs = document.getElementById("pickerThumbs");
+  const mainImg = document.getElementById("pickerMainImg");
+  const prevBtn = document.getElementById("galPrev");
+  const nextBtn = document.getElementById("galNext");
+
+  if (!galleryImages.length) {
+    wrap.style.display = "none";
+    thumbs.style.display = "none";
+    return;
+  }
+
+  wrap.style.display = "flex";
+  mainImg.src = galleryImages[galleryIndex];
+  mainImg.alt = selectedProduct.name;
+
+  const hasMultiple = galleryImages.length > 1;
+  prevBtn.style.display = hasMultiple ? "block" : "none";
+  nextBtn.style.display = hasMultiple ? "block" : "none";
+  thumbs.style.display = hasMultiple ? "flex" : "none";
+
+  thumbs.innerHTML = hasMultiple ? galleryImages.map((src, idx) =>
+    `<img src="${src}" class="thumb ${idx === galleryIndex ? "active" : ""}" onclick="setPhoto(${idx})">`
+  ).join("") : "";
+}
+
+function stepPhoto(dir) {
+  if (galleryImages.length <= 1) return;
+  galleryIndex = (galleryIndex + dir + galleryImages.length) % galleryImages.length;
+  renderGallery();
+}
+
+function setPhoto(idx) {
+  galleryIndex = idx;
+  renderGallery();
+}
+
+function selectColor(color, btn) {
+  selectedColor = color;
+  document.querySelectorAll("#colorChips .chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function selectSize(size, btn) {
+  selectedSize = size;
+  document.querySelectorAll("#sizeChips .chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function changeQty(delta) {
+  selectedQty = Math.max(1, selectedQty + delta);
+  document.getElementById("pickerQty").textContent = selectedQty;
+}
+
+function closePicker() {
+  document.getElementById("pickerOverlay").classList.remove("show");
+}
+
+function confirmPicker() {
+  if (!selectedProduct || !selectedColor || !selectedSize) return;
+  cart.push({
+    id: selectedProduct.id,
+    name: selectedProduct.name,
+    price: selectedProduct.price,
+    color: selectedColor,
+    size: selectedSize,
+    qty: selectedQty
+  });
   updateCart();
-  alert("Produit ajouté au panier !");
+  closePicker();
+  openCart();
 }
 
 function updateCart() {
-  document.getElementById("count").textContent = cart.reduce((s,x) => s + x.qty, 0);
+  document.getElementById("count").textContent = cart.reduce((s, x) => s + x.qty, 0);
 
   document.getElementById("cartitems").innerHTML = cart.length
-    ? cart.map((x,i) => `
+    ? cart.map((x, i) => `
       <div class="cartline">
-        <div>${x.name}<br><small>${x.color} / ${x.size} × ${x.qty}</small><br>${x.price*x.qty} DH</div>
+        <div>${x.name}<br><small>${x.color} / ${x.size} × ${x.qty}</small><br>${x.price * x.qty} DH</div>
         <button onclick="removeItem(${i})">✕</button>
       </div>
     `).join("")
     : '<div class="empty">Votre panier est vide</div>';
 
   document.getElementById("total").textContent =
-    "Total : " + cart.reduce((s,x) => s + x.price*x.qty, 0) + " DH";
+    "Total : " + cart.reduce((s, x) => s + x.price * x.qty, 0) + " DH";
 }
 
 function removeItem(i) {
@@ -449,10 +718,10 @@ function sendOrder() {
   }
 
   const items = cart.map(x =>
-    `- ${x.name} | ${x.color} | ${x.size} | Qté ${x.qty} | ${x.price*x.qty} DH`
+    `- ${x.name} | ${x.color} | ${x.size} | Qté ${x.qty} | ${x.price * x.qty} DH`
   ).join("\n");
 
-  const total = cart.reduce((s,x) => s + x.price*x.qty, 0);
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
 
   const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
 
@@ -462,3 +731,5 @@ function sendOrder() {
 render();
 updateCart();
 </script>
+</body>
+</html>
