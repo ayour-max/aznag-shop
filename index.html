@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -23,9 +23,14 @@ body {
   color: var(--white);
   font-family: Arial, sans-serif;
   touch-action: manipulation;
+  transition: background .25s ease;
+}
+body.rtl {
+  direction: rtl;
+  font-family: Tahoma, Arial, sans-serif;
 }
 button { cursor: pointer; border: 0; font: inherit; }
-button, a, .thumb, .gallery-wrap, .picker-box, .modal {
+button, a, .thumb, .gallery-wrap, .picker-box, .modal, .drawer {
   touch-action: manipulation;
 }
 
@@ -36,23 +41,48 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   border-bottom: 1px solid #12383c;
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 15;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.menu-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #101819;
+  color: var(--cyan);
+  border: 1px solid #24474b;
+  font-size: 20px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .25s ease, background .2s ease, border-color .2s ease;
+}
+.menu-btn:hover {
+  background: #172729;
+  border-color: var(--cyan);
+  transform: scale(1.04);
 }
 .logo {
   display: inline-flex;
   align-items: baseline;
   gap: 7px;
   color: var(--white);
-  font-size: clamp(22px, 5vw, 30px);
+  font-size: clamp(20px, 4.8vw, 30px);
   font-weight: 900;
   letter-spacing: 1.5px;
   white-space: nowrap;
   line-height: 1;
 }
+body.rtl .logo { letter-spacing: 0; }
 .logo span {
   color: var(--cyan);
 }
@@ -69,6 +99,166 @@ header {
 }
 .cartbtn:hover { background: white; border-color: white; }
 
+/* ANIMATED SIDE DRAWER */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #000000b8;
+  backdrop-filter: blur(4px);
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+.drawer-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(84vw, 340px);
+  background: linear-gradient(180deg, #0d1516 0%, #07090a 100%);
+  border-right: 1px solid #21464b;
+  box-shadow: 12px 0 38px #000000cc;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  transform: translateX(-102%);
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1);
+}
+body.rtl .drawer {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid #21464b;
+  box-shadow: -12px 0 38px #000000cc;
+  transform: translateX(102%);
+}
+.drawer-backdrop.show .drawer {
+  transform: translateX(0);
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1e3538;
+}
+.drawer-title {
+  color: var(--cyan);
+  font-size: 18px;
+  font-weight: 900;
+}
+.drawer-section {
+  background: #101718;
+  border: 1px solid #22393c;
+  border-radius: 14px;
+  padding: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.drawer-backdrop.show .drawer-section {
+  opacity: 1;
+  transform: translateY(0);
+}
+.drawer-backdrop.show .drawer-section:nth-child(2) { transition-delay: .06s; }
+.drawer-backdrop.show .drawer-section:nth-child(3) { transition-delay: .12s; }
+.drawer-backdrop.show .drawer-section:nth-child(4) { transition-delay: .18s; }
+
+.drawer-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  margin-bottom: 10px;
+  display: block;
+}
+body.rtl .drawer-label { letter-spacing: 0; }
+
+.lang-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lang-btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #162224;
+  color: var(--white);
+  border: 1px solid #2a4549;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+.lang-btn.active {
+  background: var(--cyan);
+  color: #001114;
+  border-color: var(--cyan);
+  font-weight: 900;
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #142022;
+  color: var(--white);
+  border: 1px solid #274246;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.social-link:hover {
+  background: #192b2e;
+  border-color: var(--cyan);
+  transform: translateX(3px);
+}
+body.rtl .social-link:hover {
+  transform: translateX(-3px);
+}
+.social-link small {
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+.address-card p {
+  color: #DCE7E8;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.map-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: #15292c;
+  color: var(--cyan);
+  border: 1px solid #275359;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+.map-btn:hover {
+  background: var(--cyan);
+  color: #001114;
+}
+
 /* HERO */
 .hero {
   background: radial-gradient(ellipse at 50% 0%, #07383d 0%, #050505 62%);
@@ -82,12 +272,14 @@ header {
   letter-spacing: 4px;
   font-weight: 800;
 }
+body.rtl .hero small { letter-spacing: 0; }
 .hero h1 {
   color: white;
   font-size: clamp(32px, 7vw, 58px);
   margin: 18px 0;
   letter-spacing: .5px;
 }
+body.rtl .hero h1 { letter-spacing: 0; }
 .hero p { color: #D4E0E1; line-height: 1.8; }
 .hero a {
   display: inline-block;
@@ -101,6 +293,7 @@ header {
   letter-spacing: .5px;
   box-shadow: 0 0 24px #12DCEB30;
 }
+body.rtl .hero a { letter-spacing: 0; }
 .hero a:hover { background: white; }
 
 /* CATALOGUE */
@@ -178,6 +371,10 @@ main {
   border-radius: 20px;
   font-weight: 800;
 }
+body.rtl .photo span {
+  left: auto;
+  right: 12px;
+}
 .info { padding: 14px; }
 .info h3 { color: white; font-size: 16px; margin-bottom: 8px; }
 .price {
@@ -208,6 +405,7 @@ footer {
   line-height: 2;
 }
 footer b { color: var(--cyan); letter-spacing: 2px; }
+body.rtl footer b { letter-spacing: 0; }
 
 /* CART MODAL */
 .overlay {
@@ -215,7 +413,7 @@ footer b { color: var(--cyan); letter-spacing: 2px; }
   position: fixed;
   inset: 0;
   background: #000c;
-  z-index: 10;
+  z-index: 25;
   align-items: flex-end;
   justify-content: center;
 }
@@ -240,6 +438,7 @@ footer b { color: var(--cyan); letter-spacing: 2px; }
   width: 32px;
   height: 32px;
 }
+body.rtl .close { float: left; }
 label { display: block; margin: 13px 0 6px; font-size: 14px; color: #D4E0E1; }
 input, select, textarea {
   width: 100%;
@@ -282,6 +481,7 @@ input::placeholder, textarea::placeholder { color: #829194; }
   text-align: right;
   margin-top: 18px;
 }
+body.rtl .total { text-align: left; }
 .empty { text-align: center; color: var(--muted); padding: 20px; }
 
 /* PROFESSIONAL OPTION & GALLERY MODAL */
@@ -290,7 +490,7 @@ input::placeholder, textarea::placeholder { color: #829194; }
   position: fixed;
   inset: 0;
   background: #000000cc;
-  z-index: 20;
+  z-index: 35;
   align-items: center;
   justify-content: center;
   padding: 14px;
@@ -445,29 +645,71 @@ input::placeholder, textarea::placeholder { color: #829194; }
 <body>
 
 <header>
-  <div class="logo" aria-label="AZNAG SHOP">
-    AZNAG <span>SHOP</span>
+  <div class="header-left">
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" onclick="openDrawer()">☰</button>
+    <div class="logo" aria-label="AZNAG SHOP">
+      AZNAG <span>SHOP</span>
+    </div>
   </div>
-  <button class="cartbtn" onclick="openCart()">🛍️ Panier <b id="count">0</b></button>
+  <button type="button" class="cartbtn" onclick="openCart()">🛍️ <span id="cartLabel">Panier</span> <b id="count">0</b></button>
 </header>
 
+<aside class="drawer-backdrop" id="drawerBackdrop" onclick="handleBackdropClick(event)">
+  <nav class="drawer" aria-label="Navigation">
+    <div class="drawer-head">
+      <div class="drawer-title" id="drawerTitle">AZNAG SHOP</div>
+      <button type="button" class="close" onclick="closeDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label" id="langLabel">Langue / اللغة</span>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="langFr" onclick="setLanguage('fr')">Français</button>
+        <button type="button" class="lang-btn" id="langAr" onclick="setLanguage('ar')">العربية</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label" id="socialLabel">Réseaux sociaux</span>
+      <div class="social-list">
+        <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+          <span>📘 Facebook</span>
+          <small>@aznagshop</small>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+          <span>📸 Instagram</span>
+          <small>@aznagshop</small>
+        </a>
+      </div>
+    </div>
+
+    <div class="drawer-section address-card">
+      <span class="drawer-label" id="addressLabel">Adresse de la boutique</span>
+      <p id="shopAddressText">Boutique AZNAG SHOP, Ouisselsate, Maroc — Livraison partout au Maroc.</p>
+      <a class="map-btn" id="mapLinkBtn" href="https://www.google.com/maps/search/?api=1&query=Ouisselsate+Morocco" target="_blank" rel="noopener noreferrer">
+        📍 Voir sur Maps
+      </a>
+    </div>
+  </nav>
+</aside>
+
 <section class="hero">
-  <small>AZNAG SHOP • COLLECTION MAROCAINE</small>
-  <h1>Élégance au quotidien</h1>
-  <p>Découvrez notre collection de vêtements<br>avec style, confort et élégance.</p>
-  <a href="#catalogue">DÉCOUVRIR LA COLLECTION</a>
+  <small id="heroTag">AZNAG SHOP • COLLECTION MAROCAINE</small>
+  <h1 id="heroTitle">Élégance au quotidien</h1>
+  <p id="heroDesc">Découvrez notre collection de vêtements<br>avec style, confort et élégance.</p>
+  <a href="#catalogue" id="heroCta">DÉCOUVRIR LA COLLECTION</a>
 </section>
 
 <main id="catalogue">
   <div class="sectiontitle">
-    <h2>Notre Collection</h2>
-    <p>Choisissez votre modèle préféré</p>
+    <h2 id="catalogTitle">Notre Collection</h2>
+    <p id="catalogSub">Choisissez votre modèle préféré</p>
   </div>
 
   <div class="filters">
-    <button class="active" onclick="filter('Tous',this)">Tous</button>
-    <button onclick="filter('Ensemble',this)">Ensembles</button>
-    <button onclick="filter('Jupe',this)">Jupes</button>
+    <button type="button" class="active" id="filterAll" onclick="filter('Tous',this)">Tous</button>
+    <button type="button" id="filterEnsemble" onclick="filter('Ensemble',this)">Ensembles</button>
+    <button type="button" id="filterJupe" onclick="filter('Jupe',this)">Jupes</button>
   </div>
 
   <div class="products" id="products"></div>
@@ -475,31 +717,31 @@ input::placeholder, textarea::placeholder { color: #829194; }
 
 <footer>
   <b>AZNAG SHOP</b><br>
-  Mode marocaine • Livraison au Maroc<br>
-  Commande facile sur WhatsApp
+  <span id="footerLine1">Mode marocaine • Livraison au Maroc</span><br>
+  <span id="footerLine2">Commande facile sur WhatsApp</span>
 </footer>
 
 <div class="overlay" id="overlay">
   <div class="modal">
-    <button class="close" onclick="closeCart()">✕</button>
-    <h2>Votre panier</h2>
+    <button type="button" class="close" onclick="closeCart()">✕</button>
+    <h2 id="cartModalTitle">Votre panier</h2>
     <div id="cartitems"></div>
     <div class="total" id="total">Total : 0 DH</div>
 
     <div id="checkout">
-      <label>Nom complet</label>
+      <label id="lblName">Nom complet</label>
       <input id="customer" placeholder="Votre nom">
 
-      <label>Téléphone</label>
+      <label id="lblPhone">Téléphone</label>
       <input id="phone" type="tel" placeholder="0642149046">
 
-      <label>Ville</label>
+      <label id="lblCity">Ville</label>
       <input id="city" placeholder="Votre ville">
 
-      <label>Adresse de livraison</label>
+      <label id="lblAddress">Adresse de livraison</label>
       <textarea id="address" placeholder="Adresse complète"></textarea>
 
-      <button class="primary" onclick="sendOrder()">Commander sur WhatsApp</button>
+      <button type="button" class="primary" id="whatsappBtn" onclick="sendOrder()">Commander sur WhatsApp</button>
     </div>
   </div>
 </div>
@@ -508,7 +750,7 @@ input::placeholder, textarea::placeholder { color: #829194; }
   <div class="picker-box">
     <div class="picker-head">
       <h3 id="pickerTitle">Choisir les options</h3>
-      <button class="close" onclick="closePicker()">✕</button>
+      <button type="button" class="close" onclick="closePicker()">✕</button>
     </div>
 
     <div class="gallery-wrap" id="galleryWrap">
@@ -521,13 +763,13 @@ input::placeholder, textarea::placeholder { color: #829194; }
     <div id="pickerPrice" class="price" style="margin-bottom:4px;"></div>
     <div id="pickerPromoNote" class="promo-note"></div>
 
-    <span class="picker-label">Couleur</span>
+    <span class="picker-label" id="lblColor">Couleur</span>
     <div class="chips" id="colorChips"></div>
 
-    <span class="picker-label">Taille</span>
+    <span class="picker-label" id="lblSize">Taille</span>
     <div class="chips" id="sizeChips"></div>
 
-    <span class="picker-label">Quantité</span>
+    <span class="picker-label" id="lblQty">Quantité</span>
     <div class="qty-row">
       <div class="qty-box">
         <button type="button" onclick="changeQty(-1)">−</button>
@@ -537,7 +779,7 @@ input::placeholder, textarea::placeholder { color: #829194; }
       <div id="pickerSubtotal" style="font-weight:800;color:var(--white);font-size:15px;"></div>
     </div>
 
-    <button class="primary" onclick="confirmPicker()">Ajouter au panier</button>
+    <button type="button" class="primary" id="addToCartBtn" onclick="confirmPicker()">Ajouter au panier</button>
   </div>
 </div>
 
@@ -546,6 +788,95 @@ const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
 const WHOLESALE_PRICE = 120;
 const WHOLESALE_MIN_QTY = 10;
+
+const UI_TEXT = {
+  fr: {
+    cartLabel: "Panier",
+    drawerTitle: "AZNAG SHOP",
+    langLabel: "Langue / اللغة",
+    socialLabel: "Réseaux sociaux",
+    addressLabel: "Adresse de la boutique",
+    shopAddress: "Boutique AZNAG SHOP, Ouisselsate, Maroc — Livraison partout au Maroc.",
+    mapBtn: "📍 Voir sur Maps",
+    heroTag: "AZNAG SHOP • COLLECTION MAROCAINE",
+    heroTitle: "Élégance au quotidien",
+    heroDesc: "Découvrez notre collection de vêtements<br>avec style, confort et élégance.",
+    heroCta: "DÉCOUVRIR LA COLLECTION",
+    catalogTitle: "Notre Collection",
+    catalogSub: "Choisissez votre modèle préféré",
+    filterAll: "Tous",
+    filterEnsemble: "Ensembles",
+    filterJupe: "Jupes",
+    chooseBtn: "Choisir",
+    footer1: "Mode marocaine • Livraison au Maroc",
+    footer2: "Commande facile sur WhatsApp",
+    cartTitle: "Votre panier",
+    emptyCart: "Votre panier est vide",
+    totalPrefix: "Total : ",
+    lblName: "Nom complet",
+    phName: "Votre nom",
+    lblPhone: "Téléphone",
+    lblCity: "Ville",
+    phCity: "Votre ville",
+    lblAddress: "Adresse de livraison",
+    phAddress: "Adresse complète",
+    whatsappBtn: "Commander sur WhatsApp",
+    lblColor: "Couleur",
+    lblSize: "Taille",
+    lblQty: "Quantité",
+    addToCart: "Ajouter au panier",
+    subtotalPrefix: "Sous-total : ",
+    normalTag: "Prix normal",
+    wholesaleTag: "Prix gros (10+)",
+    discountTag: (d) => `-${d} DH/pièce`,
+    tierWholesale: (w) => `Prix gros (10+ pièces) : ${w} DH / pièce`,
+    tierDiscount: (d, u) => `Remise -${d} DH / pièce (2 à 9 pièces) : ${u} DH / pièce`,
+    tierBase: (d, w) => `À partir de 2 pièces : -${d} DH/pièce • Dès 10 pièces : ${w} DH/pièce`
+  },
+  ar: {
+    cartLabel: "السلة",
+    drawerTitle: "أزناك شوب",
+    langLabel: "اللغة / Langue",
+    socialLabel: "وسائل التواصل الاجتماعي",
+    addressLabel: "عنوان المحل",
+    shopAddress: "محل AZNAG SHOP، الوسلاتية، المغرب — توصيل إلى جميع المدن المغربية.",
+    mapBtn: "📍 عرض على الخريطة",
+    heroTag: "AZNAG SHOP • تشكيلة مغربية",
+    heroTitle: "أناقة كل يوم",
+    heroDesc: "اكتشفي تشكيلتنا المختارة من الملابس<br>بأسلوب عصري، راحة وأناقة.",
+    heroCta: "اكتشفي التشكيلة",
+    catalogTitle: "تشكيلتنا",
+    catalogSub: "اختاري الموديل المفضل لديك",
+    filterAll: "الكل",
+    filterEnsemble: "أطقم",
+    filterJupe: "تنانير",
+    chooseBtn: "اختيار",
+    footer1: "أزياء مغربية • توصيل لجميع مدن المغرب",
+    footer2: "طلب سهل ومباشر عبر واتساب",
+    cartTitle: "سلة المشتريات",
+    emptyCart: "السلة فارغة حالياً",
+    totalPrefix: "المجموع : ",
+    lblName: "الاسم الكامل",
+    phName: "اكتبي اسمك الكامل",
+    lblPhone: "رقم الهاتف",
+    lblCity: "المدينة",
+    phCity: "مدينتك",
+    lblAddress: "عنوان التوصيل",
+    phAddress: "العنوان الكامل بالتفصيل",
+    whatsappBtn: "إتمام الطلب عبر واتساب",
+    lblColor: "اللون",
+    lblSize: "المقاس",
+    lblQty: "الكمية",
+    addToCart: "أضف إلى السلة",
+    subtotalPrefix: "المجموع الجزئي : ",
+    normalTag: "الثمن العادي",
+    wholesaleTag: "ثمن الجملة (+10)",
+    discountTag: (d) => `-${d} درهم/للقطعة`,
+    tierWholesale: (w) => `ثمن الجملة (10 قطع فأكثر) : ${w} درهم / للقطعة`,
+    tierDiscount: (d, u) => `تخفيض -${d} درهم / للقطعة (من 2 إلى 9 قطع) : ${u} درهم / للقطعة`,
+    tierBase: (d, w) => `ابتداءً من قطعتين : -${d} درهم/للقطعة • من 10 قطع : ${w} درهم/للقطعة`
+  }
+};
 
 const products = [
   {
@@ -566,6 +897,7 @@ const products = [
   }
 ];
 
+let currentLang = "fr";
 let cart = [];
 let currentFilter = "Tous";
 let selectedProduct = null;
@@ -574,6 +906,76 @@ let selectedSize = "";
 let selectedQty = 1;
 let galleryImages = [];
 let galleryIndex = 0;
+
+function t() {
+  return UI_TEXT[currentLang] || UI_TEXT.fr;
+}
+
+function openDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("show");
+}
+
+function closeDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("show");
+}
+
+function handleBackdropClick(e) {
+  if (e.target.id === "drawerBackdrop") {
+    closeDrawer();
+  }
+}
+
+function setLanguage(lang) {
+  currentLang = lang === "ar" ? "ar" : "fr";
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("rtl", currentLang === "ar");
+
+  document.getElementById("langFr").classList.toggle("active", currentLang === "fr");
+  document.getElementById("langAr").classList.toggle("active", currentLang === "ar");
+
+  const tr = t();
+  document.getElementById("cartLabel").textContent = tr.cartLabel;
+  document.getElementById("drawerTitle").textContent = tr.drawerTitle;
+  document.getElementById("langLabel").textContent = tr.langLabel;
+  document.getElementById("socialLabel").textContent = tr.socialLabel;
+  document.getElementById("addressLabel").textContent = tr.addressLabel;
+  document.getElementById("shopAddressText").textContent = tr.shopAddress;
+  document.getElementById("mapLinkBtn").textContent = tr.mapBtn;
+
+  document.getElementById("heroTag").textContent = tr.heroTag;
+  document.getElementById("heroTitle").textContent = tr.heroTitle;
+  document.getElementById("heroDesc").innerHTML = tr.heroDesc;
+  document.getElementById("heroCta").textContent = tr.heroCta;
+
+  document.getElementById("catalogTitle").textContent = tr.catalogTitle;
+  document.getElementById("catalogSub").textContent = tr.catalogSub;
+  document.getElementById("filterAll").textContent = tr.filterAll;
+  document.getElementById("filterEnsemble").textContent = tr.filterEnsemble;
+  document.getElementById("filterJupe").textContent = tr.filterJupe;
+
+  document.getElementById("footerLine1").textContent = tr.footer1;
+  document.getElementById("footerLine2").textContent = tr.footer2;
+
+  document.getElementById("cartModalTitle").textContent = tr.cartTitle;
+  document.getElementById("lblName").textContent = tr.lblName;
+  document.getElementById("customer").placeholder = tr.phName;
+  document.getElementById("lblPhone").textContent = tr.lblPhone;
+  document.getElementById("lblCity").textContent = tr.lblCity;
+  document.getElementById("city").placeholder = tr.phCity;
+  document.getElementById("lblAddress").textContent = tr.lblAddress;
+  document.getElementById("address").placeholder = tr.phAddress;
+  document.getElementById("whatsappBtn").textContent = tr.whatsappBtn;
+
+  document.getElementById("lblColor").textContent = tr.lblColor;
+  document.getElementById("lblSize").textContent = tr.lblSize;
+  document.getElementById("lblQty").textContent = tr.lblQty;
+  document.getElementById("addToCartBtn").textContent = tr.addToCart;
+
+  render();
+  updateCart();
+  updatePickerPricing();
+}
 
 function getUnitPrice(basePrice, qty) {
   if (qty >= WHOLESALE_MIN_QTY) {
@@ -586,16 +988,18 @@ function getUnitPrice(basePrice, qty) {
 }
 
 function getTierLabel(basePrice, qty) {
+  const tr = t();
   if (qty >= WHOLESALE_MIN_QTY) {
-    return `Prix gros (10+ pièces) : ${WHOLESALE_PRICE} DH / pièce`;
+    return tr.tierWholesale(WHOLESALE_PRICE);
   }
   if (qty >= 2) {
-    return `Remise -${MULTI_DISCOUNT} DH / pièce (2 à 9 pièces) : ${getUnitPrice(basePrice, qty)} DH / pièce`;
+    return tr.tierDiscount(MULTI_DISCOUNT, getUnitPrice(basePrice, qty));
   }
-  return `À partir de 2 pièces : -${MULTI_DISCOUNT} DH/pièce • Dès 10 pièces : ${WHOLESALE_PRICE} DH/pièce`;
+  return tr.tierBase(MULTI_DISCOUNT, WHOLESALE_PRICE);
 }
 
 function render() {
+  const tr = t();
   const list = products.filter(p => currentFilter === "Tous" || p.category === currentFilter);
   document.getElementById("products").innerHTML = list.map(p => `
     <article class="card">
@@ -603,7 +1007,7 @@ function render() {
       <div class="info">
         <h3>${p.name}</h3>
         <div class="price">${p.price} DH</div>
-        <button onclick="choose(${p.id})">Choisir</button>
+        <button type="button" onclick="choose(${p.id})">${tr.chooseBtn}</button>
       </div>
     </article>
   `).join("");
@@ -618,12 +1022,13 @@ function filter(category, btn) {
 
 function updatePickerPricing() {
   if (!selectedProduct) return;
+  const tr = t();
   const unitPrice = getUnitPrice(selectedProduct.price, selectedQty);
   const lineTotal = unitPrice * selectedQty;
 
   document.getElementById("pickerPrice").textContent = unitPrice + " DH";
   document.getElementById("pickerPromoNote").textContent = getTierLabel(selectedProduct.price, selectedQty);
-  document.getElementById("pickerSubtotal").textContent = `Sous-total : ${lineTotal} DH`;
+  document.getElementById("pickerSubtotal").textContent = `${tr.subtotalPrefix}${lineTotal} DH`;
 }
 
 function choose(id) {
@@ -732,17 +1137,19 @@ function confirmPicker() {
 }
 
 function getCartItemDetails(item) {
+  const tr = t();
   const qty = item.qty;
   const basePrice = item.basePrice ?? item.price ?? 0;
   const unitPrice = getUnitPrice(basePrice, qty);
   const lineTotal = unitPrice * qty;
-  let tag = "Prix normal";
-  if (qty >= WHOLESALE_MIN_QTY) tag = "Prix gros (10+)";
-  else if (qty >= 2) tag = `-${MULTI_DISCOUNT} DH/pièce`;
+  let tag = tr.normalTag;
+  if (qty >= WHOLESALE_MIN_QTY) tag = tr.wholesaleTag;
+  else if (qty >= 2) tag = tr.discountTag(MULTI_DISCOUNT);
   return { qty, basePrice, unitPrice, lineTotal, tag };
 }
 
 function updateCart() {
+  const tr = t();
   document.getElementById("count").textContent = cart.reduce((s, x) => s + x.qty, 0);
 
   document.getElementById("cartitems").innerHTML = cart.length
@@ -751,14 +1158,14 @@ function updateCart() {
       return `
         <div class="cartline">
           <div>${x.name}<br><small>${x.color} / ${x.size} × ${info.qty} (${info.unitPrice} DH • ${info.tag})</small><br>${info.lineTotal} DH</div>
-          <button onclick="removeItem(${i})">✕</button>
+          <button type="button" onclick="removeItem(${i})">✕</button>
         </div>
       `;
     }).join("")
-    : '<div class="empty">Votre panier est vide</div>';
+    : `<div class="empty">${tr.emptyCart}</div>`;
 
   const grandTotal = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
-  document.getElementById("total").textContent = "Total : " + grandTotal + " DH";
+  document.getElementById("total").textContent = tr.totalPrefix + grandTotal + " DH";
 }
 
 function removeItem(i) {
@@ -777,7 +1184,7 @@ function closeCart() {
 
 function sendOrder() {
   if (!cart.length) {
-    alert("Votre panier est vide");
+    alert(currentLang === "ar" ? "السلة فارغة" : "Votre panier est vide");
     return;
   }
 
@@ -787,7 +1194,7 @@ function sendOrder() {
   const address = document.getElementById("address").value.trim();
 
   if (!name || !phone || !city || !address) {
-    alert("Veuillez remplir tous les champs");
+    alert(currentLang === "ar" ? "المرجو ملء جميع الحقول" : "Veuillez remplir tous les champs");
     return;
   }
 
