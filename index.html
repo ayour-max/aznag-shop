@@ -259,7 +259,7 @@ body.rtl .social-link:hover {
   color: #001114;
 }
 
-/* HERO (TEXT-ONLY) */
+/* HERO */
 .hero {
   background: radial-gradient(ellipse at 50% 0%, #07383d 0%, #050505 62%);
   color: var(--white);
@@ -836,6 +836,8 @@ body.rtl .total { text-align: left; }
   <div class="filters">
     <button type="button" class="active" id="filterAll" onclick="filter('Tous',this)">Tous</button>
     <button type="button" id="filterEnsemble" onclick="filter('Ensemble',this)">Ensembles</button>
+    <button type="button" id="filterRobe" onclick="filter('Robe',this)">Robes</button>
+    <button type="button" id="filterAbaya" onclick="filter('Abaya',this)">Abayas</button>
     <button type="button" id="filterJupe" onclick="filter('Jupe',this)">Jupes</button>
   </div>
 
@@ -933,6 +935,8 @@ const UI_TEXT = {
     catalogSub: "Choisissez votre modèle préféré",
     filterAll: "Tous",
     filterEnsemble: "Ensembles",
+    filterRobe: "Robes",
+    filterAbaya: "Abayas",
     filterJupe: "Jupes",
     chooseBtn: "Choisir",
     footer1: "Mode marocaine • Livraison dans toutes les villes du Maroc",
@@ -976,6 +980,8 @@ const UI_TEXT = {
     catalogSub: "اختاري الموديل المفضل لديك",
     filterAll: "الكل",
     filterEnsemble: "أطقم",
+    filterRobe: "فساتين",
+    filterAbaya: "عبايات",
     filterJupe: "تنانير",
     chooseBtn: "اختيار",
     footer1: "أزياء مغربية • التوصيل متوفر لجميع المدن المغربية",
@@ -1005,9 +1011,13 @@ const UI_TEXT = {
   }
 };
 
+const DEFAULT_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
+const DEFAULT_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
+
 const products = [
+  // Jupes
   {
-    id: 2,
+    id: 1,
     name: "JUPE YARA",
     category: "Jupe",
     price: 219,
@@ -1019,8 +1029,124 @@ const products = [
       "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
       "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png"
     ],
-    colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
-    sizes: ["M", "L", "XL", "XXL", "XXXL"]
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+
+  // Ensembles
+  {
+    id: 2,
+    name: "ENSEMBLE MASILYA",
+    category: "Ensemble",
+    price: 249,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 3,
+    name: "ENSEMBLE YARA",
+    category: "Ensemble",
+    price: 249,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 4,
+    name: "ENSEMBLE TELLA",
+    category: "Ensemble",
+    price: 249,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 5,
+    name: "ENSEMBLE SAMAR",
+    category: "Ensemble",
+    price: 249,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+
+  // La Robe
+  {
+    id: 6,
+    name: "ROBE ATENA",
+    category: "Robe",
+    price: 229,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 7,
+    name: "ROBE SILN",
+    category: "Robe",
+    price: 229,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 8,
+    name: "ROBE SIRIN",
+    category: "Robe",
+    price: 229,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 9,
+    name: "ROBE NATIR",
+    category: "Robe",
+    price: 229,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+
+  // Abaya
+  {
+    id: 10,
+    name: "ABAYA ASSIL",
+    category: "Abaya",
+    price: 259,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 11,
+    name: "ABAYA TINASS",
+    category: "Abaya",
+    price: 259,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
+  },
+  {
+    id: 12,
+    name: "ABAYA ASILL",
+    category: "Abaya",
+    price: 259,
+    image: "",
+    images: [],
+    colors: DEFAULT_COLORS,
+    sizes: DEFAULT_SIZES
   }
 ];
 
@@ -1091,6 +1217,8 @@ function setLanguage(lang) {
   document.getElementById("catalogSub").textContent = tr.catalogSub;
   document.getElementById("filterAll").textContent = tr.filterAll;
   document.getElementById("filterEnsemble").textContent = tr.filterEnsemble;
+  document.getElementById("filterRobe").textContent = tr.filterRobe;
+  document.getElementById("filterAbaya").textContent = tr.filterAbaya;
   document.getElementById("filterJupe").textContent = tr.filterJupe;
 
   document.getElementById("footerLine1").textContent = tr.footer1;
