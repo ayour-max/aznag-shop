@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>AZNAG SHOP | Mode Marocaine</title>
 <style>
 
@@ -22,8 +22,12 @@ body {
   background: var(--black);
   color: var(--white);
   font-family: Arial, sans-serif;
+  touch-action: manipulation;
 }
 button { cursor: pointer; border: 0; font: inherit; }
+button, a, .thumb, .gallery-wrap, .picker-box, .modal {
+  touch-action: manipulation;
+}
 
 /* HEADER */
 header {
@@ -554,8 +558,8 @@ const products = [
       "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
       "647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",
       "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
-      "11CC1FAD-426A-4741-8E4D-F6626BFC63B0.png",
-      "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png"
+      "صورة-4.jpg",
+      "صورة-5.jpg"
     ],
     colors: ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"],
     sizes: ["M", "L", "XL", "XXL", "XXXL"]
