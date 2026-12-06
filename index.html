@@ -391,6 +391,13 @@ input::placeholder, textarea::placeholder { color: #829194; }
   border-color: var(--cyan);
   font-weight: 800;
 }
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .qty-box {
   display: inline-flex;
   align-items: center;
@@ -409,6 +416,15 @@ input::placeholder, textarea::placeholder { color: #829194; }
   font-weight: 900;
 }
 .qty-box b { min-width: 20px; text-align: center; color: var(--cyan); }
+.promo-note {
+  font-size: 12px;
+  color: var(--cyan);
+  background: #0b2225;
+  border: 1px solid #1d4a50;
+  padding: 7px 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
 
 @media (min-width: 700px) {
   .products { grid-template-columns: repeat(4, 1fr); }
@@ -499,6 +515,7 @@ input::placeholder, textarea::placeholder { color: #829194; }
     <div class="thumbs" id="pickerThumbs"></div>
 
     <div id="pickerPrice" class="price" style="margin-bottom:4px;"></div>
+    <div id="pickerPromoNote" class="promo-note"></div>
 
     <span class="picker-label">Couleur</span>
     <div class="chips" id="colorChips"></div>
@@ -507,10 +524,13 @@ input::placeholder, textarea::placeholder { color: #829194; }
     <div class="chips" id="sizeChips"></div>
 
     <span class="picker-label">Quantité</span>
-    <div class="qty-box">
-      <button type="button" onclick="changeQty(-1)">−</button>
-      <b id="pickerQty">1</b>
-      <button type="button" onclick="changeQty(1)">+</button>
+    <div class="qty-row">
+      <div class="qty-box">
+        <button type="button" onclick="changeQty(-1)">−</button>
+        <b id="pickerQty">1</b>
+        <button type="button" onclick="changeQty(1)">+</button>
+      </div>
+      <div id="pickerSubtotal" style="font-weight:800;color:var(--white);font-size:15px;"></div>
     </div>
 
     <button class="primary" onclick="confirmPicker()">Ajouter au panier</button>
@@ -519,6 +539,9 @@ input::placeholder, textarea::placeholder { color: #829194; }
 
 <script>
 const WHATSAPP = "212642149046";
+const MULTI_DISCOUNT = 25;
+const WHOLESALE_PRICE = 120;
+const WHOLESALE_MIN_QTY = 10;
 
 const products = [
   {
@@ -548,6 +571,26 @@ let selectedQty = 1;
 let galleryImages = [];
 let galleryIndex = 0;
 
+function getUnitPrice(basePrice, qty) {
+  if (qty >= WHOLESALE_MIN_QTY) {
+    return WHOLESALE_PRICE;
+  }
+  if (qty >= 2) {
+    return Math.max(0, basePrice - MULTI_DISCOUNT);
+  }
+  return basePrice;
+}
+
+function getTierLabel(basePrice, qty) {
+  if (qty >= WHOLESALE_MIN_QTY) {
+    return `Prix gros (10+ pièces) : ${WHOLESALE_PRICE} DH / pièce`;
+  }
+  if (qty >= 2) {
+    return `Remise -${MULTI_DISCOUNT} DH / pièce (2 à 9 pièces) : ${getUnitPrice(basePrice, qty)} DH / pièce`;
+  }
+  return `À partir de 2 pièces : -${MULTI_DISCOUNT} DH/pièce • Dès 10 pièces : ${WHOLESALE_PRICE} DH/pièce`;
+}
+
 function render() {
   const list = products.filter(p => currentFilter === "Tous" || p.category === currentFilter);
   document.getElementById("products").innerHTML = list.map(p => `
@@ -569,6 +612,16 @@ function filter(category, btn) {
   render();
 }
 
+function updatePickerPricing() {
+  if (!selectedProduct) return;
+  const unitPrice = getUnitPrice(selectedProduct.price, selectedQty);
+  const lineTotal = unitPrice * selectedQty;
+
+  document.getElementById("pickerPrice").textContent = unitPrice + " DH";
+  document.getElementById("pickerPromoNote").textContent = getTierLabel(selectedProduct.price, selectedQty);
+  document.getElementById("pickerSubtotal").textContent = `Sous-total : ${lineTotal} DH`;
+}
+
 function choose(id) {
   selectedProduct = products.find(x => x.id === id);
   if (!selectedProduct) return;
@@ -583,8 +636,8 @@ function choose(id) {
   galleryIndex = 0;
 
   document.getElementById("pickerTitle").textContent = selectedProduct.name;
-  document.getElementById("pickerPrice").textContent = selectedProduct.price + " DH";
   document.getElementById("pickerQty").textContent = selectedQty;
+  updatePickerPricing();
 
   renderGallery();
 
@@ -652,6 +705,7 @@ function selectSize(size, btn) {
 function changeQty(delta) {
   selectedQty = Math.max(1, selectedQty + delta);
   document.getElementById("pickerQty").textContent = selectedQty;
+  updatePickerPricing();
 }
 
 function closePicker() {
@@ -663,7 +717,7 @@ function confirmPicker() {
   cart.push({
     id: selectedProduct.id,
     name: selectedProduct.name,
-    price: selectedProduct.price,
+    basePrice: selectedProduct.price,
     color: selectedColor,
     size: selectedSize,
     qty: selectedQty
@@ -673,20 +727,34 @@ function confirmPicker() {
   openCart();
 }
 
+function getCartItemDetails(item) {
+  const qty = item.qty;
+  const basePrice = item.basePrice ?? item.price ?? 0;
+  const unitPrice = getUnitPrice(basePrice, qty);
+  const lineTotal = unitPrice * qty;
+  let tag = "Prix normal";
+  if (qty >= WHOLESALE_MIN_QTY) tag = "Prix gros (10+)";
+  else if (qty >= 2) tag = `-${MULTI_DISCOUNT} DH/pièce`;
+  return { qty, basePrice, unitPrice, lineTotal, tag };
+}
+
 function updateCart() {
   document.getElementById("count").textContent = cart.reduce((s, x) => s + x.qty, 0);
 
   document.getElementById("cartitems").innerHTML = cart.length
-    ? cart.map((x, i) => `
-      <div class="cartline">
-        <div>${x.name}<br><small>${x.color} / ${x.size} × ${x.qty}</small><br>${x.price * x.qty} DH</div>
-        <button onclick="removeItem(${i})">✕</button>
-      </div>
-    `).join("")
+    ? cart.map((x, i) => {
+      const info = getCartItemDetails(x);
+      return `
+        <div class="cartline">
+          <div>${x.name}<br><small>${x.color} / ${x.size} × ${info.qty} (${info.unitPrice} DH • ${info.tag})</small><br>${info.lineTotal} DH</div>
+          <button onclick="removeItem(${i})">✕</button>
+        </div>
+      `;
+    }).join("")
     : '<div class="empty">Votre panier est vide</div>';
 
-  document.getElementById("total").textContent =
-    "Total : " + cart.reduce((s, x) => s + x.price * x.qty, 0) + " DH";
+  const grandTotal = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+  document.getElementById("total").textContent = "Total : " + grandTotal + " DH";
 }
 
 function removeItem(i) {
@@ -719,11 +787,12 @@ function sendOrder() {
     return;
   }
 
-  const items = cart.map(x =>
-    `- ${x.name} | ${x.color} | ${x.size} | Qté ${x.qty} | ${x.price * x.qty} DH`
-  ).join("\n");
+  const items = cart.map(x => {
+    const info = getCartItemDetails(x);
+    return `- ${x.name} | ${x.color} | ${x.size} | Qté ${info.qty} | ${info.unitPrice} DH/pièce (${info.tag}) | ${info.lineTotal} DH`;
+  }).join("\n");
 
-  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  const total = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
 
   const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
 
