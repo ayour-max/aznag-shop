@@ -7,7 +7,7 @@ const AZNAG_PRODUCTS = [
     name: "JUPE YARA",
     category: "Jupe",
     price: 220,
-    image: "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
+    image: "EB98DD17-77E3-4509-B69B-3A00C98DC49F.png",
     images: [
       "11CC1FAD-426A-4741-8E4D-F6626BFC63B0.png",
       "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
