@@ -551,7 +551,7 @@ main {
   box-shadow: 0 5px 22px #00000070;
   opacity: 0;
   filter: blur(8px);
-  transform: scale(0.8) translateY(18px);
+  transform: scale(0.8) translateY(16px);
   will-change: transform, filter, opacity;
   transition:
     opacity .55s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
@@ -1580,4 +1580,620 @@ const UI_TEXT = {
     lblColor: "اللون",
     lblSize: "المقاس",
     inlineGuideBtn: "📏 دليل المقاسات",
-    lbl
+    lblQty: "الكمية",
+    addToCart: "أضف إلى السلة",
+    subtotalPrefix: "المجموع الجزئي : ",
+    sizeModalTitle: "📏 مقاسات مقترحة",
+    sizeModalSub: "اختاري المقاس المناسب لك حسب الطول الكلي والوزن :",
+    thSize: "المقاس المقترح",
+    thHeight: "الطول (سنتيم)",
+    thWeight: "الوزن (كلغرام)",
+    sizeTipText: "💡 إذا كان قياسك بين مقاسين أو كنتِ تفضلين قصة مريحة وفضفاضة، اختاري المقاس الأكبر.",
+    lblComplaintName: "الاسم الكامل",
+    phComplaintName: "اكتب اسمك",
+    lblComplaintMsg: "نص الشكاية أو الملاحظة",
+    phComplaintMsg: "اكتب تفاصيل الشكاية أو رقم الطلب...",
+    sendComplaintBtn: "إرسال الشكاية عبر واتساب",
+    normalTag: "الثمن العادي",
+    wholesaleTag: "ثمن الجملة (+10)",
+    discountTag: (d) => `-${d} درهم/للقطعة`,
+    tierWholesale: (w) => `ثمن الجملة (10 قطع فأكثر) : ${w} درهم / للقطعة`,
+    tierDiscount: (d, u) => `تخفيض -${d} درهم / للقطعة (من 2 إلى 9 قطع) : ${u} درهم / للقطعة`,
+    tierBase: (d, w) => `ابتداءً من قطعتين : -${d} درهم/للقطعة • من 10 قطع : ${w} درهم/للقطعة`
+  }
+};
+
+function getCatalogProducts() {
+  if (Array.isArray(window.products) && window.products.length) return window.products;
+  if (typeof AZNAG_PRODUCTS !== "undefined" && Array.isArray(AZNAG_PRODUCTS)) return AZNAG_PRODUCTS;
+  return [];
+}
+
+let currentLang = "fr";
+let activeInfoSection = "discounts";
+let cart = [];
+let currentFilter = "Tous";
+let selectedProduct = null;
+let selectedColor = "";
+let selectedSize = "";
+let selectedQty = 1;
+let galleryImages = [];
+let galleryIndex = 0;
+
+let cardObserver = null;
+
+function revealInViewportCards() {
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  document.querySelectorAll("#products .card:not(.is-visible)").forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < vh + 40 && rect.bottom > -40) {
+      requestAnimationFrame(() => card.classList.add("is-visible"));
+      if (cardObserver) cardObserver.unobserve(card);
+    }
+  });
+}
+
+function setupCardScrollAnimation() {
+  const cards = Array.from(document.querySelectorAll("#products .card"));
+  if (!cards.length) return;
+
+  cards.forEach((card, idx) => {
+    const colIndex = idx % 2;
+    card.style.setProperty("--card-delay", `${colIndex * 70}ms`);
+  });
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    cards.forEach(card => card.classList.add("is-visible"));
+    return;
+  }
+
+  if (cardObserver) {
+    cardObserver.disconnect();
+    cardObserver = null;
+  }
+
+  if ("IntersectionObserver" in window) {
+    cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          requestAnimationFrame(() => entry.target.classList.add("is-visible"));
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.01,
+      rootMargin: "0px 0px 40px 0px"
+    });
+
+    cards.forEach(card => cardObserver.observe(card));
+  } else {
+    cards.forEach(card => card.classList.add("is-visible"));
+  }
+
+  revealInViewportCards();
+  setTimeout(revealInViewportCards, 120);
+}
+
+window.addEventListener("scroll", revealInViewportCards, { passive: true });
+window.addEventListener("resize", revealInViewportCards, { passive: true });
+
+function t() {
+  return UI_TEXT[currentLang] || UI_TEXT.fr;
+}
+
+function openDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("show");
+}
+
+function closeDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("show");
+}
+
+function handleBackdropClick(e) {
+  if (e.target.id === "drawerBackdrop") {
+    closeDrawer();
+  }
+}
+
+function handleOverlayClick(e) {
+  if (e.target.id === "overlay") {
+    closeCart();
+  }
+}
+
+function handlePickerBackdropClick(e) {
+  if (e.target.id === "pickerOverlay") {
+    closePicker();
+  }
+}
+
+function openSizeGuide(fromDrawer = false) {
+  if (fromDrawer) {
+    closeDrawer();
+  }
+  document.getElementById("sizeOverlay").classList.add("show");
+}
+
+function closeSizeGuide() {
+  document.getElementById("sizeOverlay").classList.remove("show");
+}
+
+function handleSizeBackdropClick(e) {
+  if (e.target.id === "sizeOverlay") {
+    closeSizeGuide();
+  }
+}
+
+function renderInfoModalContent(section) {
+  const titleEl = document.getElementById("infoModalTitle");
+  const contentEl = document.getElementById("infoModalContent");
+  const complaintBox = document.getElementById("complaintFormBox");
+  const tr = t();
+
+  document.getElementById("lblComplaintName").textContent = tr.lblComplaintName;
+  document.getElementById("complaintName").placeholder = tr.phComplaintName;
+  document.getElementById("lblComplaintMsg").textContent = tr.lblComplaintMsg;
+  document.getElementById("complaintMsg").placeholder = tr.phComplaintMsg;
+  document.getElementById("sendComplaintBtn").textContent = tr.sendComplaintBtn;
+
+  if (section === "discounts") {
+    titleEl.textContent = tr.lineDiscounts;
+    complaintBox.style.display = "none";
+    if (currentLang === "ar") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• من قطعتين إلى 9 قطع:</strong> تخفيض <b>-${MULTI_DISCOUNT} DH</b> على كل قطعة.<br>
+          <strong>• من 10 قطع فأكثر (جملة):</strong> ثمن خاص <b>${WHOLESALE_PRICE} DH</b> للقطعة.
+        </div>
+        <p>يتم احتساب التخفيض تلقائياً عند اختيار الكمية داخل نافذة المنتوج أو في السلة.</p>
+      `;
+    } else if (currentLang === "en") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• From 2 to 9 items:</strong> <b>-${MULTI_DISCOUNT} DH</b> discount per item.<br>
+          <strong>• From 10+ items (wholesale):</strong> special rate of <b>${WHOLESALE_PRICE} DH</b> per item.
+        </div>
+        <p>Discounts are calculated automatically based on the quantity selected in the product modal or cart.</p>
+      `;
+    } else {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• De 2 à 9 pièces :</strong> remise de <b>-${MULTI_DISCOUNT} DH</b> par pièce.<br>
+          <strong>• Dès 10 pièces (gros) :</strong> tarif spécial à <b>${WHOLESALE_PRICE} DH</b> par pièce.
+        </div>
+        <p>La remise est appliquée automatiquement selon la quantité sélectionnée dans la fiche produit ou le panier.</p>
+      `;
+    }
+  } else if (section === "perfumes") {
+    titleEl.textContent = tr.linePerfumes;
+    complaintBox.style.display = "none";
+    if (currentLang === "ar") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• تشكيلة عطور AZNAG SHOP:</strong> روائح شرقية وعصرية تدوم طويلاً.
+        </div>
+        <p>للطلب أو الاستفسار عن العطور المتوفرة حالياً، يمكنك التواصل معنا مباشرة عبر واتساب.</p>
+        <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("مرحباً AZNAG SHOP، أريد الاستفسار عن قسم العطور.")}" target="_blank" rel="noopener noreferrer">💬 الاستفسار عبر واتساب</a>
+      `;
+    } else if (currentLang === "en") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• AZNAG SHOP Perfumes:</strong> long-lasting oriental and modern scents.
+        </div>
+        <p>To order or check available fragrances, message us directly on WhatsApp.</p>
+        <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello AZNAG SHOP, I would like info about your Perfumes section.")}" target="_blank" rel="noopener noreferrer">💬 Ask on WhatsApp</a>
+      `;
+    } else {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• Collection Parfums AZNAG SHOP :</strong> fragrances orientales et modernes longue tenue.
+        </div>
+        <p>Pour commander ou demander les parfums disponibles, contactez-nous directement sur WhatsApp.</p>
+        <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour AZNAG SHOP, je souhaite des informations sur la collection Parfums.")}" target="_blank" rel="noopener noreferrer">💬 Demander sur WhatsApp</a>
+      `;
+    }
+  } else {
+    titleEl.textContent = tr.lineComplaints;
+    complaintBox.style.display = "block";
+    if (currentLang === "ar") {
+      contentEl.innerHTML = `
+        <p>إذا كانت لديك شكاية أو ملاحظة بخصوص طلب أو منتوج، اكتبها هنا وسنرسلها مباشرة إلى واتساب المتجر.</p>
+      `;
+    } else if (currentLang === "en") {
+      contentEl.innerHTML = `
+        <p>If you have any complaint or feedback about an order or product, send it directly to our WhatsApp support.</p>
+      `;
+    } else {
+      contentEl.innerHTML = `
+        <p>Pour toute réclamation ou remarque concernant une commande ou un produit, envoyez-nous un message direct sur WhatsApp.</p>
+      `;
+    }
+  }
+}
+
+function openInfoModal(section) {
+  closeDrawer();
+  activeInfoSection = section;
+  renderInfoModalContent(section);
+  document.getElementById("infoOverlay").classList.add("show");
+}
+
+function closeInfoModal() {
+  document.getElementById("infoOverlay").classList.remove("show");
+}
+
+function handleInfoBackdropClick(e) {
+  if (e.target.id === "infoOverlay") {
+    closeInfoModal();
+  }
+}
+
+function sendComplaint() {
+  const cname = document.getElementById("complaintName").value.trim();
+  const cmsg = document.getElementById("complaintMsg").value.trim();
+  if (!cmsg) {
+    alert(
+      currentLang === "ar"
+        ? "المرجو كتابة نص الشكاية أولاً"
+        : currentLang === "en"
+          ? "Please enter your complaint details first"
+          : "Veuillez saisir votre réclamation"
+    );
+    return;
+  }
+  const text = currentLang === "ar"
+    ? `📩 شكاية جديدة - AZNAG SHOP\nالاسم: ${cname || "غير مذكور"}\nالتفاصيل: ${cmsg}`
+    : currentLang === "en"
+      ? `📩 New complaint - AZNAG SHOP\nName: ${cname || "Not specified"}\nDetails: ${cmsg}`
+      : `📩 Nouvelle réclamation - AZNAG SHOP\nNom : ${cname || "Non précisé"}\nDétails : ${cmsg}`;
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank");
+  document.getElementById("complaintMsg").value = "";
+  closeInfoModal();
+}
+
+function setLanguage(lang) {
+  currentLang = ["fr", "en", "ar"].includes(lang) ? lang : "fr";
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("rtl", currentLang === "ar");
+
+  document.getElementById("langFr").classList.toggle("active", currentLang === "fr");
+  document.getElementById("langEn").classList.toggle("active", currentLang === "en");
+  document.getElementById("langAr").classList.toggle("active", currentLang === "ar");
+
+  const tr = t();
+  document.getElementById("cartLabel").textContent = tr.cartLabel;
+  document.getElementById("drawerTitle").innerHTML = tr.drawerTitle;
+  document.getElementById("drawerSubTitle").textContent = tr.drawerSubTitle;
+  document.getElementById("langLabel").textContent = tr.langLabel;
+  document.getElementById("guideDrawerLabel").textContent = tr.guideDrawerLabel;
+  document.getElementById("drawerGuideBtnText").textContent = tr.drawerGuideBtnText;
+  document.getElementById("drawerGuideDesc").textContent = tr.drawerGuideDesc;
+  document.getElementById("drawerGuideSub").textContent = tr.drawerGuideSub;
+  document.getElementById("linesDrawerLabel").textContent = tr.linesDrawerLabel;
+  document.getElementById("lineDiscounts").textContent = tr.lineDiscounts;
+  document.getElementById("lineDiscountsDesc").textContent = tr.lineDiscountsDesc;
+  document.getElementById("lineDiscountsSub").textContent = tr.lineDiscountsSub;
+  document.getElementById("linePerfumes").textContent = tr.linePerfumes;
+  document.getElementById("linePerfumesDesc").textContent = tr.linePerfumesDesc;
+  document.getElementById("linePerfumesSub").textContent = tr.linePerfumesSub;
+  document.getElementById("lineComplaints").textContent = tr.lineComplaints;
+  document.getElementById("lineComplaintsDesc").textContent = tr.lineComplaintsDesc;
+  document.getElementById("lineComplaintsSub").textContent = tr.lineComplaintsSub;
+  document.getElementById("socialLabel").textContent = tr.socialLabel;
+  document.getElementById("waSubDesc").textContent = tr.waSubDesc;
+  document.getElementById("igSubDesc").textContent = tr.igSubDesc;
+  document.getElementById("fbSubDesc").textContent = tr.fbSubDesc;
+  document.getElementById("addressLabel").textContent = tr.addressLabel;
+  document.getElementById("shopAddressText").textContent = tr.shopAddress;
+  document.querySelector("#mapLinkBtn span").textContent = tr.mapBtnText;
+  document.getElementById("drawerFootText").textContent = tr.drawerFootText;
+
+  document.getElementById("heroTag").textContent = tr.heroTag;
+  document.getElementById("heroTitle").textContent = tr.heroTitle;
+  document.getElementById("heroDesc").innerHTML = tr.heroDesc;
+  document.getElementById("heroCta").textContent = tr.heroCta;
+
+  document.getElementById("catalogTitle").textContent = tr.catalogTitle;
+  document.getElementById("catalogSub").textContent = tr.catalogSub;
+  document.getElementById("filterAll").textContent = tr.filterAll;
+  document.getElementById("filterEnsemble").textContent = tr.filterEnsemble;
+  document.getElementById("filterRobe").textContent = tr.filterRobe;
+  document.getElementById("filterAbaya").textContent = tr.filterAbaya;
+  document.getElementById("filterJupe").textContent = tr.filterJupe;
+
+  document.getElementById("footerLine1").textContent = tr.footer1;
+  document.getElementById("termsLink").textContent = tr.termsLink;
+
+  document.getElementById("cartModalTitle").textContent = tr.cartTitle;
+  document.getElementById("lblName").textContent = tr.lblName;
+  document.getElementById("customer").placeholder = tr.phName;
+  document.getElementById("lblPhone").textContent = tr.lblPhone;
+  document.getElementById("lblCity").textContent = tr.lblCity;
+  document.getElementById("city").placeholder = tr.phCity;
+  document.getElementById("lblAddress").textContent = tr.lblAddress;
+  document.getElementById("address").placeholder = tr.phAddress;
+  document.getElementById("whatsappBtn").textContent = tr.whatsappBtn;
+
+  document.getElementById("lblColor").textContent = tr.lblColor;
+  document.getElementById("lblSize").textContent = tr.lblSize;
+  document.getElementById("inlineGuideBtn").textContent = tr.inlineGuideBtn;
+  document.getElementById("lblQty").textContent = tr.lblQty;
+  document.getElementById("addToCartBtn").textContent = tr.addToCart;
+
+  document.getElementById("sizeModalTitle").textContent = tr.sizeModalTitle;
+  document.getElementById("sizeModalSub").textContent = tr.sizeModalSub;
+  document.getElementById("thSize").textContent = tr.thSize;
+  document.getElementById("thHeight").textContent = tr.thHeight;
+  document.getElementById("thWeight").textContent = tr.thWeight;
+  document.getElementById("sizeTipText").textContent = tr.sizeTipText;
+
+  renderInfoModalContent(activeInfoSection);
+  render();
+  updateCart();
+  updatePickerPricing();
+}
+
+function getUnitPrice(basePrice, qty) {
+  if (qty >= WHOLESALE_MIN_QTY) {
+    return WHOLESALE_PRICE;
+  }
+  if (qty >= 2) {
+    return Math.max(0, basePrice - MULTI_DISCOUNT);
+  }
+  return basePrice;
+}
+
+function getTierLabel(basePrice, qty) {
+  const tr = t();
+  if (qty >= WHOLESALE_MIN_QTY) {
+    return tr.tierWholesale(WHOLESALE_PRICE);
+  }
+  if (qty >= 2) {
+    return tr.tierDiscount(MULTI_DISCOUNT, getUnitPrice(basePrice, qty));
+  }
+  return tr.tierBase(MULTI_DISCOUNT, WHOLESALE_PRICE);
+}
+
+function render() {
+  const tr = t();
+  const allProds = getCatalogProducts();
+  const list = allProds.filter(p => currentFilter === "Tous" || p.category === currentFilter);
+  document.getElementById("products").innerHTML = list.map(p => `
+    <article class="card">
+      <div class="photo">${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;background:#080B0C;">` : "👗"}<span>${p.category}</span></div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <div class="price">${p.price} DH</div>
+        <button type="button" onclick="choose(${p.id})">${tr.chooseBtn}</button>
+      </div>
+    </article>
+  `).join("");
+  setupCardScrollAnimation();
+}
+
+function filter(category, btn) {
+  currentFilter = category;
+  document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function updatePickerPricing() {
+  if (!selectedProduct) return;
+  const tr = t();
+  const unitPrice = getUnitPrice(selectedProduct.price, selectedQty);
+  const lineTotal = unitPrice * selectedQty;
+
+  document.getElementById("pickerPrice").textContent = unitPrice + " DH";
+  document.getElementById("pickerPromoNote").textContent = getTierLabel(selectedProduct.price, selectedQty);
+  document.getElementById("pickerSubtotal").textContent = `${tr.subtotalPrefix}${lineTotal} DH`;
+}
+
+function choose(id) {
+  selectedProduct = getCatalogProducts().find(x => x.id === id);
+  if (!selectedProduct) return;
+
+  selectedColor = selectedProduct.colors[0] || "";
+  selectedSize = selectedProduct.sizes[0] || "";
+  selectedQty = 1;
+
+  galleryImages = (selectedProduct.images && selectedProduct.images.length)
+    ? selectedProduct.images
+    : (selectedProduct.image ? [selectedProduct.image] : []);
+  galleryIndex = 0;
+
+  document.getElementById("pickerTitle").textContent = selectedProduct.name;
+  document.getElementById("pickerQty").textContent = selectedQty;
+  updatePickerPricing();
+
+  renderGallery(false);
+
+  document.getElementById("colorChips").innerHTML = selectedProduct.colors.map((c, idx) =>
+    `<button type="button" class="chip ${c === selectedColor ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectColor('${c}', this)">${c}</button>`
+  ).join("");
+
+  document.getElementById("sizeChips").innerHTML = selectedProduct.sizes.map((s, idx) =>
+    `<button type="button" class="chip ${s === selectedSize ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectSize('${s}', this)">${s}</button>`
+  ).join("");
+
+  document.getElementById("pickerOverlay").classList.add("show");
+}
+
+function renderGallery(animatePhoto = true) {
+  const wrap = document.getElementById("galleryWrap");
+  const thumbs = document.getElementById("pickerThumbs");
+  const mainImg = document.getElementById("pickerMainImg");
+  const prevBtn = document.getElementById("galPrev");
+  const nextBtn = document.getElementById("galNext");
+
+  if (!galleryImages.length) {
+    wrap.style.display = "none";
+    thumbs.style.display = "none";
+    return;
+  }
+
+  wrap.style.display = "flex";
+  mainImg.src = galleryImages[galleryIndex];
+  mainImg.alt = selectedProduct.name;
+
+  if (animatePhoto) {
+    mainImg.classList.remove("photo-swap");
+    void mainImg.offsetWidth;
+    mainImg.classList.add("photo-swap");
+  }
+
+  const hasMultiple = galleryImages.length > 1;
+  prevBtn.style.display = hasMultiple ? "block" : "none";
+  nextBtn.style.display = hasMultiple ? "block" : "none";
+  thumbs.style.display = hasMultiple ? "flex" : "none";
+
+  thumbs.innerHTML = hasMultiple ? galleryImages.map((src, idx) =>
+    `<img src="${src}" class="thumb ${idx === galleryIndex ? "active" : ""}" onclick="setPhoto(${idx})">`
+  ).join("") : "";
+}
+
+function stepPhoto(dir) {
+  if (galleryImages.length <= 1) return;
+  galleryIndex = (galleryIndex + dir + galleryImages.length) % galleryImages.length;
+  renderGallery(true);
+}
+
+function setPhoto(idx) {
+  galleryIndex = idx;
+  renderGallery(true);
+}
+
+function selectColor(color, btn) {
+  selectedColor = color;
+  document.querySelectorAll("#colorChips .chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function selectSize(size, btn) {
+  selectedSize = size;
+  document.querySelectorAll("#sizeChips .chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function changeQty(delta) {
+  selectedQty = Math.max(1, selectedQty + delta);
+  const qtyEl = document.getElementById("pickerQty");
+  qtyEl.textContent = selectedQty;
+  qtyEl.classList.remove("bump");
+  void qtyEl.offsetWidth;
+  qtyEl.classList.add("bump");
+  updatePickerPricing();
+}
+
+function closePicker() {
+  document.getElementById("pickerOverlay").classList.remove("show");
+}
+
+function confirmPicker() {
+  if (!selectedProduct || !selectedColor || !selectedSize) return;
+  cart.push({
+    id: selectedProduct.id,
+    name: selectedProduct.name,
+    basePrice: selectedProduct.price,
+    color: selectedColor,
+    size: selectedSize,
+    qty: selectedQty
+  });
+  updateCart();
+  closePicker();
+  setTimeout(openCart, 160);
+}
+
+function getCartItemDetails(item) {
+  const tr = t();
+  const qty = item.qty;
+  const basePrice = item.basePrice ?? item.price ?? 0;
+  const unitPrice = getUnitPrice(basePrice, qty);
+  const lineTotal = unitPrice * qty;
+  let tag = tr.normalTag;
+  if (qty >= WHOLESALE_MIN_QTY) tag = tr.wholesaleTag;
+  else if (qty >= 2) tag = tr.discountTag(MULTI_DISCOUNT);
+  return { qty, basePrice, unitPrice, lineTotal, tag };
+}
+
+function updateCart() {
+  const tr = t();
+  document.getElementById("count").textContent = cart.reduce((s, x) => s + x.qty, 0);
+
+  document.getElementById("cartitems").innerHTML = cart.length
+    ? cart.map((x, i) => {
+      const info = getCartItemDetails(x);
+      return `
+        <div class="cartline">
+          <div>${x.name}<br><small>${x.color} / ${x.size} × ${info.qty} (${info.unitPrice} DH • ${info.tag})</small><br>${info.lineTotal} DH</div>
+          <button type="button" onclick="removeItem(${i})">✕</button>
+        </div>
+      `;
+    }).join("")
+    : `<div class="empty">${tr.emptyCart}</div>`;
+
+  const grandTotal = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+  document.getElementById("total").textContent = tr.totalPrefix + grandTotal + " DH";
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  updateCart();
+}
+
+function openCart() {
+  updateCart();
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function sendOrder() {
+  if (!cart.length) {
+    alert(
+      currentLang === "ar"
+        ? "السلة فارغة"
+        : currentLang === "en"
+          ? "Your cart is empty"
+          : "Votre panier est vide"
+    );
+    return;
+  }
+
+  const name = document.getElementById("customer").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const city = document.getElementById("city").value.trim();
+  const address = document.getElementById("address").value.trim();
+
+  if (!name || !phone || !city || !address) {
+    alert(
+      currentLang === "ar"
+        ? "المرجو ملء جميع الحقول"
+        : currentLang === "en"
+          ? "Please fill in all fields"
+          : "Veuillez remplir tous les champs"
+    );
+    return;
+  }
+
+  const items = cart.map(x => {
+    const info = getCartItemDetails(x);
+    return `- ${x.name} | ${x.color} | ${x.size} | Qté ${info.qty} | ${info.unitPrice} DH/pièce (${info.tag}) | ${info.lineTotal} DH`;
+  }).join("\n");
+
+  const total = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+
+  const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
+
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+render();
+updateCart();
+window.addEventListener("load", render);
+</script>
+</body>
+</html>
