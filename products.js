@@ -1,7 +1,7 @@
 const DEFAULT_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
 const DEFAULT_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
 
-const products = [
+const AZNAG_PRODUCTS = [
   {
     id: 1,
     name: "JUPE YARA",
@@ -129,3 +129,5 @@ const products = [
     sizes: DEFAULT_SIZES
   }
 ];
+
+window.products = AZNAG_PRODUCTS;
