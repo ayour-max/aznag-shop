@@ -93,8 +93,8 @@ const AZNAG_PRODUCTS = [
     name: "ROBE NATIR",
     category: "Robe",
     price: 229,
-    image: "8f8c10e7-be8d-4fad-b07b-0edfada0065a.jpeg",
-    images: ["8f8c10e7-be8d-4fad-b07b-0edfada0065a.jpeg"],
+    image: "CF2E4DDA-BA03-49D5-BE42-AFFE3BB1CDC1.png",
+    images: ["CF2E4DDA-BA03-49D5-BE42-AFFE3BB1CDC1.png"],
     colors: DEFAULT_COLORS,
     sizes: DEFAULT_SIZES
   },
