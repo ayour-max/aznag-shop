@@ -33,8 +33,8 @@ const AZNAG_PRODUCTS = [
     name: "ENSEMBLE YARA",
     category: "Ensemble",
     price: 249,
-    image: "D8803D1E-5634-48E2-BCB7-7B030ECDEED5.png",
-    images: ["D8803D1E-5634-48E2-BCB7-7B030ECDEED5.png"],
+    image: "EFE99354-D6E5-4553-A14A-DA5EA138824C.png",
+    images: ["EFE99354-D6E5-4553-A14A-DA5EA138824C.png"],
     colors: DEFAULT_COLORS,
     sizes: DEFAULT_SIZES
   },
