@@ -63,8 +63,8 @@ const AZNAG_PRODUCTS = [
     name: "ROBE ATENA",
     category: "Robe",
     price: 229,
-    image: "C869C320-00F1-4721-9801-B31743B726C4.png",
-    images: ["C869C320-00F1-4721-9801-B31743B726C4.png"],
+    image: "CF2E4DDA-BA03-49D5-BE42-AFFE3BB1CDC1.png",
+    images: ["CF2E4DDA-BA03-49D5-BE42-AFFE3BB1CDC1.png"],
     colors: DEFAULT_COLORS,
     sizes: DEFAULT_SIZES
   },
