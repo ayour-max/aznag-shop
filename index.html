@@ -549,9 +549,9 @@ main {
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 5px 22px #00000070;
-  opacity: 0;
-  filter: blur(8px);
-  transform: scale(0.8) translateY(16px);
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
   will-change: transform, filter, opacity;
   transition:
     opacity .52s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
@@ -560,23 +560,22 @@ main {
     border-color .25s ease,
     box-shadow .25s ease;
 }
-.card.is-visible {
-  opacity: 1;
-  filter: blur(0px);
-  transform: scale(1) translateY(0);
+.card.scroll-hidden {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.8) translateY(16px);
 }
-.card.is-visible:hover {
+.card:not(.scroll-hidden):hover {
   transform: scale(1.02) translateY(-4px);
   border-color: #2f5b61;
   box-shadow: 0 12px 30px #000000aa;
   transition-delay: 0ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card.scroll-hidden {
     opacity: 1;
     filter: none;
     transform: none;
-    transition: none;
   }
 }
 .photo {
@@ -1365,12 +1364,143 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
-<script src="products.js?v=2"></script>
+<script src="products.js?v=3"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
 const WHOLESALE_PRICE = 120;
 const WHOLESALE_MIN_QTY = 10;
+
+const FALLBACK_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
+const FALLBACK_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
+const FALLBACK_PRODUCTS = [
+  {
+    id: 1,
+    name: "JUPE YARA",
+    category: "Jupe",
+    price: 220,
+    image: "EB98DD17-77E3-4509-B69B-3A00C98DC49F.png",
+    images: [
+      "EB98DD17-77E3-4509-B69B-3A00C98DC49F.png",
+      "0B882A45-B5B8-43AF-AC86-1FD4AF94FB65.png",
+      "A6B72847-559F-423B-A23C-3198E53F38C1.png",
+      "A5C63900-F439-4D63-B10B-FCC3DDDAB4F3.png",
+      "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png"
+    ],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 2,
+    name: "ENSEMBLE MASILYA",
+    category: "Ensemble",
+    price: 250,
+    image: "AEA118ED-F205-49AA-A050-8343F7330186.png",
+    images: ["AEA118ED-F205-49AA-A050-8343F7330186.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 3,
+    name: "ENSEMBLE YARA",
+    category: "Ensemble",
+    price: 300,
+    image: "EFE99354-D6E5-4553-A14A-DA5EA138824C.png",
+    images: ["EFE99354-D6E5-4553-A14A-DA5EA138824C.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 4,
+    name: "ENSEMBLE TELLA",
+    category: "Ensemble",
+    price: 300,
+    image: "CB6DE3D6-F1A6-4917-9AD2-5017F93A3EC3.png",
+    images: ["CB6DE3D6-F1A6-4917-9AD2-5017F93A3EC3.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 5,
+    name: "ENSEMBLE SAMAR",
+    category: "Ensemble",
+    price: 300,
+    image: "",
+    images: [],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 6,
+    name: "ROBE ATENA",
+    category: "Robe",
+    price: 229,
+    image: "1B177F75-2A58-4EDF-AD90-F327C324F5F9.png",
+    images: ["1B177F75-2A58-4EDF-AD90-F327C324F5F9.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 7,
+    name: "ROBE SILIN",
+    category: "Robe",
+    price: 229,
+    image: "BFA9E12B-E5BC-4DE1-BC1A-5B51FA070ADC.png",
+    images: ["BFA9E12B-E5BC-4DE1-BC1A-5B51FA070ADC.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 8,
+    name: "ROBE SIRIN",
+    category: "Robe",
+    price: 229,
+    image: "F51335A2-4DBD-47F7-9D58-CDE7CEFCFE2B.png",
+    images: ["F51335A2-4DBD-47F7-9D58-CDE7CEFCFE2B.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 9,
+    name: "ROBE NATIR",
+    category: "Robe",
+    price: 229,
+    image: "CF2E4DDA-BA03-49D5-BE42-AFFE3BB1CDC1.png",
+    images: ["CF2E4DDA-BA03-49D5-BE42-AFFE3BB1CDC1.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 10,
+    name: "ABAYA ASSIL",
+    category: "Abaya",
+    price: 259,
+    image: "34BCB05A-6ABB-406D-9A93-EED87305706F.png",
+    images: ["34BCB05A-6ABB-406D-9A93-EED87305706F.png"],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 11,
+    name: "ABAYA TINASS",
+    category: "Abaya",
+    price: 259,
+    image: "",
+    images: [],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  },
+  {
+    id: 12,
+    name: "ABAYA ASILL",
+    category: "Abaya",
+    price: 259,
+    image: "",
+    images: [],
+    colors: FALLBACK_COLORS,
+    sizes: FALLBACK_SIZES
+  }
+];
 
 const UI_TEXT = {
   fr: {
@@ -1604,9 +1734,13 @@ const UI_TEXT = {
 };
 
 function getCatalogProducts() {
-  if (Array.isArray(window.products) && window.products.length) return window.products;
-  if (typeof AZNAG_PRODUCTS !== "undefined" && Array.isArray(AZNAG_PRODUCTS)) return AZNAG_PRODUCTS;
-  return [];
+  if (typeof AZNAG_PRODUCTS !== "undefined" && Array.isArray(AZNAG_PRODUCTS) && AZNAG_PRODUCTS.length) {
+    return AZNAG_PRODUCTS;
+  }
+  if (Array.isArray(window.products) && window.products.length) {
+    return window.products;
+  }
+  return FALLBACK_PRODUCTS;
 }
 
 let currentLang = "fr";
@@ -1620,17 +1754,15 @@ let selectedQty = 1;
 let galleryImages = [];
 let galleryIndex = 0;
 
-let cardObserver = null;
-
 function syncViewportCards() {
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   document.querySelectorAll("#products .card").forEach(card => {
     const rect = card.getBoundingClientRect();
-    const inView = rect.top < vh - 20 && rect.bottom > 20;
-    if (inView) {
-      card.classList.add("is-visible");
-    } else if (rect.top >= vh + 10 || rect.bottom <= -10) {
-      card.classList.remove("is-visible");
+    const isOutOfView = rect.top >= vh + 25 || rect.bottom <= -25;
+    if (isOutOfView) {
+      card.classList.add("scroll-hidden");
+    } else {
+      card.classList.remove("scroll-hidden");
     }
   });
 }
@@ -1645,35 +1777,11 @@ function setupCardScrollAnimation() {
   });
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    cards.forEach(card => card.classList.add("is-visible"));
+    cards.forEach(card => card.classList.remove("scroll-hidden"));
     return;
   }
 
-  if (cardObserver) {
-    cardObserver.disconnect();
-    cardObserver = null;
-  }
-
-  if ("IntersectionObserver" in window) {
-    cardObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          requestAnimationFrame(() => entry.target.classList.add("is-visible"));
-        } else {
-          entry.target.classList.remove("is-visible");
-        }
-      });
-    }, {
-      threshold: 0.05,
-      rootMargin: "0px 0px -15px 0px"
-    });
-
-    cards.forEach(card => cardObserver.observe(card));
-  } else {
-    cards.forEach(card => card.classList.add("is-visible"));
-  }
-
-  requestAnimationFrame(syncViewportCards);
+  syncViewportCards();
 }
 
 window.addEventListener("scroll", syncViewportCards, { passive: true });
@@ -2175,4 +2283,27 @@ function sendOrder() {
       currentLang === "ar"
         ? "المرجو ملء جميع الحقول"
         : currentLang === "en"
-          ? "
+          ? "Please fill in all fields"
+          : "Veuillez remplir tous les champs"
+    );
+    return;
+  }
+
+  const items = cart.map(x => {
+    const info = getCartItemDetails(x);
+    return `- ${x.name} | ${x.color} | ${x.size} | Qté ${info.qty} | ${info.unitPrice} DH/pièce (${info.tag}) | ${info.lineTotal} DH`;
+  }).join("\n");
+
+  const total = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+
+  const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
+
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
+render();
+updateCart();
+window.addEventListener("load", render);
+</script>
+</body>
+</html>
