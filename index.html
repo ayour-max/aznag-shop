@@ -239,6 +239,7 @@ body.rtl .drawer-label { letter-spacing: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 11px 13px;
   border-radius: 11px;
   background: #142022;
@@ -992,15 +993,24 @@ body.rtl .total { text-align: left; }
       <span class="drawer-label" id="linesDrawerLabel">Rubriques</span>
       <div class="drawer-lines">
         <button type="button" class="drawer-line-btn" onclick="openInfoModal('discounts')">
-          <span id="lineDiscounts">🏷️ تخفيضات</span>
+          <span class="social-brand">
+            <img class="drawer-icon" src="BE615D96-85DC-4764-8814-039FFB6AC2FB.png" alt="تخفيضات">
+            <span id="lineDiscounts">تخفيضات</span>
+          </span>
           <small id="lineDiscountsSub">عروض</small>
         </button>
         <button type="button" class="drawer-line-btn" onclick="openInfoModal('perfumes')">
-          <span id="linePerfumes">🧴 عطور</span>
+          <span class="social-brand">
+            <img class="drawer-icon" src="C36C0477-EDAE-4823-840E-BECC39BE21D6.png" alt="العطور">
+            <span id="linePerfumes">العطور</span>
+          </span>
           <small id="linePerfumesSub">جديد</small>
         </button>
         <button type="button" class="drawer-line-btn" onclick="openInfoModal('complaints')">
-          <span id="lineComplaints">📩 شكايات</span>
+          <span class="social-brand">
+            <img class="drawer-icon" src="64A35123-BDCA-433D-963E-0C60E460184E.png" alt="الشكايات">
+            <span id="lineComplaints">الشكايات</span>
+          </span>
           <small id="lineComplaintsSub">تواصل</small>
         </button>
       </div>
@@ -1218,11 +1228,11 @@ const UI_TEXT = {
     drawerGuideBtnText: "📏 Guide des tailles",
     drawerGuideSub: "Taille & Poids",
     linesDrawerLabel: "Rubriques",
-    lineDiscounts: "🏷️ تخفيضات",
+    lineDiscounts: "تخفيضات",
     lineDiscountsSub: "Promos",
-    linePerfumes: "🧴 عطور",
+    linePerfumes: "العطور",
     linePerfumesSub: "Parfums",
-    lineComplaints: "📩 شكايات",
+    lineComplaints: "الشكايات",
     lineComplaintsSub: "Support",
     socialLabel: "Réseaux sociaux",
     addressLabel: "Adresse de la boutique",
@@ -1280,11 +1290,11 @@ const UI_TEXT = {
     drawerGuideBtnText: "📏 دليل المقاسات",
     drawerGuideSub: "الطول والوزن",
     linesDrawerLabel: "أقسام إضافية",
-    lineDiscounts: "🏷️ تخفيضات",
+    lineDiscounts: "تخفيضات",
     lineDiscountsSub: "عروض",
-    linePerfumes: "🧴 عطور",
+    linePerfumes: "العطور",
     linePerfumesSub: "جديد",
-    lineComplaints: "📩 شكايات",
+    lineComplaints: "الشكايات",
     lineComplaintsSub: "تواصل",
     socialLabel: "وسائل التواصل الاجتماعي",
     addressLabel: "عنوان المحل",
@@ -1406,7 +1416,7 @@ function openInfoModal(section) {
   const complaintBox = document.getElementById("complaintFormBox");
 
   if (section === "discounts") {
-    titleEl.textContent = "🏷️ تخفيضات";
+    titleEl.textContent = "تخفيضات";
     complaintBox.style.display = "none";
     contentEl.innerHTML = `
       <div class="info-box">
@@ -1416,7 +1426,7 @@ function openInfoModal(section) {
       <p>يتم احتساب التخفيض تلقائياً عند اختيار الكمية داخل نافذة المنتوج أو في السلة.</p>
     `;
   } else if (section === "perfumes") {
-    titleEl.textContent = "🧴 عطور";
+    titleEl.textContent = "العطور";
     complaintBox.style.display = "none";
     contentEl.innerHTML = `
       <div class="info-box">
@@ -1426,7 +1436,7 @@ function openInfoModal(section) {
       <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("مرحباً AZNAG SHOP، أريد الاستفسار عن قسم العطور.")}" target="_blank" rel="noopener noreferrer">💬 الاستفسار عبر واتساب</a>
     `;
   } else {
-    titleEl.textContent = "📩 شكايات";
+    titleEl.textContent = "الشكايات";
     complaintBox.style.display = "block";
     contentEl.innerHTML = `
       <p>إذا كانت لديك شكاية أو ملاحظة بخصوص طلب أو منتوج، اكتبها هنا وسنرسلها مباشرة إلى واتساب المتجر.</p>
