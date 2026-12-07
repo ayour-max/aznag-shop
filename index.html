@@ -186,16 +186,16 @@ body.rtl .drawer-label { letter-spacing: 0; }
 
 .lang-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 .lang-btn {
-  padding: 10px 12px;
+  padding: 9px 8px;
   border-radius: 10px;
   background: #162224;
   color: var(--white);
   border: 1px solid #2a4549;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   transition: .2s ease;
 }
@@ -974,9 +974,10 @@ body.rtl .total { text-align: left; }
     </div>
 
     <div class="drawer-section">
-      <span class="drawer-label" id="langLabel">Langue / اللغة</span>
+      <span class="drawer-label" id="langLabel">Langue / Language / اللغة</span>
       <div class="lang-switch">
-        <button type="button" class="lang-btn active" id="langFr" onclick="setLanguage('fr')">Français</button>
+        <button type="button" class="lang-btn active" id="langFr" onclick="setLanguage('fr')">FR</button>
+        <button type="button" class="lang-btn" id="langEn" onclick="setLanguage('en')">EN</button>
         <button type="button" class="lang-btn" id="langAr" onclick="setLanguage('ar')">العربية</button>
       </div>
     </div>
@@ -994,24 +995,24 @@ body.rtl .total { text-align: left; }
       <div class="drawer-lines">
         <button type="button" class="drawer-line-btn" onclick="openInfoModal('discounts')">
           <span class="social-brand">
-            <img class="drawer-icon" src="BE615D96-85DC-4764-8814-039FFB6AC2FB.png" alt="تخفيضات">
-            <span id="lineDiscounts">تخفيضات</span>
+            <img class="drawer-icon" src="BE615D96-85DC-4764-8814-039FFB6AC2FB.png" alt="Promotions">
+            <span id="lineDiscounts">Promotions</span>
           </span>
-          <small id="lineDiscountsSub">عروض</small>
+          <small id="lineDiscountsSub">Offres</small>
         </button>
         <button type="button" class="drawer-line-btn" onclick="openInfoModal('perfumes')">
           <span class="social-brand">
-            <img class="drawer-icon" src="C36C0477-EDAE-4823-840E-BECC39BE21D6.png" alt="العطور">
-            <span id="linePerfumes">العطور</span>
+            <img class="drawer-icon" src="C36C0477-EDAE-4823-840E-BECC39BE21D6.png" alt="Parfums">
+            <span id="linePerfumes">Parfums</span>
           </span>
-          <small id="linePerfumesSub">جديد</small>
+          <small id="linePerfumesSub">Nouveau</small>
         </button>
         <button type="button" class="drawer-line-btn" onclick="openInfoModal('complaints')">
           <span class="social-brand">
-            <img class="drawer-icon" src="64A35123-BDCA-433D-963E-0C60E460184E.png" alt="الشكايات">
-            <span id="lineComplaints">الشكايات</span>
+            <img class="drawer-icon" src="64A35123-BDCA-433D-963E-0C60E460184E.png" alt="Réclamations">
+            <span id="lineComplaints">Réclamations</span>
           </span>
-          <small id="lineComplaintsSub">تواصل</small>
+          <small id="lineComplaintsSub">Support</small>
         </button>
       </div>
     </div>
@@ -1194,20 +1195,20 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
-<!-- DRAWER RUBRIQUES MODAL (تخفيضات / عطور / شكايات) -->
+<!-- DRAWER RUBRIQUES MODAL (Promotions / Parfums / Réclamations) -->
 <div class="size-overlay" id="infoOverlay" onclick="handleInfoBackdropClick(event)">
   <div class="size-box info-modal-body">
     <div class="picker-head">
-      <h3 id="infoModalTitle">تخفيضات</h3>
+      <h3 id="infoModalTitle">Promotions</h3>
       <button type="button" class="close" onclick="closeInfoModal()">✕</button>
     </div>
     <div id="infoModalContent"></div>
     <div id="complaintFormBox" style="display:none;">
-      <label id="lblComplaintName">الاسم الكامل</label>
-      <input id="complaintName" placeholder="اكتب اسمك">
-      <label id="lblComplaintMsg">نص الشكاية أو الملاحظة</label>
-      <textarea id="complaintMsg" rows="3" placeholder="اكتب تفاصيل الشكاية أو رقم الطلب..."></textarea>
-      <button type="button" class="primary" id="sendComplaintBtn" onclick="sendComplaint()">إرسال الشكاية عبر واتساب</button>
+      <label id="lblComplaintName">Nom complet</label>
+      <input id="complaintName" placeholder="Votre nom">
+      <label id="lblComplaintMsg">Message ou réclamation</label>
+      <textarea id="complaintMsg" rows="3" placeholder="Détails de votre réclamation ou numéro de commande..."></textarea>
+      <button type="button" class="primary" id="sendComplaintBtn" onclick="sendComplaint()">Envoyer sur WhatsApp</button>
     </div>
   </div>
 </div>
@@ -1223,16 +1224,16 @@ const UI_TEXT = {
   fr: {
     cartLabel: "Panier",
     drawerTitle: "AZNAG SHOP",
-    langLabel: "Langue / اللغة",
+    langLabel: "Langue / Language / اللغة",
     guideDrawerLabel: "Aide au choix",
     drawerGuideBtnText: "📏 Guide des tailles",
     drawerGuideSub: "Taille & Poids",
     linesDrawerLabel: "Rubriques",
-    lineDiscounts: "تخفيضات",
-    lineDiscountsSub: "Promos",
-    linePerfumes: "العطور",
-    linePerfumesSub: "Parfums",
-    lineComplaints: "الشكايات",
+    lineDiscounts: "Promotions",
+    lineDiscountsSub: "Offres",
+    linePerfumes: "Parfums",
+    linePerfumesSub: "Nouveau",
+    lineComplaints: "Réclamations",
     lineComplaintsSub: "Support",
     socialLabel: "Réseaux sociaux",
     addressLabel: "Adresse de la boutique",
@@ -1275,6 +1276,11 @@ const UI_TEXT = {
     thHeight: "Hauteur (cm)",
     thWeight: "Poids (kg)",
     sizeTipText: "💡 Si vous êtes entre deux tailles ou préférez une coupe plus ample, choisissez la taille supérieure.",
+    lblComplaintName: "Nom complet",
+    phComplaintName: "Votre nom",
+    lblComplaintMsg: "Message ou réclamation",
+    phComplaintMsg: "Détails de votre réclamation ou numéro de commande...",
+    sendComplaintBtn: "Envoyer sur WhatsApp",
     normalTag: "Prix normal",
     wholesaleTag: "Prix gros (10+)",
     discountTag: (d) => `-${d} DH/pièce`,
@@ -1282,10 +1288,77 @@ const UI_TEXT = {
     tierDiscount: (d, u) => `Remise -${d} DH / pièce (2 à 9 pièces) : ${u} DH / pièce`,
     tierBase: (d, w) => `À partir de 2 pièces : -${d} DH/pièce • Dès 10 pièces : ${w} DH/pièce`
   },
+  en: {
+    cartLabel: "Cart",
+    drawerTitle: "AZNAG SHOP",
+    langLabel: "Language / Langue / اللغة",
+    guideDrawerLabel: "Sizing help",
+    drawerGuideBtnText: "📏 Size guide",
+    drawerGuideSub: "Height & Weight",
+    linesDrawerLabel: "Sections",
+    lineDiscounts: "Discounts",
+    lineDiscountsSub: "Deals",
+    linePerfumes: "Perfumes",
+    linePerfumesSub: "New",
+    lineComplaints: "Complaints",
+    lineComplaintsSub: "Support",
+    socialLabel: "Social media",
+    addressLabel: "Boutique address",
+    shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
+    mapBtnText: "View on Maps",
+    heroTag: "AZNAG SHOP • MOROCCAN COLLECTION",
+    heroTitle: "Everyday Elegance",
+    heroDesc: "Discover our clothing collection<br>with style, comfort, and elegance.",
+    heroCta: "EXPLORE COLLECTION",
+    catalogTitle: "Our Collection",
+    catalogSub: "Choose your favorite piece",
+    filterAll: "All",
+    filterEnsemble: "Sets",
+    filterRobe: "Dresses",
+    filterAbaya: "Abayas",
+    filterJupe: "Skirts",
+    chooseBtn: "Select",
+    footer1: "Moroccan fashion • Delivery across all cities in Morocco",
+    termsLink: "Terms & Conditions",
+    cartTitle: "Your cart",
+    emptyCart: "Your cart is empty",
+    totalPrefix: "Total: ",
+    lblName: "Full name",
+    phName: "Your name",
+    lblPhone: "Phone",
+    lblCity: "City",
+    phCity: "Your city",
+    lblAddress: "Delivery address",
+    phAddress: "Full address",
+    whatsappBtn: "Order on WhatsApp",
+    lblColor: "Color",
+    lblSize: "Size",
+    inlineGuideBtn: "📏 Size guide",
+    lblQty: "Quantity",
+    addToCart: "Add to cart",
+    subtotalPrefix: "Subtotal: ",
+    sizeModalTitle: "📏 Size guide",
+    sizeModalSub: "Choose your recommended size based on your height and weight:",
+    thSize: "Size",
+    thHeight: "Height (cm)",
+    thWeight: "Weight (kg)",
+    sizeTipText: "💡 If you are between two sizes or prefer a looser fit, choose the larger size.",
+    lblComplaintName: "Full name",
+    phComplaintName: "Your name",
+    lblComplaintMsg: "Message or complaint",
+    phComplaintMsg: "Details of your complaint or order number...",
+    sendComplaintBtn: "Send via WhatsApp",
+    normalTag: "Regular price",
+    wholesaleTag: "Wholesale (10+)",
+    discountTag: (d) => `-${d} DH/item`,
+    tierWholesale: (w) => `Wholesale (10+ items): ${w} DH / item`,
+    tierDiscount: (d, u) => `Discount -${d} DH / item (2 to 9 items): ${u} DH / item`,
+    tierBase: (d, w) => `From 2 items: -${d} DH/item • From 10 items: ${w} DH/item`
+  },
   ar: {
     cartLabel: "السلة",
     drawerTitle: "أزناك شوب",
-    langLabel: "اللغة / Langue",
+    langLabel: "اللغة / Language / Langue",
     guideDrawerLabel: "المساعدة في الاختيار",
     drawerGuideBtnText: "📏 دليل المقاسات",
     drawerGuideSub: "الطول والوزن",
@@ -1337,6 +1410,11 @@ const UI_TEXT = {
     thHeight: "الطول (سنتيم)",
     thWeight: "الوزن (كلغرام)",
     sizeTipText: "💡 إذا كان قياسك بين مقاسين أو كنتِ تفضلين قصة مريحة وفضفاضة، اختاري المقاس الأكبر.",
+    lblComplaintName: "الاسم الكامل",
+    phComplaintName: "اكتب اسمك",
+    lblComplaintMsg: "نص الشكاية أو الملاحظة",
+    phComplaintMsg: "اكتب تفاصيل الشكاية أو رقم الطلب...",
+    sendComplaintBtn: "إرسال الشكاية عبر واتساب",
     normalTag: "الثمن العادي",
     wholesaleTag: "ثمن الجملة (+10)",
     discountTag: (d) => `-${d} درهم/للقطعة`,
@@ -1353,6 +1431,7 @@ function getCatalogProducts() {
 }
 
 let currentLang = "fr";
+let activeInfoSection = "discounts";
 let cart = [];
 let currentFilter = "Tous";
 let selectedProduct = null;
@@ -1409,40 +1488,97 @@ function handleSizeBackdropClick(e) {
   }
 }
 
-function openInfoModal(section) {
-  closeDrawer();
+function renderInfoModalContent(section) {
   const titleEl = document.getElementById("infoModalTitle");
   const contentEl = document.getElementById("infoModalContent");
   const complaintBox = document.getElementById("complaintFormBox");
+  const tr = t();
+
+  document.getElementById("lblComplaintName").textContent = tr.lblComplaintName;
+  document.getElementById("complaintName").placeholder = tr.phComplaintName;
+  document.getElementById("lblComplaintMsg").textContent = tr.lblComplaintMsg;
+  document.getElementById("complaintMsg").placeholder = tr.phComplaintMsg;
+  document.getElementById("sendComplaintBtn").textContent = tr.sendComplaintBtn;
 
   if (section === "discounts") {
-    titleEl.textContent = "تخفيضات";
+    titleEl.textContent = tr.lineDiscounts;
     complaintBox.style.display = "none";
-    contentEl.innerHTML = `
-      <div class="info-box">
-        <strong>• من قطعتين إلى 9 قطع:</strong> تخفيض <b>-${MULTI_DISCOUNT} DH</b> على كل قطعة.<br>
-        <strong>• من 10 قطع فأكثر (جملة):</strong> ثمن خاص <b>${WHOLESALE_PRICE} DH</b> للقطعة.
-      </div>
-      <p>يتم احتساب التخفيض تلقائياً عند اختيار الكمية داخل نافذة المنتوج أو في السلة.</p>
-    `;
+    if (currentLang === "ar") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• من قطعتين إلى 9 قطع:</strong> تخفيض <b>-${MULTI_DISCOUNT} DH</b> على كل قطعة.<br>
+          <strong>• من 10 قطع فأكثر (جملة):</strong> ثمن خاص <b>${WHOLESALE_PRICE} DH</b> للقطعة.
+        </div>
+        <p>يتم احتساب التخفيض تلقائياً عند اختيار الكمية داخل نافذة المنتوج أو في السلة.</p>
+      `;
+    } else if (currentLang === "en") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• From 2 to 9 items:</strong> <b>-${MULTI_DISCOUNT} DH</b> discount per item.<br>
+          <strong>• From 10+ items (wholesale):</strong> special rate of <b>${WHOLESALE_PRICE} DH</b> per item.
+        </div>
+        <p>Discounts are calculated automatically based on the quantity selected in the product modal or cart.</p>
+      `;
+    } else {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• De 2 à 9 pièces :</strong> remise de <b>-${MULTI_DISCOUNT} DH</b> par pièce.<br>
+          <strong>• Dès 10 pièces (gros) :</strong> tarif spécial à <b>${WHOLESALE_PRICE} DH</b> par pièce.
+        </div>
+        <p>La remise est appliquée automatiquement selon la quantité sélectionnée dans la fiche produit ou le panier.</p>
+      `;
+    }
   } else if (section === "perfumes") {
-    titleEl.textContent = "العطور";
+    titleEl.textContent = tr.linePerfumes;
     complaintBox.style.display = "none";
-    contentEl.innerHTML = `
-      <div class="info-box">
-        <strong>• تشكيلة عطور AZNAG SHOP:</strong> روائح شرقية وعصرية تدوم طويلاً.
-      </div>
-      <p>للطلب أو الاستفسار عن العطور المتوفرة حالياً، يمكنك التواصل معنا مباشرة عبر واتساب.</p>
-      <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("مرحباً AZNAG SHOP، أريد الاستفسار عن قسم العطور.")}" target="_blank" rel="noopener noreferrer">💬 الاستفسار عبر واتساب</a>
-    `;
+    if (currentLang === "ar") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• تشكيلة عطور AZNAG SHOP:</strong> روائح شرقية وعصرية تدوم طويلاً.
+        </div>
+        <p>للطلب أو الاستفسار عن العطور المتوفرة حالياً، يمكنك التواصل معنا مباشرة عبر واتساب.</p>
+        <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("مرحباً AZNAG SHOP، أريد الاستفسار عن قسم العطور.")}" target="_blank" rel="noopener noreferrer">💬 الاستفسار عبر واتساب</a>
+      `;
+    } else if (currentLang === "en") {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• AZNAG SHOP Perfumes:</strong> long-lasting oriental and modern scents.
+        </div>
+        <p>To order or check available fragrances, message us directly on WhatsApp.</p>
+        <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello AZNAG SHOP, I would like info about your Perfumes section.")}" target="_blank" rel="noopener noreferrer">💬 Ask on WhatsApp</a>
+      `;
+    } else {
+      contentEl.innerHTML = `
+        <div class="info-box">
+          <strong>• Collection Parfums AZNAG SHOP :</strong> fragrances orientales et modernes longue tenue.
+        </div>
+        <p>Pour commander ou demander les parfums disponibles, contactez-nous directement sur WhatsApp.</p>
+        <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour AZNAG SHOP, je souhaite des informations sur la collection Parfums.")}" target="_blank" rel="noopener noreferrer">💬 Demander sur WhatsApp</a>
+      `;
+    }
   } else {
-    titleEl.textContent = "الشكايات";
+    titleEl.textContent = tr.lineComplaints;
     complaintBox.style.display = "block";
-    contentEl.innerHTML = `
-      <p>إذا كانت لديك شكاية أو ملاحظة بخصوص طلب أو منتوج، اكتبها هنا وسنرسلها مباشرة إلى واتساب المتجر.</p>
-    `;
+    if (currentLang === "ar") {
+      contentEl.innerHTML = `
+        <p>إذا كانت لديك شكاية أو ملاحظة بخصوص طلب أو منتوج، اكتبها هنا وسنرسلها مباشرة إلى واتساب المتجر.</p>
+      `;
+    } else if (currentLang === "en") {
+      contentEl.innerHTML = `
+        <p>If you have any complaint or feedback about an order or product, send it directly to our WhatsApp support.</p>
+      `;
+    } else {
+      contentEl.innerHTML = `
+        <p>Pour toute réclamation ou remarque concernant une commande ou un produit, envoyez-nous un message direct sur WhatsApp.</p>
+      `;
+    }
   }
+}
 
+function openInfoModal(section) {
+  closeDrawer();
+  activeInfoSection = section;
+  renderInfoModalContent(section);
   document.getElementById("infoOverlay").classList.add("show");
 }
 
@@ -1460,22 +1596,33 @@ function sendComplaint() {
   const cname = document.getElementById("complaintName").value.trim();
   const cmsg = document.getElementById("complaintMsg").value.trim();
   if (!cmsg) {
-    alert("المرجو كتابة نص الشكاية أولاً");
+    alert(
+      currentLang === "ar"
+        ? "المرجو كتابة نص الشكاية أولاً"
+        : currentLang === "en"
+          ? "Please enter your complaint details first"
+          : "Veuillez saisir votre réclamation"
+    );
     return;
   }
-  const text = `📩 شكاية جديدة - AZNAG SHOP\nالاسم: ${cname || "غير مذكور"}\nالتفاصيل: ${cmsg}`;
+  const text = currentLang === "ar"
+    ? `📩 شكاية جديدة - AZNAG SHOP\nالاسم: ${cname || "غير مذكور"}\nالتفاصيل: ${cmsg}`
+    : currentLang === "en"
+      ? `📩 New complaint - AZNAG SHOP\nName: ${cname || "Not specified"}\nDetails: ${cmsg}`
+      : `📩 Nouvelle réclamation - AZNAG SHOP\nNom : ${cname || "Non précisé"}\nDétails : ${cmsg}`;
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank");
   document.getElementById("complaintMsg").value = "";
   closeInfoModal();
 }
 
 function setLanguage(lang) {
-  currentLang = lang === "ar" ? "ar" : "fr";
+  currentLang = ["fr", "en", "ar"].includes(lang) ? lang : "fr";
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
   document.body.classList.toggle("rtl", currentLang === "ar");
 
   document.getElementById("langFr").classList.toggle("active", currentLang === "fr");
+  document.getElementById("langEn").classList.toggle("active", currentLang === "en");
   document.getElementById("langAr").classList.toggle("active", currentLang === "ar");
 
   const tr = t();
@@ -1536,6 +1683,7 @@ function setLanguage(lang) {
   document.getElementById("thWeight").textContent = tr.thWeight;
   document.getElementById("sizeTipText").textContent = tr.sizeTipText;
 
+  renderInfoModalContent(activeInfoSection);
   render();
   updateCart();
   updatePickerPricing();
@@ -1759,7 +1907,13 @@ function closeCart() {
 
 function sendOrder() {
   if (!cart.length) {
-    alert(currentLang === "ar" ? "السلة فارغة" : "Votre panier est vide");
+    alert(
+      currentLang === "ar"
+        ? "السلة فارغة"
+        : currentLang === "en"
+          ? "Your cart is empty"
+          : "Votre panier est vide"
+    );
     return;
   }
 
@@ -1769,7 +1923,13 @@ function sendOrder() {
   const address = document.getElementById("address").value.trim();
 
   if (!name || !phone || !city || !address) {
-    alert(currentLang === "ar" ? "المرجو ملء جميع الحقول" : "Veuillez remplir tous les champs");
+    alert(
+      currentLang === "ar"
+        ? "المرجو ملء جميع الحقول"
+        : currentLang === "en"
+          ? "Please fill in all fields"
+          : "Veuillez remplir tous les champs"
+    );
     return;
   }
 
