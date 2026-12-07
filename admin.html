@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZNAG SHOP | Gestion Produits</title>
+<style>
+:root {
+  --black: #050505;
+  --panel: #101516;
+  --panel-2: #151e20;
+  --cyan: #12DCEB;
+  --white: #FFFFFF;
+  --muted: #B8C5C7;
+  --line: #253d40;
+  --danger: #ff5c77;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  padding: 20px 4%;
+  line-height: 1.5;
+}
+.container {
+  max-width: 1180px;
+  margin: auto;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.brand span { color: var(--cyan); }
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+.btn-cyan {
+  background: var(--cyan);
+  color: #001114;
+}
+.btn-cyan:hover { background: var(--white); }
+.btn-dark {
+  background: var(--panel-2);
+  color: var(--white);
+  border: 1px solid var(--line);
+}
+.btn-dark:hover { border-color: var(--cyan); }
+.btn-danger {
+  background: #2b1419;
+  color: var(--danger);
+  border: 1px solid #59222d;
+}
+.btn-danger:hover { background: var(--danger); color: #050505; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 420px 1fr; align-items: start; }
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.card h2 {
+  color: var(--cyan);
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 6px;
+  font-weight: 700;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #2e484c;
+  background: #080c0d;
+  color: var(--white);
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.chip {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  background: var(--panel-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.chip.active {
+  background: var(--cyan);
+  color: #001114;
+  border-color: var(--cyan);
+  font-weight: 900;
+}
+.form-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.form-btns .btn-cyan { flex: 1; padding: 13px; }
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.prod-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #0b1011;
+  border: 1px solid #203538;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.prod-meta strong {
+  font-size: 15px;
+  display: block;
+}
+.prod-meta small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.prod-price {
+  color: var(--cyan);
+  font-weight: 900;
+  font-size: 16px;
+}
+.prod-actions {
+  display: flex;
+  gap: 8px;
+}
+.export-box {
+  margin-top: 20px;
+}
+.export-box textarea {
+  min-height: 220px;
+  font-family: monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--cyan);
+  color: #001114;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 900;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: .25s ease;
+  z-index: 50;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">AZNAG <span>SHOP</span> • Interface Produits</div>
+    <div class="top-actions">
+      <button type="button" class="btn-cyan" onclick="downloadProductsJS()">⬇️ Télécharger products.js</button>
+      <button type="button" class="btn-dark" onclick="copyProductsJS()">📋 Copier le code</button>
+      <button type="button" class="btn-dark" onclick="resetDefaultProducts()">↺ Réinitialiser</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <form class="card" id="productForm" onsubmit="saveProduct(event)">
+      <h2 id="formTitle">Ajouter un produit</h2>
+      <input type="hidden" id="editId">
+
+      <label for="prodName">Nom du produit</label>
+      <input id="prodName" placeholder="Ex: ROBE NOUVEAU" required>
+
+      <label for="prodCategory">Catégorie</label>
+      <select id="prodCategory">
+        <option value="Ensemble">Ensemble</option>
+        <option value="Robe">Robe</option>
+        <option value="Abaya">Abaya</option>
+        <option value="Jupe">Jupe</option>
+      </select>
+
+      <label for="prodPrice">Prix (DH)</label>
+      <input id="prodPrice" type="number" min="1" step="1" placeholder="249" required>
+
+      <label for="prodMainImg">Image principale (nom du fichier)</label>
+      <input id="prodMainImg" placeholder="Ex: C869C320-00F1-4721-9801-B31743B726C4.png">
+
+      <label for="prodImages">Galerie d'images (séparées par une virgule)</label>
+      <textarea id="prodImages" rows="2" placeholder="img1.png, img2.jpg, img3.png"></textarea>
+
+      <label>Couleurs</label>
+      <div class="chips" id="colorPicker"></div>
+
+      <label>Tailles</label>
+      <div class="chips" id="sizePicker"></div>
+
+      <div class="form-btns">
+        <button type="submit" class="btn-cyan" id="submitBtn">Enregistrer le produit</button>
+        <button type="button" class="btn-dark" onclick="clearForm()">Annuler</button>
+      </div>
+    </form>
+
+    <div>
+      <div class="card">
+        <h2>Liste des produits (<span id="prodCount">0</span>)</h2>
+        <div class="product-list" id="productList"></div>
+      </div>
+
+      <div class="card export-box">
+        <h2>Aperçu du fichier <code>products.js</code></h2>
+        <textarea id="codePreview" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script>
+const STORAGE_KEY = "aznag_shop_products_draft_v1";
+const ALL_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
+const ALL_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
+
+const INITIAL_PRODUCTS = (Array.isArray(window.products) && window.products.length)
+  ? JSON.parse(JSON.stringify(window.products))
+  : [
+      {
+        id: 1,
+        name: "JUPE YARA",
+        category: "Jupe",
+        price: 219,
+        image: "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
+        images: [
+          "11CC1FAD-426A-4741-8E4D-F6626BFC63B0.png",
+          "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
+          "647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",
+          "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
+          "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png"
+        ],
+        colors: [...ALL_COLORS],
+        sizes: [...ALL_SIZES]
+      }
+    ];
+
+let items = loadItems();
+let activeColors = [...ALL_COLORS];
+let activeSizes = [...ALL_SIZES];
+
+function loadItems() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+}
+
+function persistItems() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function renderPickers() {
+  document.getElementById("colorPicker").innerHTML = ALL_COLORS.map(c =>
+    `<button type="button" class="chip ${activeColors.includes(c) ? "active" : ""}" onclick="toggleOption('color','${c}')">${c}</button>`
+  ).join("");
+
+  document.getElementById("sizePicker").innerHTML = ALL_SIZES.map(s =>
+    `<button type="button" class="chip ${activeSizes.includes(s) ? "active" : ""}" onclick="toggleOption('size','${s}')">${s}</button>`
+  ).join("");
+}
+
+function toggleOption(type, val) {
+  if (type === "color") {
+    activeColors = activeColors.includes(val)
+      ? activeColors.filter(x => x !== val)
+      : [...activeColors, val];
+  } else {
+    activeSizes = activeSizes.includes(val)
+      ? activeSizes.filter(x => x !== val)
+      : [...activeSizes, val];
+  }
+  renderPickers();
+}
+
+function saveProduct(e) {
+  e.preventDefault();
+  const editId = document.getElementById("editId").value;
+  const name = document.getElementById("prodName").value.trim();
+  const category = document.getElementById("prodCategory").value;
+  const price = Number(document.getElementById("prodPrice").value);
+  const image = document.getElementById("prodMainImg").value.trim();
+  const images = document.getElementById("prodImages").value
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean);
+
+  if (!name || !price) return;
+
+  const payload = {
+    id: editId ? Number(editId) : (items.length ? Math.max(...items.map(x => x.id)) + 1 : 1),
+    name,
+    category,
+    price,
+    image,
+    images: images.length ? images : (image ? [image] : []),
+    colors: activeColors.length ? [...activeColors] : [...ALL_COLORS],
+    sizes: activeSizes.length ? [...activeSizes] : [...ALL_SIZES]
+  };
+
+  if (editId) {
+    const idx = items.findIndex(x => x.id === Number(editId));
+    if (idx !== -1) items[idx] = payload;
+    showToast("Produit mis à jour");
+  } else {
+    items.push(payload);
+    showToast("Produit ajouté");
+  }
+
+  persistItems();
+  clearForm();
+  renderAll();
+}
+
+function editProduct(id) {
+  const p = items.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("editId").value = p.id;
+  document.getElementById("prodName").value = p.name;
+  document.getElementById("prodCategory").value = p.category;
+  document.getElementById("prodPrice").value = p.price;
+  document.getElementById("prodMainImg").value = p.image || "";
+  document.getElementById("prodImages").value = (p.images || []).join(", ");
+  activeColors = [...(p.colors || ALL_COLORS)];
+  activeSizes = [...(p.sizes || ALL_SIZES)];
+  document.getElementById("formTitle").textContent = "Modifier : " + p.name;
+  document.getElementById("submitBtn").textContent = "Mettre à jour";
+  renderPickers();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteProduct(id) {
+  items = items.filter(x => x.id !== id);
+  persistItems();
+  renderAll();
+  showToast("Produit supprimé");
+}
+
+function clearForm() {
+  document.getElementById("productForm").reset();
+  document.getElementById("editId").value = "";
+  document.getElementById("formTitle").textContent = "Ajouter un produit";
+  document.getElementById("submitBtn").textContent = "Enregistrer le produit";
+  activeColors = [...ALL_COLORS];
+  activeSizes = [...ALL_SIZES];
+  renderPickers();
+}
+
+function resetDefaultProducts() {
+  items = JSON.parse(JSON.stringify(INITIAL_PRODUCTS));
+  persistItems();
+  clearForm();
+  renderAll();
+  showToast("Liste réinitialisée");
+}
+
+function generateProductsJS() {
+  const formatted = JSON.stringify(items, null, 2);
+  return `const DEFAULT_COLORS = ${JSON.stringify(ALL_COLORS)};\nconst DEFAULT_SIZES = ${JSON.stringify(ALL_SIZES)};\n\nconst AZNAG_PRODUCTS = ${formatted};\n\nwindow.products = AZNAG_PRODUCTS;\n`;
+}
+
+function renderAll() {
+  document.getElementById("prodCount").textContent = items.length;
+  document.getElementById("productList").innerHTML = items.map(p => `
+    <div class="prod-item">
+      <div class="prod-meta">
+        <strong>${p.name}</strong>
+        <small>${p.category} • Tailles: ${(p.sizes || []).join(", ")}</small>
+      </div>
+      <div class="prod-price">${p.price} DH</div>
+      <div class="prod-actions">
+        <button type="button" class="btn-dark" onclick="editProduct(${p.id})">Modifier</button>
+        <button type="button" class="btn-danger" onclick="deleteProduct(${p.id})">Supprimer</button>
+      </div>
+    </div>
+  `).join("");
+  document.getElementById("codePreview").value = generateProductsJS();
+}
+
+function copyProductsJS() {
+  const code = generateProductsJS();
+  navigator.clipboard.writeText(code).then(() => showToast("Code products.js copié"));
+}
+
+function downloadProductsJS() {
+  const blob = new Blob([generateProductsJS()], { type: "application/javascript;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "products.js";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("products.js téléchargé");
+}
+
+renderPickers();
+renderAll();
+</script>
+</body>
+</html>
