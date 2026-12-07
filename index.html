@@ -1098,7 +1098,7 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
-<script src="products.js"></script>
+<script src="products.js?v=2"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
@@ -1218,7 +1218,11 @@ const UI_TEXT = {
   }
 };
 
-const catalogProducts = Array.isArray(window.products) ? window.products : [];
+function getCatalogProducts() {
+  if (Array.isArray(window.products) && window.products.length) return window.products;
+  if (typeof AZNAG_PRODUCTS !== "undefined" && Array.isArray(AZNAG_PRODUCTS)) return AZNAG_PRODUCTS;
+  return [];
+}
 
 let currentLang = "fr";
 let cart = [];
@@ -1365,7 +1369,8 @@ function getTierLabel(basePrice, qty) {
 
 function render() {
   const tr = t();
-  const list = catalogProducts.filter(p => currentFilter === "Tous" || p.category === currentFilter);
+  const allProds = getCatalogProducts();
+  const list = allProds.filter(p => currentFilter === "Tous" || p.category === currentFilter);
   document.getElementById("products").innerHTML = list.map(p => `
     <article class="card">
       <div class="photo">${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;background:#080B0C;">` : "👗"}<span>${p.category}</span></div>
@@ -1397,7 +1402,7 @@ function updatePickerPricing() {
 }
 
 function choose(id) {
-  selectedProduct = catalogProducts.find(x => x.id === id);
+  selectedProduct = getCatalogProducts().find(x => x.id === id);
   if (!selectedProduct) return;
 
   selectedColor = selectedProduct.colors[0] || "";
@@ -1587,6 +1592,7 @@ function sendOrder() {
 
 render();
 updateCart();
+window.addEventListener("load", render);
 </script>
 </body>
 </html>
