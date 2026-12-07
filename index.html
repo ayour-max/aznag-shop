@@ -1098,6 +1098,7 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
+<script src="products.js"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
@@ -1217,144 +1218,7 @@ const UI_TEXT = {
   }
 };
 
-const DEFAULT_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
-const DEFAULT_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
-
-const products = [
-  // Jupes
-  {
-    id: 1,
-    name: "JUPE YARA",
-    category: "Jupe",
-    price: 219,
-    image: "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
-    images: [
-      "11CC1FAD-426A-4741-8E4D-F6626BFC63B0.png",
-      "17D82810-9A59-4267-A8AE-1D41626D9A11.jpeg",
-      "647E7162-6CD1-4659-A6E2-C490EC3190C6.jpeg",
-      "D04ABE0A-FA3B-4C27-96F4-4CC8EC4B890C.png",
-      "F724338D-50A8-4A5E-9953-FBDD78F9E7DD.png"
-    ],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-
-  // Ensembles
-  {
-    id: 2,
-    name: "ENSEMBLE MASILYA",
-    category: "Ensemble",
-    price: 249,
-    image: "EA27D91D-C49E-4355-B6DF-A96654927B04.png",
-    images: ["EA27D91D-C49E-4355-B6DF-A96654927B04.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 3,
-    name: "ENSEMBLE YARA",
-    category: "Ensemble",
-    price: 249,
-    image: "D8803D1E-5634-48E2-BCB7-7B030ECDEED5.png",
-    images: ["D8803D1E-5634-48E2-BCB7-7B030ECDEED5.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 4,
-    name: "ENSEMBLE TELLA",
-    category: "Ensemble",
-    price: 249,
-    image: "1F5D8C4A-3EDB-496C-A3E6-9FAF543463B3.png",
-    images: ["1F5D8C4A-3EDB-496C-A3E6-9FAF543463B3.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 5,
-    name: "ENSEMBLE SAMAR",
-    category: "Ensemble",
-    price: 249,
-    image: "",
-    images: [],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-
-  // La Robe
-  {
-    id: 6,
-    name: "ROBE ATENA",
-    category: "Robe",
-    price: 229,
-    image: "C869C320-00F1-4721-9801-B31743B726C4.png",
-    images: ["C869C320-00F1-4721-9801-B31743B726C4.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 7,
-    name: "ROBE SILIN",
-    category: "Robe",
-    price: 229,
-    image: "8FFAF661-AFC5-4173-A3C8-B8B32FE88E35.png",
-    images: ["8FFAF661-AFC5-4173-A3C8-B8B32FE88E35.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 8,
-    name: "ROBE SIRIN",
-    category: "Robe",
-    price: 229,
-    image: "E742AAF8-C548-451C-ACA6-C7EA8AD12AEA.png",
-    images: ["E742AAF8-C548-451C-ACA6-C7EA8AD12AEA.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 9,
-    name: "ROBE NATIR",
-    category: "Robe",
-    price: 229,
-    image: "031F8499-9F8C-4DDF-9FD3-91690A72782E.png",
-    images: ["031F8499-9F8C-4DDF-9FD3-91690A72782E.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-
-  // Abaya
-  {
-    id: 10,
-    name: "ABAYA ASSIL",
-    category: "Abaya",
-    price: 259,
-    image: "34BCB05A-6ABB-406D-9A93-EED87305706F.png",
-    images: ["34BCB05A-6ABB-406D-9A93-EED87305706F.png"],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 11,
-    name: "ABAYA TINASS",
-    category: "Abaya",
-    price: 259,
-    image: "",
-    images: [],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  },
-  {
-    id: 12,
-    name: "ABAYA ASILL",
-    category: "Abaya",
-    price: 259,
-    image: "",
-    images: [],
-    colors: DEFAULT_COLORS,
-    sizes: DEFAULT_SIZES
-  }
-];
+const catalogProducts = Array.isArray(window.products) ? window.products : [];
 
 let currentLang = "fr";
 let cart = [];
@@ -1501,7 +1365,7 @@ function getTierLabel(basePrice, qty) {
 
 function render() {
   const tr = t();
-  const list = products.filter(p => currentFilter === "Tous" || p.category === currentFilter);
+  const list = catalogProducts.filter(p => currentFilter === "Tous" || p.category === currentFilter);
   document.getElementById("products").innerHTML = list.map(p => `
     <article class="card">
       <div class="photo">${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;background:#080B0C;">` : "👗"}<span>${p.category}</span></div>
@@ -1533,7 +1397,7 @@ function updatePickerPricing() {
 }
 
 function choose(id) {
-  selectedProduct = products.find(x => x.id === id);
+  selectedProduct = catalogProducts.find(x => x.id === id);
   if (!selectedProduct) return;
 
   selectedColor = selectedProduct.colors[0] || "";
