@@ -56,20 +56,22 @@ header {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #101819;
+  background: linear-gradient(145deg, #122022, #0b1213);
   color: var(--cyan);
-  border: 1px solid #24474b;
+  border: 1px solid #265156;
   font-size: 20px;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform .25s ease, background .2s ease, border-color .2s ease;
+  box-shadow: 0 4px 14px #00000066;
+  transition: transform .25s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .menu-btn:hover {
-  background: #172729;
+  background: #172d30;
   border-color: var(--cyan);
-  transform: scale(1.04);
+  box-shadow: 0 0 16px #12DCEB35;
+  transform: scale(1.05);
 }
 .logo {
   display: inline-flex;
@@ -99,16 +101,17 @@ body.rtl .logo { letter-spacing: 0; }
 }
 .cartbtn:hover { background: white; border-color: white; transform: translateY(-1px); }
 
-/* ANIMATED SIDE DRAWER */
+/* LUXURY GLASS SIDE DRAWER */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: #000000b8;
-  backdrop-filter: blur(4px);
+  background: rgba(2, 6, 7, 0.78);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   z-index: 30;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .3s ease, visibility .3s ease;
+  transition: opacity .32s ease, visibility .32s ease;
 }
 .drawer-backdrop.show {
   opacity: 1;
@@ -119,49 +122,83 @@ body.rtl .logo { letter-spacing: 0; }
   top: 0;
   bottom: 0;
   left: 0;
-  width: min(84vw, 340px);
-  background: linear-gradient(180deg, #0d1516 0%, #07090a 100%);
-  border-right: 1px solid #21464b;
-  box-shadow: 12px 0 38px #000000cc;
-  padding: 22px 18px;
+  width: min(86vw, 355px);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(18, 220, 235, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, #0d1618 0%, #070b0c 55%, #050708 100%);
+  border-right: 1px solid rgba(18, 220, 235, 0.25);
+  box-shadow: 16px 0 48px rgba(0, 0, 0, 0.88);
+  padding: 20px 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   overflow-y: auto;
-  transform: translateX(-102%);
-  transition: transform .34s cubic-bezier(.22, 1, .36, 1);
+  transform: translateX(-103%);
+  transition: transform .36s cubic-bezier(.22, 1, .36, 1);
 }
 body.rtl .drawer {
   left: auto;
   right: 0;
   border-right: 0;
-  border-left: 1px solid #21464b;
-  box-shadow: -12px 0 38px #000000cc;
-  transform: translateX(102%);
+  border-left: 1px solid rgba(18, 220, 235, 0.25);
+  box-shadow: -16px 0 48px rgba(0, 0, 0, 0.88);
+  transform: translateX(103%);
 }
 .drawer-backdrop.show .drawer {
   transform: translateX(0);
 }
+.drawer::-webkit-scrollbar {
+  width: 4px;
+}
+.drawer::-webkit-scrollbar-thumb {
+  background: #1f4449;
+  border-radius: 10px;
+}
+
 .drawer-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #1e3538;
+  padding: 4px 4px 14px;
+  border-bottom: 1px solid rgba(18, 220, 235, 0.16);
+}
+.drawer-brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 .drawer-title {
-  color: var(--cyan);
-  font-size: 18px;
+  color: var(--white);
+  font-size: 19px;
   font-weight: 900;
+  letter-spacing: 1px;
 }
+body.rtl .drawer-title { letter-spacing: 0; }
+.drawer-title span {
+  color: var(--cyan);
+}
+.drawer-subtitle {
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: .9;
+}
+body.rtl .drawer-subtitle { letter-spacing: 0; }
+
 .drawer-section {
-  background: #101718;
-  border: 1px solid #22393c;
-  border-radius: 14px;
-  padding: 14px;
+  background: linear-gradient(160deg, rgba(20, 32, 34, 0.78), rgba(11, 17, 18, 0.92));
+  border: 1px solid rgba(46, 86, 92, 0.55);
+  border-radius: 16px;
+  padding: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 18px rgba(0, 0, 0, 0.35);
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity .35s ease, transform .35s ease;
+  transform: translateY(12px);
+  transition: opacity .36s ease, transform .36s ease, border-color .25s ease;
+}
+.drawer-section:hover {
+  border-color: rgba(18, 220, 235, 0.38);
 }
 .drawer-backdrop.show .drawer-section {
   opacity: 1;
@@ -174,174 +211,223 @@ body.rtl .drawer {
 .drawer-backdrop.show .drawer-section:nth-child(6) { transition-delay: .25s; }
 
 .drawer-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  color: var(--muted);
+  color: #8fa6a9;
   text-transform: uppercase;
-  letter-spacing: .8px;
+  letter-spacing: 1px;
   margin-bottom: 10px;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.drawer-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
 }
 body.rtl .drawer-label { letter-spacing: 0; }
 
+/* SEGMENTED LANGUAGE PILL */
 .lang-switch {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  gap: 5px;
+  background: #080d0e;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #1e3538;
 }
 .lang-btn {
-  padding: 9px 8px;
-  border-radius: 10px;
-  background: #162224;
+  padding: 8px 6px;
+  border-radius: 9px;
+  background: transparent;
+  color: #b7c8ca;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: all .22s ease;
+}
+.lang-btn:hover {
   color: var(--white);
-  border: 1px solid #2a4549;
-  font-size: 12px;
-  font-weight: 700;
-  transition: .2s ease;
+  background: rgba(18, 220, 235, 0.08);
 }
 .lang-btn.active {
-  background: var(--cyan);
+  background: linear-gradient(135deg, #12DCEB, #00b8c7);
   color: #001114;
-  border-color: var(--cyan);
   font-weight: 900;
+  box-shadow: 0 3px 12px rgba(18, 220, 235, 0.35);
 }
 
-.size-guide-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 11px 13px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #122a2e, #162224);
-  color: var(--white);
-  border: 1px solid #275359;
-  font-size: 14px;
-  font-weight: 800;
-  transition: transform .2s ease, border-color .2s ease, background .2s ease;
-}
-.size-guide-btn:hover {
-  border-color: var(--cyan);
-  transform: translateY(-1px);
-}
-.size-guide-btn small {
-  color: var(--cyan);
-  font-size: 12px;
-}
-
-.drawer-lines {
+/* DRAWER ACTION ITEMS */
+.drawer-lines, .social-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-.drawer-line-btn {
+.drawer-item {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 13px;
-  border-radius: 11px;
-  background: #142022;
-  color: var(--white);
-  border: 1px solid #274246;
-  font-size: 14px;
-  font-weight: 800;
-  transition: transform .2s ease, border-color .2s ease, background .2s ease;
-}
-.drawer-line-btn:hover {
-  background: #192b2e;
-  border-color: var(--cyan);
-  transform: translateX(3px);
-}
-body.rtl .drawer-line-btn:hover {
-  transform: translateX(-3px);
-}
-.drawer-line-btn small {
-  color: var(--cyan);
-  font-size: 12px;
-}
-
-.social-list {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.social-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   text-decoration: none;
   padding: 10px 12px;
-  border-radius: 11px;
-  background: #142022;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #132022, #0d1618);
   color: var(--white);
-  border: 1px solid #274246;
+  border: 1px solid #233f44;
   font-size: 14px;
-  font-weight: 700;
-  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  font-weight: 800;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .22s ease, background .22s ease, box-shadow .22s ease;
 }
-.social-link:hover {
-  background: #192b2e;
+.drawer-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(18, 220, 235, 0.12), transparent);
+  transition: left .45s ease;
+}
+.drawer-item:hover::after {
+  left: 130%;
+}
+.drawer-item:hover {
+  background: linear-gradient(145deg, #182b2e, #111e20);
   border-color: var(--cyan);
-  transform: translateX(3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transform: translateX(4px);
 }
-body.rtl .social-link:hover {
-  transform: translateX(-3px);
+body.rtl .drawer-item:hover {
+  transform: translateX(-4px);
 }
-.social-brand {
+.drawer-item:active {
+  transform: scale(.98);
+}
+
+.item-left {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+  min-width: 0;
 }
-.drawer-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-.wa-badge {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: #164e34;
-  color: #4ef59b;
+.icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #0a1214;
+  border: 1px solid #26484d;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
-.social-link small {
-  color: var(--cyan);
-  font-size: 12px;
+.drawer-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+.emoji-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+.wa-wrap {
+  background: linear-gradient(145deg, #0e3a26, #092619);
+  border-color: #1f7a50;
+  color: #4ef59b;
 }
 
+.item-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+body.rtl .item-texts {
+  align-items: flex-end;
+}
+.item-title {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: var(--white);
+}
+.item-desc {
+  font-size: 11px;
+  color: #8fa6a9;
+  font-weight: 600;
+}
+
+.item-pill {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cyan);
+  background: rgba(18, 220, 235, 0.1);
+  border: 1px solid rgba(18, 220, 235, 0.25);
+  padding: 4px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.item-pill.wa-pill {
+  color: #5cf7a4;
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.3);
+}
+.item-pill.warn-pill {
+  color: #ffb38a;
+  background: rgba(255, 138, 92, 0.12);
+  border-color: rgba(255, 138, 92, 0.28);
+}
+
+/* ADDRESS CARD */
 .address-card p {
   color: #DCE7E8;
-  font-size: 13.5px;
-  line-height: 1.7;
-  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-bottom: 11px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #090f10;
+  border: 1px solid #1d3538;
 }
 .map-btn {
+  width: 100%;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 9px;
   text-decoration: none;
-  padding: 9px 13px;
-  border-radius: 9px;
-  background: #15292c;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #132c30, #0d1d20);
   color: var(--cyan);
-  border: 1px solid #275359;
+  border: 1px solid #295960;
   font-size: 13px;
   font-weight: 800;
-  transition: .2s ease;
+  transition: all .22s ease;
 }
 .map-btn:hover {
   background: var(--cyan);
   color: #001114;
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(18, 220, 235, 0.35);
+}
+
+.drawer-foot {
+  margin-top: auto;
+  text-align: center;
+  font-size: 11px;
+  color: #70888b;
+  padding-top: 4px;
 }
 
 /* HERO */
@@ -969,7 +1055,10 @@ body.rtl .total { text-align: left; }
 <aside class="drawer-backdrop" id="drawerBackdrop" onclick="handleBackdropClick(event)">
   <nav class="drawer" aria-label="Navigation">
     <div class="drawer-head">
-      <div class="drawer-title" id="drawerTitle">AZNAG SHOP</div>
+      <div class="drawer-brand-wrap">
+        <div class="drawer-title" id="drawerTitle">AZNAG <span>SHOP</span></div>
+        <span class="drawer-subtitle" id="drawerSubTitle">Collection Marocaine</span>
+      </div>
       <button type="button" class="close" onclick="closeDrawer()">✕</button>
     </div>
 
@@ -984,35 +1073,58 @@ body.rtl .total { text-align: left; }
 
     <div class="drawer-section">
       <span class="drawer-label" id="guideDrawerLabel">Aide au choix</span>
-      <button type="button" class="size-guide-btn" onclick="openSizeGuide(true)">
-        <span id="drawerGuideBtnText">📏 Guide des tailles</span>
-        <small id="drawerGuideSub">Taille & Poids</small>
+      <button type="button" class="drawer-item" onclick="openSizeGuide(true)">
+        <span class="item-left">
+          <span class="icon-wrap"><span class="emoji-icon">📏</span></span>
+          <span class="item-texts">
+            <span class="item-title" id="drawerGuideBtnText">Guide des tailles</span>
+            <span class="item-desc" id="drawerGuideDesc">Trouvez votre coupe idéale</span>
+          </span>
+        </span>
+        <span class="item-pill" id="drawerGuideSub">Taille & Poids</span>
       </button>
     </div>
 
     <div class="drawer-section">
       <span class="drawer-label" id="linesDrawerLabel">Rubriques</span>
       <div class="drawer-lines">
-        <button type="button" class="drawer-line-btn" onclick="openInfoModal('discounts')">
-          <span class="social-brand">
-            <img class="drawer-icon" src="BE615D96-85DC-4764-8814-039FFB6AC2FB.png" alt="Promotions">
-            <span id="lineDiscounts">Promotions</span>
+        <button type="button" class="drawer-item" onclick="openInfoModal('discounts')">
+          <span class="item-left">
+            <span class="icon-wrap">
+              <img class="drawer-icon" src="BE615D96-85DC-4764-8814-039FFB6AC2FB.png" alt="Promotions">
+            </span>
+            <span class="item-texts">
+              <span class="item-title" id="lineDiscounts">Promotions</span>
+              <span class="item-desc" id="lineDiscountsDesc">-25 DH & Prix gros</span>
+            </span>
           </span>
-          <small id="lineDiscountsSub">Offres</small>
+          <span class="item-pill" id="lineDiscountsSub">Offres</span>
         </button>
-        <button type="button" class="drawer-line-btn" onclick="openInfoModal('perfumes')">
-          <span class="social-brand">
-            <img class="drawer-icon" src="C36C0477-EDAE-4823-840E-BECC39BE21D6.png" alt="Parfums">
-            <span id="linePerfumes">Parfums</span>
+
+        <button type="button" class="drawer-item" onclick="openInfoModal('perfumes')">
+          <span class="item-left">
+            <span class="icon-wrap">
+              <img class="drawer-icon" src="C36C0477-EDAE-4823-840E-BECC39BE21D6.png" alt="Parfums">
+            </span>
+            <span class="item-texts">
+              <span class="item-title" id="linePerfumes">Parfums</span>
+              <span class="item-desc" id="linePerfumesDesc">Fragrances orientales</span>
+            </span>
           </span>
-          <small id="linePerfumesSub">Nouveau</small>
+          <span class="item-pill" id="linePerfumesSub">Nouveau</span>
         </button>
-        <button type="button" class="drawer-line-btn" onclick="openInfoModal('complaints')">
-          <span class="social-brand">
-            <img class="drawer-icon" src="64A35123-BDCA-433D-963E-0C60E460184E.png" alt="Réclamations">
-            <span id="lineComplaints">Réclamations</span>
+
+        <button type="button" class="drawer-item" onclick="openInfoModal('complaints')">
+          <span class="item-left">
+            <span class="icon-wrap">
+              <img class="drawer-icon" src="64A35123-BDCA-433D-963E-0C60E460184E.png" alt="Réclamations">
+            </span>
+            <span class="item-texts">
+              <span class="item-title" id="lineComplaints">Réclamations</span>
+              <span class="item-desc" id="lineComplaintsDesc">Service client direct</span>
+            </span>
           </span>
-          <small id="lineComplaintsSub">Support</small>
+          <span class="item-pill warn-pill" id="lineComplaintsSub">Support</span>
         </button>
       </div>
     </div>
@@ -1020,38 +1132,55 @@ body.rtl .total { text-align: left; }
     <div class="drawer-section">
       <span class="drawer-label" id="socialLabel">Réseaux sociaux</span>
       <div class="social-list">
-        <a class="social-link" href="https://wa.me/212642149046" target="_blank" rel="noopener noreferrer">
-          <span class="social-brand">
-            <span class="wa-badge" aria-hidden="true">💬</span>
-            <span>WhatsApp</span>
+        <a class="drawer-item" href="https://wa.me/212642149046" target="_blank" rel="noopener noreferrer">
+          <span class="item-left">
+            <span class="icon-wrap wa-wrap"><span class="emoji-icon">💬</span></span>
+            <span class="item-texts">
+              <span class="item-title">WhatsApp</span>
+              <span class="item-desc" id="waSubDesc">Commande & Conseil</span>
+            </span>
           </span>
-          <small>0642149046</small>
+          <span class="item-pill wa-pill">0642149046</span>
         </a>
-        <a class="social-link" href="https://www.instagram.com/aznag.shop?evlk=NGk3amd1Y2pyZjI=" target="_blank" rel="noopener noreferrer">
-          <span class="social-brand">
-            <img class="drawer-icon" src="IMG_3101.png" alt="Instagram">
-            <span>Instagram</span>
+
+        <a class="drawer-item" href="https://www.instagram.com/aznag.shop?evlk=NGk3amd1Y2pyZjI=" target="_blank" rel="noopener noreferrer">
+          <span class="item-left">
+            <span class="icon-wrap">
+              <img class="drawer-icon" src="IMG_3101.png" alt="Instagram">
+            </span>
+            <span class="item-texts">
+              <span class="item-title">Instagram</span>
+              <span class="item-desc" id="igSubDesc">Nouveautés & Looks</span>
+            </span>
           </span>
-          <small>@aznag.shop</small>
+          <span class="item-pill">@aznag.shop</span>
         </a>
-        <a class="social-link" href="https://www.facebook.com/share/1NaZytWzjB/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-          <span class="social-brand">
-            <img class="drawer-icon" src="IMG_3102.webp" alt="Facebook">
-            <span>Facebook</span>
+
+        <a class="drawer-item" href="https://www.facebook.com/share/1NaZytWzjB/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <span class="item-left">
+            <span class="icon-wrap">
+              <img class="drawer-icon" src="IMG_3102.webp" alt="Facebook">
+            </span>
+            <span class="item-texts">
+              <span class="item-title">Facebook</span>
+              <span class="item-desc" id="fbSubDesc">Page officielle</span>
+            </span>
           </span>
-          <small>AZNAG SHOP</small>
+          <span class="item-pill">AZNAG SHOP</span>
         </a>
       </div>
     </div>
 
     <div class="drawer-section address-card">
       <span class="drawer-label" id="addressLabel">Adresse de la boutique</span>
-      <p id="shopAddressText">Aznag Shop Hay salam RU Anzi Agadir</p>
+      <p id="shopAddressText">📍 Aznag Shop Hay salam RU Anzi Agadir</p>
       <a class="map-btn" id="mapLinkBtn" href="https://maps.app.goo.gl/4K3uJirQuxVCHCJ19?g_st=ic" target="_blank" rel="noopener noreferrer">
         <img class="drawer-icon" src="IMG_3103.png" alt="Maps">
         <span>Voir sur Maps</span>
       </a>
     </div>
+
+    <div class="drawer-foot" id="drawerFootText">AZNAG SHOP • Agadir, Maroc</div>
   </nav>
 </aside>
 
@@ -1223,22 +1352,31 @@ const WHOLESALE_MIN_QTY = 10;
 const UI_TEXT = {
   fr: {
     cartLabel: "Panier",
-    drawerTitle: "AZNAG SHOP",
+    drawerTitle: "AZNAG <span>SHOP</span>",
+    drawerSubTitle: "Collection Marocaine",
     langLabel: "Langue / Language / اللغة",
     guideDrawerLabel: "Aide au choix",
-    drawerGuideBtnText: "📏 Guide des tailles",
+    drawerGuideBtnText: "Guide des tailles",
+    drawerGuideDesc: "Trouvez votre coupe idéale",
     drawerGuideSub: "Taille & Poids",
     linesDrawerLabel: "Rubriques",
     lineDiscounts: "Promotions",
+    lineDiscountsDesc: "-25 DH & Prix gros",
     lineDiscountsSub: "Offres",
     linePerfumes: "Parfums",
+    linePerfumesDesc: "Fragrances orientales",
     linePerfumesSub: "Nouveau",
     lineComplaints: "Réclamations",
+    lineComplaintsDesc: "Service client direct",
     lineComplaintsSub: "Support",
     socialLabel: "Réseaux sociaux",
+    waSubDesc: "Commande & Conseil",
+    igSubDesc: "Nouveautés & Looks",
+    fbSubDesc: "Page officielle",
     addressLabel: "Adresse de la boutique",
-    shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
+    shopAddress: "📍 Aznag Shop Hay salam RU Anzi Agadir",
     mapBtnText: "Voir sur Maps",
+    drawerFootText: "AZNAG SHOP • Agadir, Maroc",
     heroTag: "AZNAG SHOP • COLLECTION MAROCAINE",
     heroTitle: "Élégance au quotidien",
     heroDesc: "Découvrez notre collection de vêtements<br>avec style, confort et élégance.",
@@ -1290,22 +1428,31 @@ const UI_TEXT = {
   },
   en: {
     cartLabel: "Cart",
-    drawerTitle: "AZNAG SHOP",
+    drawerTitle: "AZNAG <span>SHOP</span>",
+    drawerSubTitle: "Moroccan Collection",
     langLabel: "Language / Langue / اللغة",
     guideDrawerLabel: "Sizing help",
-    drawerGuideBtnText: "📏 Size guide",
+    drawerGuideBtnText: "Size guide",
+    drawerGuideDesc: "Find your ideal fit",
     drawerGuideSub: "Height & Weight",
     linesDrawerLabel: "Sections",
     lineDiscounts: "Discounts",
+    lineDiscountsDesc: "-25 DH & Wholesale",
     lineDiscountsSub: "Deals",
     linePerfumes: "Perfumes",
+    linePerfumesDesc: "Oriental fragrances",
     linePerfumesSub: "New",
     lineComplaints: "Complaints",
+    lineComplaintsDesc: "Direct customer support",
     lineComplaintsSub: "Support",
     socialLabel: "Social media",
+    waSubDesc: "Orders & Assistance",
+    igSubDesc: "New arrivals & Styles",
+    fbSubDesc: "Official page",
     addressLabel: "Boutique address",
-    shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
+    shopAddress: "📍 Aznag Shop Hay salam RU Anzi Agadir",
     mapBtnText: "View on Maps",
+    drawerFootText: "AZNAG SHOP • Agadir, Morocco",
     heroTag: "AZNAG SHOP • MOROCCAN COLLECTION",
     heroTitle: "Everyday Elegance",
     heroDesc: "Discover our clothing collection<br>with style, comfort, and elegance.",
@@ -1357,22 +1504,31 @@ const UI_TEXT = {
   },
   ar: {
     cartLabel: "السلة",
-    drawerTitle: "أزناك شوب",
+    drawerTitle: "أزناك <span>شوب</span>",
+    drawerSubTitle: "تشكيلة مغربية راقية",
     langLabel: "اللغة / Language / Langue",
     guideDrawerLabel: "المساعدة في الاختيار",
-    drawerGuideBtnText: "📏 دليل المقاسات",
+    drawerGuideBtnText: "دليل المقاسات",
+    drawerGuideDesc: "اختاري المقاس الأنسب لك",
     drawerGuideSub: "الطول والوزن",
     linesDrawerLabel: "أقسام إضافية",
     lineDiscounts: "تخفيضات",
+    lineDiscountsDesc: "خصم 25 درهم وثمن الجملة",
     lineDiscountsSub: "عروض",
     linePerfumes: "العطور",
+    linePerfumesDesc: "روائح شرقية وعصرية",
     linePerfumesSub: "جديد",
     lineComplaints: "الشكايات",
+    lineComplaintsDesc: "تواصل مباشر مع الإدارة",
     lineComplaintsSub: "تواصل",
     socialLabel: "وسائل التواصل الاجتماعي",
+    waSubDesc: "للطلب والاستفسار",
+    igSubDesc: "أحدث الموديلات والصور",
+    fbSubDesc: "الصفحة الرسمية",
     addressLabel: "عنوان المحل",
-    shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
+    shopAddress: "📍 Aznag Shop Hay salam RU Anzi Agadir",
     mapBtnText: "عرض على الخريطة",
+    drawerFootText: "AZNAG SHOP • أكادير، المغرب",
     heroTag: "AZNAG SHOP • تشكيلة مغربية",
     heroTitle: "أناقة كل يوم",
     heroDesc: "اكتشفي تشكيلتنا المختارة من الملابس<br>بأسلوب عصري، راحة وأناقة.",
@@ -1627,22 +1783,31 @@ function setLanguage(lang) {
 
   const tr = t();
   document.getElementById("cartLabel").textContent = tr.cartLabel;
-  document.getElementById("drawerTitle").textContent = tr.drawerTitle;
+  document.getElementById("drawerTitle").innerHTML = tr.drawerTitle;
+  document.getElementById("drawerSubTitle").textContent = tr.drawerSubTitle;
   document.getElementById("langLabel").textContent = tr.langLabel;
   document.getElementById("guideDrawerLabel").textContent = tr.guideDrawerLabel;
   document.getElementById("drawerGuideBtnText").textContent = tr.drawerGuideBtnText;
+  document.getElementById("drawerGuideDesc").textContent = tr.drawerGuideDesc;
   document.getElementById("drawerGuideSub").textContent = tr.drawerGuideSub;
   document.getElementById("linesDrawerLabel").textContent = tr.linesDrawerLabel;
   document.getElementById("lineDiscounts").textContent = tr.lineDiscounts;
+  document.getElementById("lineDiscountsDesc").textContent = tr.lineDiscountsDesc;
   document.getElementById("lineDiscountsSub").textContent = tr.lineDiscountsSub;
   document.getElementById("linePerfumes").textContent = tr.linePerfumes;
+  document.getElementById("linePerfumesDesc").textContent = tr.linePerfumesDesc;
   document.getElementById("linePerfumesSub").textContent = tr.linePerfumesSub;
   document.getElementById("lineComplaints").textContent = tr.lineComplaints;
+  document.getElementById("lineComplaintsDesc").textContent = tr.lineComplaintsDesc;
   document.getElementById("lineComplaintsSub").textContent = tr.lineComplaintsSub;
   document.getElementById("socialLabel").textContent = tr.socialLabel;
+  document.getElementById("waSubDesc").textContent = tr.waSubDesc;
+  document.getElementById("igSubDesc").textContent = tr.igSubDesc;
+  document.getElementById("fbSubDesc").textContent = tr.fbSubDesc;
   document.getElementById("addressLabel").textContent = tr.addressLabel;
   document.getElementById("shopAddressText").textContent = tr.shopAddress;
   document.querySelector("#mapLinkBtn span").textContent = tr.mapBtnText;
+  document.getElementById("drawerFootText").textContent = tr.drawerFootText;
 
   document.getElementById("heroTag").textContent = tr.heroTag;
   document.getElementById("heroTitle").textContent = tr.heroTitle;
