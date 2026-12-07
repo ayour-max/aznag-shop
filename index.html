@@ -554,9 +554,9 @@ main {
   transform: scale(0.8) translateY(16px);
   will-change: transform, filter, opacity;
   transition:
-    opacity .55s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
-    filter .55s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
-    transform .55s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
+    opacity .52s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
+    filter .52s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
+    transform .52s cubic-bezier(.22, 1, .36, 1) var(--card-delay, 0ms),
     border-color .25s ease,
     box-shadow .25s ease;
 }
@@ -1622,13 +1622,15 @@ let galleryIndex = 0;
 
 let cardObserver = null;
 
-function revealInViewportCards() {
+function syncViewportCards() {
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-  document.querySelectorAll("#products .card:not(.is-visible)").forEach(card => {
+  document.querySelectorAll("#products .card").forEach(card => {
     const rect = card.getBoundingClientRect();
-    if (rect.top < vh + 40 && rect.bottom > -40) {
-      requestAnimationFrame(() => card.classList.add("is-visible"));
-      if (cardObserver) cardObserver.unobserve(card);
+    const inView = rect.top < vh - 20 && rect.bottom > 20;
+    if (inView) {
+      card.classList.add("is-visible");
+    } else if (rect.top >= vh + 10 || rect.bottom <= -10) {
+      card.classList.remove("is-visible");
     }
   });
 }
@@ -1639,7 +1641,7 @@ function setupCardScrollAnimation() {
 
   cards.forEach((card, idx) => {
     const colIndex = idx % 2;
-    card.style.setProperty("--card-delay", `${colIndex * 70}ms`);
+    card.style.setProperty("--card-delay", `${colIndex * 65}ms`);
   });
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -1657,12 +1659,13 @@ function setupCardScrollAnimation() {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           requestAnimationFrame(() => entry.target.classList.add("is-visible"));
-          cardObserver.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove("is-visible");
         }
       });
     }, {
-      threshold: 0.01,
-      rootMargin: "0px 0px 40px 0px"
+      threshold: 0.05,
+      rootMargin: "0px 0px -15px 0px"
     });
 
     cards.forEach(card => cardObserver.observe(card));
@@ -1670,12 +1673,11 @@ function setupCardScrollAnimation() {
     cards.forEach(card => card.classList.add("is-visible"));
   }
 
-  revealInViewportCards();
-  setTimeout(revealInViewportCards, 120);
+  requestAnimationFrame(syncViewportCards);
 }
 
-window.addEventListener("scroll", revealInViewportCards, { passive: true });
-window.addEventListener("resize", revealInViewportCards, { passive: true });
+window.addEventListener("scroll", syncViewportCards, { passive: true });
+window.addEventListener("resize", syncViewportCards, { passive: true });
 
 function t() {
   return UI_TEXT[currentLang] || UI_TEXT.fr;
@@ -2173,27 +2175,4 @@ function sendOrder() {
       currentLang === "ar"
         ? "المرجو ملء جميع الحقول"
         : currentLang === "en"
-          ? "Please fill in all fields"
-          : "Veuillez remplir tous les champs"
-    );
-    return;
-  }
-
-  const items = cart.map(x => {
-    const info = getCartItemDetails(x);
-    return `- ${x.name} | ${x.color} | ${x.size} | Qté ${info.qty} | ${info.unitPrice} DH/pièce (${info.tag}) | ${info.lineTotal} DH`;
-  }).join("\n");
-
-  const total = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
-
-  const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
-
-  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
-render();
-updateCart();
-window.addEventListener("load", render);
-</script>
-</body>
-</html>
+          ? "
