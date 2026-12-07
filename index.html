@@ -126,7 +126,7 @@ body.rtl .logo { letter-spacing: 0; }
   padding: 22px 18px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   overflow-y: auto;
   transform: translateX(-102%);
   transition: transform .34s cubic-bezier(.22, 1, .36, 1);
@@ -167,9 +167,10 @@ body.rtl .drawer {
   opacity: 1;
   transform: translateY(0);
 }
-.drawer-backdrop.show .drawer-section:nth-child(2) { transition-delay: .06s; }
-.drawer-backdrop.show .drawer-section:nth-child(3) { transition-delay: .12s; }
-.drawer-backdrop.show .drawer-section:nth-child(4) { transition-delay: .18s; }
+.drawer-backdrop.show .drawer-section:nth-child(2) { transition-delay: .05s; }
+.drawer-backdrop.show .drawer-section:nth-child(3) { transition-delay: .10s; }
+.drawer-backdrop.show .drawer-section:nth-child(4) { transition-delay: .15s; }
+.drawer-backdrop.show .drawer-section:nth-child(5) { transition-delay: .20s; }
 
 .drawer-label {
   font-size: 12px;
@@ -202,6 +203,29 @@ body.rtl .drawer-label { letter-spacing: 0; }
   color: #001114;
   border-color: var(--cyan);
   font-weight: 900;
+}
+
+.size-guide-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #122a2e, #162224);
+  color: var(--white);
+  border: 1px solid #275359;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.size-guide-btn:hover {
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+.size-guide-btn small {
+  color: var(--cyan);
+  font-size: 12px;
 }
 
 .social-list {
@@ -565,7 +589,7 @@ body.rtl .total { text-align: left; }
 .empty { text-align: center; color: var(--muted); padding: 20px; }
 
 /* PROFESSIONAL OPTION & GALLERY MODAL WITH ANIMATION */
-.picker-overlay {
+.picker-overlay, .size-overlay {
   display: flex;
   position: fixed;
   inset: 0;
@@ -579,14 +603,17 @@ body.rtl .total { text-align: left; }
   visibility: hidden;
   transition: opacity .28s ease, background .28s ease, backdrop-filter .28s ease, visibility .28s ease;
 }
-.picker-overlay.show {
+.size-overlay {
+  z-index: 45;
+}
+.picker-overlay.show, .size-overlay.show {
   display: flex;
   opacity: 1;
   visibility: visible;
   background: #000000cc;
   backdrop-filter: blur(4px);
 }
-.picker-box {
+.picker-box, .size-box {
   background: #101010;
   color: #FFFFFF;
   border: 1px solid #245057;
@@ -601,7 +628,7 @@ body.rtl .total { text-align: left; }
   transform: translateY(26px) scale(.94);
   transition: transform .34s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
 }
-.picker-overlay.show .picker-box {
+.picker-overlay.show .picker-box, .size-overlay.show .size-box {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
@@ -689,12 +716,35 @@ body.rtl .total { text-align: left; }
   opacity: 1;
   transform: scale(1.05);
 }
+.picker-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 7px;
+}
 .picker-label {
   display: block;
   font-size: 13px;
   color: var(--muted);
   margin: 12px 0 7px;
   font-weight: 700;
+}
+.picker-label-row .picker-label {
+  margin: 0;
+}
+.inline-guide-btn {
+  background: #12292d;
+  color: var(--cyan);
+  border: 1px solid #255056;
+  padding: 5px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+.inline-guide-btn:hover {
+  background: var(--cyan);
+  color: #001114;
 }
 .chips {
   display: flex;
@@ -772,6 +822,64 @@ body.rtl .total { text-align: left; }
   transition: background .25s ease, border-color .25s ease;
 }
 
+/* SIZE GUIDE TABLE */
+.size-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #080B0C;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #245057;
+}
+.size-table th {
+  background: #0e2d31;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 12px 8px;
+  text-align: center;
+  border-bottom: 1px solid #245057;
+}
+.size-table td {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--white);
+  border-bottom: 1px solid #1b2f32;
+}
+.size-table tr:last-child td {
+  border-bottom: 0;
+}
+.size-table tr:nth-child(even) {
+  background: #0d1415;
+}
+.size-badge {
+  display: inline-block;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: var(--cyan);
+  color: #001114;
+  font-weight: 900;
+  font-size: 13px;
+}
+.size-tip {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: #D4E0E1;
+  background: #0b2225;
+  border: 1px solid #1d4a50;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+
 @media (min-width: 700px) {
   .products { grid-template-columns: repeat(4, 1fr); }
   .photo { height: 250px; }
@@ -809,6 +917,14 @@ body.rtl .total { text-align: left; }
         <button type="button" class="lang-btn active" id="langFr" onclick="setLanguage('fr')">Français</button>
         <button type="button" class="lang-btn" id="langAr" onclick="setLanguage('ar')">العربية</button>
       </div>
+    </div>
+
+    <div class="drawer-section">
+      <span class="drawer-label" id="guideDrawerLabel">Aide au choix</span>
+      <button type="button" class="size-guide-btn" onclick="openSizeGuide(true)">
+        <span id="drawerGuideBtnText">📏 Guide des tailles</span>
+        <small id="drawerGuideSub">Taille & Poids</small>
+      </button>
     </div>
 
     <div class="drawer-section">
@@ -917,7 +1033,10 @@ body.rtl .total { text-align: left; }
     <span class="picker-label" id="lblColor">Couleur</span>
     <div class="chips" id="colorChips"></div>
 
-    <span class="picker-label" id="lblSize">Taille</span>
+    <div class="picker-label-row">
+      <span class="picker-label" id="lblSize">Taille</span>
+      <button type="button" class="inline-guide-btn" id="inlineGuideBtn" onclick="openSizeGuide(false)">📏 Guide des tailles</button>
+    </div>
     <div class="chips" id="sizeChips"></div>
 
     <span class="picker-label" id="lblQty">Quantité</span>
@@ -934,6 +1053,51 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
+<!-- SIZE GUIDE MODAL -->
+<div class="size-overlay" id="sizeOverlay" onclick="handleSizeBackdropClick(event)">
+  <div class="size-box">
+    <div class="picker-head">
+      <h3 id="sizeModalTitle">📏 Guide des tailles</h3>
+      <button type="button" class="close" onclick="closeSizeGuide()">✕</button>
+    </div>
+    <p class="size-sub" id="sizeModalSub">Choisissez votre taille recommandée selon votre hauteur et votre poids :</p>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th id="thSize">Taille</th>
+          <th id="thHeight">Hauteur (cm)</th>
+          <th id="thWeight">Poids (kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="size-badge">M</span></td>
+          <td>150 - 158</td>
+          <td>45 - 60</td>
+        </tr>
+        <tr>
+          <td><span class="size-badge">L</span></td>
+          <td>158 - 164</td>
+          <td>58 - 70</td>
+        </tr>
+        <tr>
+          <td><span class="size-badge">XL</span></td>
+          <td>164 - 170</td>
+          <td>68 - 85</td>
+        </tr>
+        <tr>
+          <td><span class="size-badge">XXL</span></td>
+          <td>168 - 175</td>
+          <td>85 - 110</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="size-tip" id="sizeTipText">
+      💡 Si vous êtes entre deux tailles ou préférez une coupe plus ample, choisissez la taille supérieure.
+    </div>
+  </div>
+</div>
+
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
@@ -945,6 +1109,9 @@ const UI_TEXT = {
     cartLabel: "Panier",
     drawerTitle: "AZNAG SHOP",
     langLabel: "Langue / اللغة",
+    guideDrawerLabel: "Aide au choix",
+    drawerGuideBtnText: "📏 Guide des tailles",
+    drawerGuideSub: "Taille & Poids",
     socialLabel: "Réseaux sociaux",
     addressLabel: "Adresse de la boutique",
     shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
@@ -976,9 +1143,16 @@ const UI_TEXT = {
     whatsappBtn: "Commander sur WhatsApp",
     lblColor: "Couleur",
     lblSize: "Taille",
+    inlineGuideBtn: "📏 Guide des tailles",
     lblQty: "Quantité",
     addToCart: "Ajouter au panier",
     subtotalPrefix: "Sous-total : ",
+    sizeModalTitle: "📏 Guide des tailles",
+    sizeModalSub: "Choisissez votre taille recommandée selon votre hauteur et votre poids :",
+    thSize: "Taille",
+    thHeight: "Hauteur (cm)",
+    thWeight: "Poids (kg)",
+    sizeTipText: "💡 Si vous êtes entre deux tailles ou préférez une coupe plus ample, choisissez la taille supérieure.",
     normalTag: "Prix normal",
     wholesaleTag: "Prix gros (10+)",
     discountTag: (d) => `-${d} DH/pièce`,
@@ -990,6 +1164,9 @@ const UI_TEXT = {
     cartLabel: "السلة",
     drawerTitle: "أزناك شوب",
     langLabel: "اللغة / Langue",
+    guideDrawerLabel: "المساعدة في الاختيار",
+    drawerGuideBtnText: "📏 دليل المقاسات",
+    drawerGuideSub: "الطول والوزن",
     socialLabel: "وسائل التواصل الاجتماعي",
     addressLabel: "عنوان المحل",
     shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
@@ -1021,9 +1198,16 @@ const UI_TEXT = {
     whatsappBtn: "إتمام الطلب عبر واتساب",
     lblColor: "اللون",
     lblSize: "المقاس",
+    inlineGuideBtn: "📏 دليل المقاسات",
     lblQty: "الكمية",
     addToCart: "أضف إلى السلة",
     subtotalPrefix: "المجموع الجزئي : ",
+    sizeModalTitle: "📏 مقاسات مقترحة",
+    sizeModalSub: "اختاري المقاس المناسب لك حسب الطول الكلي والوزن :",
+    thSize: "المقاس المقترح",
+    thHeight: "الطول (سنتيم)",
+    thWeight: "الوزن (كلغرام)",
+    sizeTipText: "💡 إذا كان قياسك بين مقاسين أو كنتِ تفضلين قصة مريحة وفضفاضة، اختاري المقاس الأكبر.",
     normalTag: "الثمن العادي",
     wholesaleTag: "ثمن الجملة (+10)",
     discountTag: (d) => `-${d} درهم/للقطعة`,
@@ -1212,6 +1396,23 @@ function handlePickerBackdropClick(e) {
   }
 }
 
+function openSizeGuide(fromDrawer = false) {
+  if (fromDrawer) {
+    closeDrawer();
+  }
+  document.getElementById("sizeOverlay").classList.add("show");
+}
+
+function closeSizeGuide() {
+  document.getElementById("sizeOverlay").classList.remove("show");
+}
+
+function handleSizeBackdropClick(e) {
+  if (e.target.id === "sizeOverlay") {
+    closeSizeGuide();
+  }
+}
+
 function setLanguage(lang) {
   currentLang = lang === "ar" ? "ar" : "fr";
   document.documentElement.lang = currentLang;
@@ -1225,6 +1426,9 @@ function setLanguage(lang) {
   document.getElementById("cartLabel").textContent = tr.cartLabel;
   document.getElementById("drawerTitle").textContent = tr.drawerTitle;
   document.getElementById("langLabel").textContent = tr.langLabel;
+  document.getElementById("guideDrawerLabel").textContent = tr.guideDrawerLabel;
+  document.getElementById("drawerGuideBtnText").textContent = tr.drawerGuideBtnText;
+  document.getElementById("drawerGuideSub").textContent = tr.drawerGuideSub;
   document.getElementById("socialLabel").textContent = tr.socialLabel;
   document.getElementById("addressLabel").textContent = tr.addressLabel;
   document.getElementById("shopAddressText").textContent = tr.shopAddress;
@@ -1258,8 +1462,16 @@ function setLanguage(lang) {
 
   document.getElementById("lblColor").textContent = tr.lblColor;
   document.getElementById("lblSize").textContent = tr.lblSize;
+  document.getElementById("inlineGuideBtn").textContent = tr.inlineGuideBtn;
   document.getElementById("lblQty").textContent = tr.lblQty;
   document.getElementById("addToCartBtn").textContent = tr.addToCart;
+
+  document.getElementById("sizeModalTitle").textContent = tr.sizeModalTitle;
+  document.getElementById("sizeModalSub").textContent = tr.sizeModalSub;
+  document.getElementById("thSize").textContent = tr.thSize;
+  document.getElementById("thHeight").textContent = tr.thHeight;
+  document.getElementById("thWeight").textContent = tr.thWeight;
+  document.getElementById("sizeTipText").textContent = tr.sizeTipText;
 
   render();
   updateCart();
