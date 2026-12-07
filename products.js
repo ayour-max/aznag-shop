@@ -131,3 +131,108 @@ const AZNAG_PRODUCTS = [
 ];
 
 window.products = AZNAG_PRODUCTS;
+/* AZNAG SHOP — طبقة الأنميشن (لا تعدّل أي دالة أصلية) */
+(function () {
+  var root = document.documentElement;
+  root.classList.add('motion'); // يفعّل إخفاء البطاقات قبل ظهورها
+
+  var T = {
+    fr: 'Veuillez remplir tous les champs',
+    en: 'Please fill in all fields',
+    ar: 'المرجو ملء جميع الحقول'
+  };
+
+  /* Toast */
+  var toastEl, toastTimer;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'azn-toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+  window.alert = toast; // كل alert() الأصلية تصبح Toast أنيقاً
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var body = document.body;
+
+    /* Header عند التمرير */
+    var header = document.querySelector('header');
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ظهور البطاقات عند التمرير */
+    var box = document.getElementById('products');
+    var loadPhase = true, seen = {};
+    window.addEventListener('load', function () { setTimeout(function () { loadPhase = false; }, 400); });
+
+    var io = 'IntersectionObserver' in window
+      ? new IntersectionObserver(function (entries, o) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('in');
+            seen[e.target.dataset.name] = 1;
+            o.unobserve(e.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' })
+      : null;
+
+    function scanCards() {
+      box.querySelectorAll('.card:not([data-m])').forEach(function (c, i) {
+        c.dataset.m = 1;
+        c.style.setProperty('--i', i % 4);
+        var h = c.querySelector('h3');
+        c.dataset.name = h ? h.textContent : '';
+        if (!io) { c.classList.add('in'); return; }
+        if (loadPhase && seen[c.dataset.name]) { // إعادة رسم أولية: بدون إعادة الأنميشن
+          c.classList.add('in', 'instant');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.remove('instant'); }); });
+        } else {
+          io.observe(c);
+        }
+      });
+    }
+    new MutationObserver(scanCards).observe(box, { childList: true });
+    scanCards();
+
+    /* قفل التمرير + Esc */
+    var layers = document.querySelectorAll('.overlay, .picker-overlay, .size-overlay, .drawer-backdrop');
+    var sync = function () { body.classList.toggle('locked', !!document.querySelector('.overlay.show, .picker-overlay.show, .size-overlay.show, .drawer-backdrop.show')); };
+    var mo = new MutationObserver(sync);
+    layers.forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') layers.forEach(function (el) { el.classList.remove('show'); });
+    });
+
+    /* نبضة السلة عند زيادة العدد */
+    var count = document.getElementById('count'), btn = document.querySelector('.cartbtn'), last = 0;
+    new MutationObserver(function () {
+      var n = parseInt(count.textContent, 10) || 0;
+      if (n > last) { btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
+      last = n;
+    }).observe(count, { childList: true, characterData: true, subtree: true });
+
+    /* اهتزاز الحقول الناقصة (يلفّ الدوال الأصلية دون تغييرها) */
+    function wrap(fnName, ids) {
+      var orig = window[fnName];
+      if (typeof orig !== 'function') return;
+      window[fnName] = function () {
+        ids.forEach(function (id) {
+          var el = document.getElementById(id);
+          el.classList.remove('invalid');
+          if (!el.value.trim() && (id !== 'complaintName')) { void el.offsetWidth; el.classList.add('invalid'); }
+        });
+        return orig.apply(this, arguments);
+      };
+    }
+    wrap('sendOrder', ['customer', 'phone', 'city', 'address']);
+    wrap('sendComplaint', ['complaintMsg']);
+    document.addEventListener('input', function (e) { e.target.classList && e.target.classList.remove('invalid'); });
+  });
+})();
