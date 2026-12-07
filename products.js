@@ -127,6 +127,5 @@ const AZNAG_PRODUCTS = [
     images: [],
     colors: DEFAULT_COLORS,
     sizes: DEFAULT_SIZES
-  }
-];
+  }];
 
