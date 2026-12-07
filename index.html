@@ -171,6 +171,7 @@ body.rtl .drawer {
 .drawer-backdrop.show .drawer-section:nth-child(3) { transition-delay: .10s; }
 .drawer-backdrop.show .drawer-section:nth-child(4) { transition-delay: .15s; }
 .drawer-backdrop.show .drawer-section:nth-child(5) { transition-delay: .20s; }
+.drawer-backdrop.show .drawer-section:nth-child(6) { transition-delay: .25s; }
 
 .drawer-label {
   font-size: 12px;
@@ -228,6 +229,38 @@ body.rtl .drawer-label { letter-spacing: 0; }
   font-size: 12px;
 }
 
+.drawer-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.drawer-line-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #142022;
+  color: var(--white);
+  border: 1px solid #274246;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.drawer-line-btn:hover {
+  background: #192b2e;
+  border-color: var(--cyan);
+  transform: translateX(3px);
+}
+body.rtl .drawer-line-btn:hover {
+  transform: translateX(-3px);
+}
+.drawer-line-btn small {
+  color: var(--cyan);
+  font-size: 12px;
+}
+
 .social-list {
   display: flex;
   flex-direction: column;
@@ -266,6 +299,18 @@ body.rtl .social-link:hover {
   height: 24px;
   border-radius: 6px;
   object-fit: cover;
+  flex-shrink: 0;
+}
+.wa-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #164e34;
+  color: #4ef59b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
   flex-shrink: 0;
 }
 .social-link small {
@@ -879,6 +924,22 @@ body.rtl .total { text-align: left; }
   border-radius: 10px;
   line-height: 1.6;
 }
+.info-modal-body p {
+  color: #DCE7E8;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.info-box {
+  background: #080B0C;
+  border: 1px solid #245057;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  color: var(--white);
+  line-height: 1.7;
+}
 
 @media (min-width: 700px) {
   .products { grid-template-columns: repeat(4, 1fr); }
@@ -928,8 +989,33 @@ body.rtl .total { text-align: left; }
     </div>
 
     <div class="drawer-section">
+      <span class="drawer-label" id="linesDrawerLabel">Rubriques</span>
+      <div class="drawer-lines">
+        <button type="button" class="drawer-line-btn" onclick="openInfoModal('discounts')">
+          <span id="lineDiscounts">🏷️ تخفيضات</span>
+          <small id="lineDiscountsSub">عروض</small>
+        </button>
+        <button type="button" class="drawer-line-btn" onclick="openInfoModal('perfumes')">
+          <span id="linePerfumes">🧴 عطور</span>
+          <small id="linePerfumesSub">جديد</small>
+        </button>
+        <button type="button" class="drawer-line-btn" onclick="openInfoModal('complaints')">
+          <span id="lineComplaints">📩 شكايات</span>
+          <small id="lineComplaintsSub">تواصل</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
       <span class="drawer-label" id="socialLabel">Réseaux sociaux</span>
       <div class="social-list">
+        <a class="social-link" href="https://wa.me/212642149046" target="_blank" rel="noopener noreferrer">
+          <span class="social-brand">
+            <span class="wa-badge" aria-hidden="true">💬</span>
+            <span>WhatsApp</span>
+          </span>
+          <small>0642149046</small>
+        </a>
         <a class="social-link" href="https://www.instagram.com/aznag.shop?evlk=NGk3amd1Y2pyZjI=" target="_blank" rel="noopener noreferrer">
           <span class="social-brand">
             <img class="drawer-icon" src="IMG_3101.png" alt="Instagram">
@@ -1098,6 +1184,24 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
+<!-- DRAWER RUBRIQUES MODAL (تخفيضات / عطور / شكايات) -->
+<div class="size-overlay" id="infoOverlay" onclick="handleInfoBackdropClick(event)">
+  <div class="size-box info-modal-body">
+    <div class="picker-head">
+      <h3 id="infoModalTitle">تخفيضات</h3>
+      <button type="button" class="close" onclick="closeInfoModal()">✕</button>
+    </div>
+    <div id="infoModalContent"></div>
+    <div id="complaintFormBox" style="display:none;">
+      <label id="lblComplaintName">الاسم الكامل</label>
+      <input id="complaintName" placeholder="اكتب اسمك">
+      <label id="lblComplaintMsg">نص الشكاية أو الملاحظة</label>
+      <textarea id="complaintMsg" rows="3" placeholder="اكتب تفاصيل الشكاية أو رقم الطلب..."></textarea>
+      <button type="button" class="primary" id="sendComplaintBtn" onclick="sendComplaint()">إرسال الشكاية عبر واتساب</button>
+    </div>
+  </div>
+</div>
+
 <script src="products.js?v=2"></script>
 <script>
 const WHATSAPP = "212642149046";
@@ -1113,6 +1217,13 @@ const UI_TEXT = {
     guideDrawerLabel: "Aide au choix",
     drawerGuideBtnText: "📏 Guide des tailles",
     drawerGuideSub: "Taille & Poids",
+    linesDrawerLabel: "Rubriques",
+    lineDiscounts: "🏷️ تخفيضات",
+    lineDiscountsSub: "Promos",
+    linePerfumes: "🧴 عطور",
+    linePerfumesSub: "Parfums",
+    lineComplaints: "📩 شكايات",
+    lineComplaintsSub: "Support",
     socialLabel: "Réseaux sociaux",
     addressLabel: "Adresse de la boutique",
     shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
@@ -1168,6 +1279,13 @@ const UI_TEXT = {
     guideDrawerLabel: "المساعدة في الاختيار",
     drawerGuideBtnText: "📏 دليل المقاسات",
     drawerGuideSub: "الطول والوزن",
+    linesDrawerLabel: "أقسام إضافية",
+    lineDiscounts: "🏷️ تخفيضات",
+    lineDiscountsSub: "عروض",
+    linePerfumes: "🧴 عطور",
+    linePerfumesSub: "جديد",
+    lineComplaints: "📩 شكايات",
+    lineComplaintsSub: "تواصل",
     socialLabel: "وسائل التواصل الاجتماعي",
     addressLabel: "عنوان المحل",
     shopAddress: "Aznag Shop Hay salam RU Anzi Agadir",
@@ -1281,6 +1399,66 @@ function handleSizeBackdropClick(e) {
   }
 }
 
+function openInfoModal(section) {
+  closeDrawer();
+  const titleEl = document.getElementById("infoModalTitle");
+  const contentEl = document.getElementById("infoModalContent");
+  const complaintBox = document.getElementById("complaintFormBox");
+
+  if (section === "discounts") {
+    titleEl.textContent = "🏷️ تخفيضات";
+    complaintBox.style.display = "none";
+    contentEl.innerHTML = `
+      <div class="info-box">
+        <strong>• من قطعتين إلى 9 قطع:</strong> تخفيض <b>-${MULTI_DISCOUNT} DH</b> على كل قطعة.<br>
+        <strong>• من 10 قطع فأكثر (جملة):</strong> ثمن خاص <b>${WHOLESALE_PRICE} DH</b> للقطعة.
+      </div>
+      <p>يتم احتساب التخفيض تلقائياً عند اختيار الكمية داخل نافذة المنتوج أو في السلة.</p>
+    `;
+  } else if (section === "perfumes") {
+    titleEl.textContent = "🧴 عطور";
+    complaintBox.style.display = "none";
+    contentEl.innerHTML = `
+      <div class="info-box">
+        <strong>• تشكيلة عطور AZNAG SHOP:</strong> روائح شرقية وعصرية تدوم طويلاً.
+      </div>
+      <p>للطلب أو الاستفسار عن العطور المتوفرة حالياً، يمكنك التواصل معنا مباشرة عبر واتساب.</p>
+      <a class="map-btn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("مرحباً AZNAG SHOP، أريد الاستفسار عن قسم العطور.")}" target="_blank" rel="noopener noreferrer">💬 الاستفسار عبر واتساب</a>
+    `;
+  } else {
+    titleEl.textContent = "📩 شكايات";
+    complaintBox.style.display = "block";
+    contentEl.innerHTML = `
+      <p>إذا كانت لديك شكاية أو ملاحظة بخصوص طلب أو منتوج، اكتبها هنا وسنرسلها مباشرة إلى واتساب المتجر.</p>
+    `;
+  }
+
+  document.getElementById("infoOverlay").classList.add("show");
+}
+
+function closeInfoModal() {
+  document.getElementById("infoOverlay").classList.remove("show");
+}
+
+function handleInfoBackdropClick(e) {
+  if (e.target.id === "infoOverlay") {
+    closeInfoModal();
+  }
+}
+
+function sendComplaint() {
+  const cname = document.getElementById("complaintName").value.trim();
+  const cmsg = document.getElementById("complaintMsg").value.trim();
+  if (!cmsg) {
+    alert("المرجو كتابة نص الشكاية أولاً");
+    return;
+  }
+  const text = `📩 شكاية جديدة - AZNAG SHOP\nالاسم: ${cname || "غير مذكور"}\nالتفاصيل: ${cmsg}`;
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank");
+  document.getElementById("complaintMsg").value = "";
+  closeInfoModal();
+}
+
 function setLanguage(lang) {
   currentLang = lang === "ar" ? "ar" : "fr";
   document.documentElement.lang = currentLang;
@@ -1297,6 +1475,13 @@ function setLanguage(lang) {
   document.getElementById("guideDrawerLabel").textContent = tr.guideDrawerLabel;
   document.getElementById("drawerGuideBtnText").textContent = tr.drawerGuideBtnText;
   document.getElementById("drawerGuideSub").textContent = tr.drawerGuideSub;
+  document.getElementById("linesDrawerLabel").textContent = tr.linesDrawerLabel;
+  document.getElementById("lineDiscounts").textContent = tr.lineDiscounts;
+  document.getElementById("lineDiscountsSub").textContent = tr.lineDiscountsSub;
+  document.getElementById("linePerfumes").textContent = tr.linePerfumes;
+  document.getElementById("linePerfumesSub").textContent = tr.linePerfumesSub;
+  document.getElementById("lineComplaints").textContent = tr.lineComplaints;
+  document.getElementById("lineComplaintsSub").textContent = tr.lineComplaintsSub;
   document.getElementById("socialLabel").textContent = tr.socialLabel;
   document.getElementById("addressLabel").textContent = tr.addressLabel;
   document.getElementById("shopAddressText").textContent = tr.shopAddress;
