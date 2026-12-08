@@ -1364,7 +1364,7 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
-<script src="products.js?v=3"></script>
+<script src="products.js?v=4"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
@@ -1373,6 +1373,52 @@ const WHOLESALE_MIN_QTY = 10;
 
 const FALLBACK_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
 const FALLBACK_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
+
+const MASILYA_COLORS_BY_LANG = {
+  fr: [
+    "Olive Beige",
+    "Sable Marron",
+    "Sable Olive",
+    "Sable Bordeaux",
+    "Sable Bleu marine",
+    "Bordeaux Gris",
+    "Bordeaux Noir",
+    "Noir Gris",
+    "Noir Bordeaux",
+    "Blanc Gris",
+    "Blanc Bleu marine",
+    "Blanc Noir"
+  ],
+  en: [
+    "Olive Beige",
+    "Sand Brown",
+    "Sand Olive",
+    "Sand Burgundy",
+    "Sand Navy",
+    "Burgundy Grey",
+    "Burgundy Black",
+    "Black Grey",
+    "Black Burgundy",
+    "White Grey",
+    "White Navy",
+    "White Black"
+  ],
+  ar: [
+    "زيتي بيج",
+    "رملي مارو",
+    "رملي زيتي",
+    "رملي كرونة",
+    "رملي بلومارين",
+    "كرونة رمادي",
+    "كرونة أسود",
+    "أسود رمادي",
+    "أسود كرونة",
+    "أبيض رمادي",
+    "أبيض بلومارين",
+    "أبيض أسود"
+  ]
+};
+
 const FALLBACK_PRODUCTS = [
   {
     id: 1,
@@ -1397,7 +1443,7 @@ const FALLBACK_PRODUCTS = [
     price: 250,
     image: "AEA118ED-F205-49AA-A050-8343F7330186.png",
     images: ["AEA118ED-F205-49AA-A050-8343F7330186.png"],
-    colors: FALLBACK_COLORS,
+    colors: MASILYA_COLORS_BY_LANG.fr,
     sizes: FALLBACK_SIZES
   },
   {
@@ -1754,6 +1800,26 @@ let selectedQty = 1;
 let galleryImages = [];
 let galleryIndex = 0;
 
+function getProductColors(product, lang = currentLang) {
+  if (!product) return [];
+  const upperName = String(product.name || "").trim().toUpperCase();
+  if (product.id === 2 || upperName === "ENSEMBLE MASILYA") {
+    return MASILYA_COLORS_BY_LANG[lang] || MASILYA_COLORS_BY_LANG.fr;
+  }
+  return Array.isArray(product.colors) ? product.colors : FALLBACK_COLORS;
+}
+
+function renderColorChips() {
+  if (!selectedProduct) return;
+  const colors = getProductColors(selectedProduct, currentLang);
+  if (!colors.includes(selectedColor)) {
+    selectedColor = colors[0] || "";
+  }
+  document.getElementById("colorChips").innerHTML = colors.map((c, idx) =>
+    `<button type="button" class="chip ${c === selectedColor ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectColor('${c.replace(/'/g, "\\'")}', this)">${c}</button>`
+  ).join("");
+}
+
 function syncViewportCards() {
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   document.querySelectorAll("#products .card").forEach(card => {
@@ -2042,6 +2108,7 @@ function setLanguage(lang) {
   render();
   updateCart();
   updatePickerPricing();
+  renderColorChips();
 }
 
 function getUnitPrice(basePrice, qty) {
@@ -2104,7 +2171,7 @@ function choose(id) {
   selectedProduct = getCatalogProducts().find(x => x.id === id);
   if (!selectedProduct) return;
 
-  selectedColor = selectedProduct.colors[0] || "";
+  selectedColor = getProductColors(selectedProduct, currentLang)[0] || "";
   selectedSize = selectedProduct.sizes[0] || "";
   selectedQty = 1;
 
@@ -2118,10 +2185,7 @@ function choose(id) {
   updatePickerPricing();
 
   renderGallery(false);
-
-  document.getElementById("colorChips").innerHTML = selectedProduct.colors.map((c, idx) =>
-    `<button type="button" class="chip ${c === selectedColor ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectColor('${c}', this)">${c}</button>`
-  ).join("");
+  renderColorChips();
 
   document.getElementById("sizeChips").innerHTML = selectedProduct.sizes.map((s, idx) =>
     `<button type="button" class="chip ${s === selectedSize ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectSize('${s}', this)">${s}</button>`
