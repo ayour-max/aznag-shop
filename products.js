@@ -1,6 +1,21 @@
 const DEFAULT_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
 const DEFAULT_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
 
+const MASILYA_COLORS = [
+  "زيتي بيج",
+  "رملي مارو",
+  "رملي زيتي",
+  "رملي كرونة",
+  "رملي بلومارين",
+  "كرونة رمادي",
+  "كرونة أسود",
+  "أسود رمادي",
+  "أسود كرونة",
+  "أبيض رمادي",
+  "أبيض بلومارين",
+  "أبيض أسود"
+];
+
 const AZNAG_PRODUCTS = [
   {
     id: 1,
@@ -9,7 +24,7 @@ const AZNAG_PRODUCTS = [
     price: 220,
     image: "EB98DD17-77E3-4509-B69B-3A00C98DC49F.png",
     images: [
-      "0B882A45-B5B8-43AF-AC86-1FD4AF94FB65.png",
+      "EB98DD17-77E3-4509-B69B-3A00C98DC49F.png",
       "0B882A45-B5B8-43AF-AC86-1FD4AF94FB65.png",
       "A6B72847-559F-423B-A23C-3198E53F38C1.png",
       "A5C63900-F439-4D63-B10B-FCC3DDDAB4F3.png",
@@ -25,7 +40,7 @@ const AZNAG_PRODUCTS = [
     price: 250,
     image: "AEA118ED-F205-49AA-A050-8343F7330186.png",
     images: ["AEA118ED-F205-49AA-A050-8343F7330186.png"],
-    colors: DEFAULT_COLORS,
+    colors: MASILYA_COLORS,
     sizes: DEFAULT_SIZES
   },
   {
@@ -127,5 +142,5 @@ const AZNAG_PRODUCTS = [
     images: [],
     colors: DEFAULT_COLORS,
     sizes: DEFAULT_SIZES
-  }];
-
+  }
+];
