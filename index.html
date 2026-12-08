@@ -4,6 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>AZNAG SHOP | Mode Marocaine</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+</script>
+<!-- End Meta Pixel Code -->
+
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","reset","addon","campaign","removeCampaign","trackEvent","appendToList","getAttributes","removeFromList","getAttribution","getConversionAttribution","getUserData","getElementId","getPeople","setPeople","setUserProperties","setGroupProperties","init","instance"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+
 <style>
 
 :root {
@@ -626,7 +650,7 @@ body.rtl .photo span {
 /* FOOTER */
 footer {
   text-align: center;
-  padding: 32px 20px;
+  padding: 32px 20px 92px;
   background: #050505;
   color: #D4E0E1;
   border-top: 1px solid #12383c;
@@ -635,9 +659,15 @@ footer {
 }
 footer b { color: var(--cyan); letter-spacing: 2px; }
 body.rtl footer b { letter-spacing: 0; }
+.footer-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
 .terms-link {
   display: inline-block;
-  margin-top: 8px;
   color: var(--cyan);
   text-decoration: underline;
   font-weight: 800;
@@ -1271,6 +1301,64 @@ body.rtl .zoom-close { right: auto; left: 16px; }
   line-height: 1.7;
 }
 
+/* COMPACT BOTTOM COOKIE BANNER */
+.cookie-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-width: 680px;
+  margin: 0 auto;
+  z-index: 70;
+  background: rgba(11, 18, 20, 0.96);
+  border: 1px solid #255259;
+  border-radius: 14px;
+  padding: 11px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cookie-banner.show {
+  display: flex;
+}
+.cookie-text {
+  color: #E2EEF0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  flex: 1;
+  min-width: 210px;
+}
+.cookie-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.cookie-accept {
+  background: var(--cyan);
+  color: #001114;
+  padding: 8px 15px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 900;
+  transition: background .2s ease, transform .15s ease;
+}
+.cookie-accept:hover { background: #FFFFFF; transform: translateY(-1px); }
+.cookie-reject {
+  background: #172224;
+  color: #CFE0E2;
+  border: 1px solid #2c4347;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: border-color .2s ease, color .2s ease;
+}
+.cookie-reject:hover { border-color: var(--cyan); color: #FFFFFF; }
+
 @media (min-width: 700px) {
   .products { grid-template-columns: repeat(4, 1fr); }
   .photo { height: 250px; }
@@ -1456,7 +1544,10 @@ body.rtl .zoom-close { right: auto; left: 16px; }
 <footer>
   <b>AZNAG SHOP</b><br>
   <span id="footerLine1">Mode marocaine • Livraison dans toutes les villes du Maroc</span><br>
-  <a class="terms-link" id="termsLink" href="conditions.html">البنود والشروط</a>
+  <div class="footer-links">
+    <a class="terms-link" id="termsLink" href="conditions.html">البنود والشروط</a>
+    <a class="terms-link" id="privacyLink" href="/privacy-policy.html">سياسة الخصوصية</a>
+  </div>
 </footer>
 
 <div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
@@ -1607,12 +1698,93 @@ body.rtl .zoom-close { right: auto; left: 16px; }
   </div>
 </div>
 
-<script src="products.js?v=7"></script>
+<!-- COOKIE CONSENT BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite">
+  <div class="cookie-text" id="cookieBannerText">كنستعملو الكوكيز باش نحسنو التجربة ديالك والإعلانات</div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-accept" id="cookieAcceptBtn" onclick="acceptCookies()">قبول</button>
+    <button type="button" class="cookie-reject" id="cookieRejectBtn" onclick="rejectCookies()">رفض</button>
+  </div>
+</div>
+
+<script src="products.js?v=8"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
 const WHOLESALE_PRICE = 120;
 const WHOLESALE_MIN_QTY = 10;
+
+// بدّل المعرّفات التالية بالمعرّفات الحقيقية الخاصة بك:
+const META_PIXEL_ID = "PIXEL_ID_DIALK";
+const TIKTOK_PIXEL_ID = "TIKTOK_PIXEL_ID_DIALK";
+const COOKIE_CONSENT_KEY = "aznag_cookie_consent_v1";
+
+let pixelsInitialized = false;
+
+function hasCookieConsent() {
+  return localStorage.getItem(COOKIE_CONSENT_KEY) === "accepted";
+}
+
+function initPixelsIfAllowed() {
+  if (!hasCookieConsent()) return;
+
+  if (!pixelsInitialized) {
+    if (typeof fbq === "function" && META_PIXEL_ID && META_PIXEL_ID !== "PIXEL_ID_DIALK") {
+      fbq("init", META_PIXEL_ID);
+    } else if (typeof fbq === "function" && META_PIXEL_ID) {
+      fbq("init", META_PIXEL_ID);
+    }
+
+    if (typeof ttq !== "undefined" && TIKTOK_PIXEL_ID) {
+      ttq.load(TIKTOK_PIXEL_ID);
+      ttq.page();
+    }
+
+    pixelsInitialized = true;
+  }
+
+  trackPixelEvent("PageView");
+}
+
+function trackPixelEvent(eventName, params = {}) {
+  if (!hasCookieConsent()) return;
+
+  if (typeof fbq === "function") {
+    if (eventName === "PageView") {
+      fbq("track", "PageView");
+    } else {
+      fbq("track", eventName, params);
+    }
+  }
+
+  if (typeof ttq !== "undefined" && typeof ttq.track === "function") {
+    if (eventName === "PageView") {
+      ttq.page();
+    } else {
+      ttq.track(eventName, params);
+    }
+  }
+}
+
+function acceptCookies() {
+  localStorage.setItem(COOKIE_CONSENT_KEY, "accepted");
+  document.getElementById("cookieBanner").classList.remove("show");
+  initPixelsIfAllowed();
+}
+
+function rejectCookies() {
+  localStorage.setItem(COOKIE_CONSENT_KEY, "rejected");
+  document.getElementById("cookieBanner").classList.remove("show");
+}
+
+function setupCookieBanner() {
+  const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
+  if (saved === "accepted") {
+    initPixelsIfAllowed();
+  } else if (!saved) {
+    document.getElementById("cookieBanner").classList.add("show");
+  }
+}
 
 const FALLBACK_COLORS = ["Noir", "Beige", "Marron", "Bordeaux", "Bleu marine"];
 const FALLBACK_SIZES = ["M", "L", "XL", "XXL", "XXXL"];
@@ -1720,21 +1892,6 @@ function parseColorPairHex(colorName) {
 }
 
 const generatedSwatchCache = {};
-const loadedImgCache = {};
-
-function preloadProductImage(src) {
-  if (!src) return Promise.resolve(null);
-  if (loadedImgCache[src]) return Promise.resolve(loadedImgCache[src]);
-  return new Promise(resolve => {
-    const img = new Image();
-    img.onload = () => {
-      loadedImgCache[src] = img;
-      resolve(img);
-    };
-    img.onerror = () => resolve(null);
-    img.src = src;
-  });
-}
 
 function createCompositeColorDataUrl(colorName, baseProductImgSrc) {
   const cacheKey = `${colorName}__${baseProductImgSrc || ""}`;
@@ -1750,12 +1907,10 @@ function createCompositeColorDataUrl(colorName, baseProductImgSrc) {
 
   if (!ctx) return baseProductImgSrc || "";
 
-  // Base dark studio backdrop
   ctx.fillStyle = "#090e10";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   if (c2) {
-    // Two-tone composition: top/left & bottom/right with diagonal studio blend
     const gradTop = ctx.createLinearGradient(0, 0, canvas.width, canvas.height * 0.55);
     gradTop.addColorStop(0, c1);
     gradTop.addColorStop(1, c1);
@@ -1776,7 +1931,6 @@ function createCompositeColorDataUrl(colorName, baseProductImgSrc) {
     ctx.fillStyle = c2;
     ctx.fill();
 
-    // Soft fabric highlight & center divider seam
     const sheen = ctx.createRadialGradient(
       canvas.width * 0.35,
       canvas.height * 0.3,
@@ -1798,7 +1952,6 @@ function createCompositeColorDataUrl(colorName, baseProductImgSrc) {
     ctx.lineTo(0, canvas.height);
     ctx.stroke();
   } else {
-    // Single color studio card
     const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
     grad.addColorStop(0, c1);
     grad.addColorStop(1, c1);
@@ -1820,7 +1973,6 @@ function createCompositeColorDataUrl(colorName, baseProductImgSrc) {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
-  // Bottom label pill inside generated color image
   ctx.fillStyle = "rgba(5, 9, 10, 0.78)";
   ctx.beginPath();
   ctx.roundRect(24, canvas.height - 74, canvas.width - 48, 50, 14);
@@ -2013,6 +2165,7 @@ const UI_TEXT = {
     chooseBtn: "Choisir",
     footer1: "Mode marocaine • Livraison dans toutes les villes du Maroc",
     termsLink: "البنود والشروط",
+    privacyLink: "سياسة الخصوصية",
     cartTitle: "Votre panier",
     emptyCart: "Votre panier est vide",
     totalPrefix: "Total : ",
@@ -2047,7 +2200,10 @@ const UI_TEXT = {
     sendComplaintBtn: "Envoyer sur WhatsApp",
     normalTag: "Prix normal",
     wholesaleTag: "Prix gros (10+)",
-    discountTag: (d) => `-${d} DH/pièce`
+    discountTag: (d) => `-${d} DH/pièce`,
+    cookieText: "كنستعملو الكوكيز باش نحسنو التجربة ديالك والإعلانات",
+    cookieAccept: "قبول",
+    cookieReject: "رفض"
   },
   en: {
     cartLabel: "Cart",
@@ -2090,6 +2246,7 @@ const UI_TEXT = {
     chooseBtn: "Select",
     footer1: "Moroccan fashion • Delivery across all cities in Morocco",
     termsLink: "Terms & Conditions",
+    privacyLink: "سياسة الخصوصية",
     cartTitle: "Your cart",
     emptyCart: "Your cart is empty",
     totalPrefix: "Total: ",
@@ -2124,7 +2281,10 @@ const UI_TEXT = {
     sendComplaintBtn: "Send via WhatsApp",
     normalTag: "Regular price",
     wholesaleTag: "Wholesale (10+)",
-    discountTag: (d) => `-${d} DH/item`
+    discountTag: (d) => `-${d} DH/item`,
+    cookieText: "كنستعملو الكوكيز باش نحسنو التجربة ديالك والإعلانات",
+    cookieAccept: "قبول",
+    cookieReject: "رفض"
   },
   ar: {
     cartLabel: "السلة",
@@ -2167,6 +2327,7 @@ const UI_TEXT = {
     chooseBtn: "اختيار",
     footer1: "أزياء مغربية • التوصيل متوفر لجميع المدن المغربية",
     termsLink: "البنود والشروط",
+    privacyLink: "سياسة الخصوصية",
     cartTitle: "سلة المشتريات",
     emptyCart: "السلة فارغة حالياً",
     totalPrefix: "المجموع : ",
@@ -2201,7 +2362,10 @@ const UI_TEXT = {
     sendComplaintBtn: "إرسال الشكاية عبر واتساب",
     normalTag: "الثمن العادي",
     wholesaleTag: "ثمن الجملة (+10)",
-    discountTag: (d) => `-${d} درهم/للقطعة`
+    discountTag: (d) => `-${d} درهم/للقطعة`,
+    cookieText: "كنستعملو الكوكيز باش نحسنو التجربة ديالك والإعلانات",
+    cookieAccept: "قبول",
+    cookieReject: "رفض"
   }
 };
 
@@ -2621,6 +2785,7 @@ function setLanguage(lang) {
 
   document.getElementById("footerLine1").textContent = tr.footer1;
   document.getElementById("termsLink").textContent = tr.termsLink;
+  document.getElementById("privacyLink").textContent = tr.privacyLink;
 
   document.getElementById("cartModalTitle").textContent = tr.cartTitle;
   document.getElementById("lblName").textContent = tr.lblName;
@@ -2647,6 +2812,10 @@ function setLanguage(lang) {
   document.getElementById("thHeight").textContent = tr.thHeight;
   document.getElementById("thWeight").textContent = tr.thWeight;
   document.getElementById("sizeTipText").textContent = tr.sizeTipText;
+
+  document.getElementById("cookieBannerText").textContent = tr.cookieText;
+  document.getElementById("cookieAcceptBtn").textContent = tr.cookieAccept;
+  document.getElementById("cookieRejectBtn").textContent = tr.cookieReject;
 
   renderInfoModalContent(activeInfoSection);
   render();
@@ -2717,6 +2886,14 @@ function choose(id) {
   renderColorChips();
   renderSizeChips();
   syncGalleryForSelectedColor(false);
+
+  trackPixelEvent("ViewContent", {
+    content_name: selectedProduct.name,
+    content_ids: [String(selectedProduct.id)],
+    content_type: "product",
+    value: selectedProduct.price,
+    currency: "MAD"
+  });
 
   document.getElementById("pickerOverlay").classList.add("show");
 }
@@ -2795,6 +2972,9 @@ function closePicker() {
 
 function confirmPicker() {
   if (!selectedProduct || !selectedColor || !selectedSize) return;
+  const unitPrice = getUnitPrice(selectedProduct.price, selectedQty);
+  const lineTotal = unitPrice * selectedQty;
+
   cart.push({
     id: selectedProduct.id,
     name: selectedProduct.name,
@@ -2803,6 +2983,15 @@ function confirmPicker() {
     size: selectedSize,
     qty: selectedQty
   });
+
+  trackPixelEvent("AddToCart", {
+    content_name: selectedProduct.name,
+    content_ids: [String(selectedProduct.id)],
+    content_type: "product",
+    value: lineTotal,
+    currency: "MAD"
+  });
+
   updateCart();
   closePicker();
   setTimeout(openCart, 160);
@@ -2847,6 +3036,15 @@ function removeItem(i) {
 
 function openCart() {
   updateCart();
+  const grandTotal = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+  const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+
+  trackPixelEvent("InitiateCheckout", {
+    num_items: totalQty,
+    value: grandTotal,
+    currency: "MAD"
+  });
+
   document.getElementById("overlay").classList.add("show");
 }
 
@@ -2888,6 +3086,28 @@ function sendOrder() {
   }).join("\n");
 
   const total = cart.reduce((s, x) => s + getCartItemDetails(x).lineTotal, 0);
+  const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+
+  trackPixelEvent("InitiateCheckout", {
+    num_items: totalQty,
+    value: total,
+    currency: "MAD"
+  });
+
+  trackPixelEvent("AddToCart", {
+    content_name: cart.map(x => x.name).join(", "),
+    content_type: "product",
+    value: total,
+    currency: "MAD"
+  });
+
+  trackPixelEvent("Purchase", {
+    content_name: cart.map(x => x.name).join(", "),
+    content_type: "product",
+    num_items: totalQty,
+    value: total,
+    currency: "MAD"
+  });
 
   const msg = `Bonjour AZNAG SHOP, je souhaite confirmer ma commande :\n\n${items}\n\nTotal : ${total} DH\n\nNom : ${name}\nTéléphone : ${phone}\nVille : ${city}\nAdresse : ${address}\n\nPaiement à la livraison.`;
 
@@ -2896,7 +3116,11 @@ function sendOrder() {
 
 render();
 updateCart();
-window.addEventListener("load", render);
+setupCookieBanner();
+window.addEventListener("load", () => {
+  render();
+  initPixelsIfAllowed();
+});
 </script>
 </body>
 </html>
