@@ -785,7 +785,7 @@ body.rtl .total { text-align: left; }
   color: #FFFFFF;
   border: 1px solid #23474c;
   width: 100%;
-  max-width: 440px;
+  max-width: 450px;
   max-height: 92vh;
   display: flex;
   flex-direction: column;
@@ -865,7 +865,7 @@ body.rtl .total { text-align: left; }
 .gallery-wrap {
   position: relative;
   width: 100%;
-  height: 250px;
+  height: 255px;
   background: #070a0b;
   border: 1px solid #22393d;
   border-radius: 13px;
@@ -890,12 +890,12 @@ body.rtl .total { text-align: left; }
   position: absolute;
   bottom: 8px;
   right: 8px;
-  background: rgba(5, 10, 11, 0.82);
+  background: rgba(5, 10, 11, 0.84);
   color: var(--cyan);
-  border: 1px solid rgba(18, 220, 235, 0.35);
+  border: 1px solid rgba(18, 220, 235, 0.38);
   font-size: 11px;
   font-weight: 800;
-  padding: 4px 8px;
+  padding: 4px 9px;
   border-radius: 12px;
   pointer-events: none;
 }
@@ -1010,51 +1010,52 @@ body.rtl .zoom-hint { right: auto; left: 8px; }
   color: #001114;
 }
 
-/* 3-COLUMN COLOR GRID WITH SWATCHES */
+/* 3-COLUMN COLOR GRID WITH PRODUCT/COLOR IMAGES */
 .color-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 8px;
 }
 .color-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 7px 5px;
-  border-radius: 11px;
-  background: #111819;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #101617;
   color: #e6f0f1;
-  border: 1px solid #24383b;
+  border: 2px solid #24383b;
   transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
 .color-tile:hover {
-  border-color: #3c6b72;
-  background: #152022;
+  border-color: #3e7077;
+  background: #141e20;
   transform: translateY(-1px);
 }
 .color-tile.active {
-  background: #0c2327;
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 1px var(--cyan), 0 4px 12px rgba(18, 220, 235, 0.22);
+  background: #0b2226;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 14px rgba(18, 220, 235, 0.34);
   color: var(--white);
 }
-.swatch-circle {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
-  flex-shrink: 0;
+.color-thumb-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9px;
   overflow: hidden;
+  background: #070a0b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.color-tile.active .swatch-circle {
-  border-color: var(--cyan);
-  transform: scale(1.06);
+.color-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .color-name {
   font-size: 11px;
@@ -1062,6 +1063,26 @@ body.rtl .zoom-hint { right: auto; left: 8px; }
   line-height: 1.25;
   text-align: center;
   word-break: break-word;
+  padding-bottom: 2px;
+}
+.color-tile.active .color-name {
+  color: var(--cyan);
+}
+
+.color-missing-notice {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(18, 220, 235, 0.08);
+  border: 1px solid rgba(18, 220, 235, 0.28);
+  color: #d7ecee;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  display: none;
+}
+.color-missing-notice.show {
+  display: block;
 }
 
 /* EQUAL SIZE BUTTONS ROW */
@@ -1490,6 +1511,7 @@ body.rtl .zoom-close { right: auto; left: 16px; }
 
       <span class="picker-label" id="lblColor">Couleur</span>
       <div class="color-grid" id="colorChips"></div>
+      <div class="color-missing-notice" id="colorMissingNotice"></div>
 
       <div class="picker-label-row">
         <span class="picker-label" id="lblSize">Taille</span>
@@ -1585,7 +1607,7 @@ body.rtl .zoom-close { right: auto; left: 16px; }
   </div>
 </div>
 
-<script src="products.js?v=6"></script>
+<script src="products.js?v=7"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
@@ -1640,52 +1662,183 @@ const MASILYA_COLORS_BY_LANG = {
   ]
 };
 
-const COLOR_SWATCH_MAP = {
-  "olive beige": "linear-gradient(135deg, #556b2f 50%, #e5d6b8 50%)",
-  "زيتي بيج": "linear-gradient(135deg, #556b2f 50%, #e5d6b8 50%)",
-  "sable marron": "linear-gradient(135deg, #d8c39e 50%, #6b3e26 50%)",
-  "sand brown": "linear-gradient(135deg, #d8c39e 50%, #6b3e26 50%)",
-  "رملي مارو": "linear-gradient(135deg, #d8c39e 50%, #6b3e26 50%)",
-  "sable olive": "linear-gradient(135deg, #d8c39e 50%, #556b2f 50%)",
-  "sand olive": "linear-gradient(135deg, #d8c39e 50%, #556b2f 50%)",
-  "رملي زيتي": "linear-gradient(135deg, #d8c39e 50%, #556b2f 50%)",
-  "sable bordeaux": "linear-gradient(135deg, #d8c39e 50%, #6e1b2a 50%)",
-  "sand burgundy": "linear-gradient(135deg, #d8c39e 50%, #6e1b2a 50%)",
-  "رملي كرونة": "linear-gradient(135deg, #d8c39e 50%, #6e1b2a 50%)",
-  "sable bleu marine": "linear-gradient(135deg, #d8c39e 50%, #14284b 50%)",
-  "sand navy": "linear-gradient(135deg, #d8c39e 50%, #14284b 50%)",
-  "رملي بلومارين": "linear-gradient(135deg, #d8c39e 50%, #14284b 50%)",
-  "bordeaux gris": "linear-gradient(135deg, #6e1b2a 50%, #7d858a 50%)",
-  "burgundy grey": "linear-gradient(135deg, #6e1b2a 50%, #7d858a 50%)",
-  "كرونة رمادي": "linear-gradient(135deg, #6e1b2a 50%, #7d858a 50%)",
-  "bordeaux noir": "linear-gradient(135deg, #6e1b2a 50%, #181a1b 50%)",
-  "burgundy black": "linear-gradient(135deg, #6e1b2a 50%, #181a1b 50%)",
-  "كرونة أسود": "linear-gradient(135deg, #6e1b2a 50%, #181a1b 50%)",
-  "noir gris": "linear-gradient(135deg, #181a1b 50%, #7d858a 50%)",
-  "black grey": "linear-gradient(135deg, #181a1b 50%, #7d858a 50%)",
-  "أسود رمادي": "linear-gradient(135deg, #181a1b 50%, #7d858a 50%)",
-  "noir bordeaux": "linear-gradient(135deg, #181a1b 50%, #6e1b2a 50%)",
-  "black burgundy": "linear-gradient(135deg, #181a1b 50%, #6e1b2a 50%)",
-  "أسود كرونة": "linear-gradient(135deg, #181a1b 50%, #6e1b2a 50%)",
-  "blanc gris": "linear-gradient(135deg, #f5f7f8 50%, #7d858a 50%)",
-  "white grey": "linear-gradient(135deg, #f5f7f8 50%, #7d858a 50%)",
-  "أبيض رمادي": "linear-gradient(135deg, #f5f7f8 50%, #7d858a 50%)",
-  "blanc bleu marine": "linear-gradient(135deg, #f5f7f8 50%, #14284b 50%)",
-  "white navy": "linear-gradient(135deg, #f5f7f8 50%, #14284b 50%)",
-  "أبيض بلومارين": "linear-gradient(135deg, #f5f7f8 50%, #14284b 50%)",
-  "blanc noir": "linear-gradient(135deg, #f5f7f8 50%, #181a1b 50%)",
-  "white black": "linear-gradient(135deg, #f5f7f8 50%, #181a1b 50%)",
-  "أبيض أسود": "linear-gradient(135deg, #f5f7f8 50%, #181a1b 50%)",
-  "noir": "#181a1b",
+const COLOR_TONE_HEX = {
+  "olive": "#556b2f",
+  "زيتي": "#556b2f",
   "beige": "#e5d6b8",
+  "sable": "#d8c39e",
+  "sand": "#d8c39e",
+  "رملي": "#d8c39e",
   "marron": "#6b3e26",
+  "brown": "#6b3e26",
+  "مارو": "#6b3e26",
   "bordeaux": "#6e1b2a",
-  "bleu marine": "#14284b"
+  "burgundy": "#6e1b2a",
+  "كرونة": "#6e1b2a",
+  "bleu marine": "#14284b",
+  "navy": "#14284b",
+  "بلومارين": "#14284b",
+  "gris": "#7d858a",
+  "grey": "#7d858a",
+  "رمادي": "#7d858a",
+  "noir": "#181a1b",
+  "black": "#181a1b",
+  "أسود": "#181a1b",
+  "blanc": "#f5f7f8",
+  "white": "#f5f7f8",
+  "أبيض": "#f5f7f8"
 };
 
-function getColorSwatchStyle(colorName) {
-  const key = String(colorName || "").trim().toLowerCase();
-  return COLOR_SWATCH_MAP[key] || "#29464b";
+function parseColorPairHex(colorName) {
+  const raw = String(colorName || "").trim();
+  const lower = raw.toLowerCase();
+
+  if (lower.includes("blanc noir") || lower.includes("white black") || lower.includes("أبيض أسود")) {
+    return ["#f5f7f8", "#181a1b"];
+  }
+  if (lower.includes("olive beige") || lower.includes("زيتي بيج")) {
+    return ["#556b2f", "#e5d6b8"];
+  }
+
+  const matchedKeys = [];
+  Object.keys(COLOR_TONE_HEX).forEach(key => {
+    if (lower.includes(key)) {
+      const hex = COLOR_TONE_HEX[key];
+      if (!matchedKeys.includes(hex)) {
+        matchedKeys.push(hex);
+      }
+    }
+  });
+
+  if (matchedKeys.length >= 2) {
+    return [matchedKeys[0], matchedKeys[1]];
+  }
+  if (matchedKeys.length === 1) {
+    return [matchedKeys[0], null];
+  }
+  return ["#1d383c", null];
+}
+
+const generatedSwatchCache = {};
+const loadedImgCache = {};
+
+function preloadProductImage(src) {
+  if (!src) return Promise.resolve(null);
+  if (loadedImgCache[src]) return Promise.resolve(loadedImgCache[src]);
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      loadedImgCache[src] = img;
+      resolve(img);
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function createCompositeColorDataUrl(colorName, baseProductImgSrc) {
+  const cacheKey = `${colorName}__${baseProductImgSrc || ""}`;
+  if (generatedSwatchCache[cacheKey]) {
+    return generatedSwatchCache[cacheKey];
+  }
+
+  const [c1, c2] = parseColorPairHex(colorName);
+  const canvas = document.createElement("canvas");
+  canvas.width = 480;
+  canvas.height = 480;
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) return baseProductImgSrc || "";
+
+  // Base dark studio backdrop
+  ctx.fillStyle = "#090e10";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  if (c2) {
+    // Two-tone composition: top/left & bottom/right with diagonal studio blend
+    const gradTop = ctx.createLinearGradient(0, 0, canvas.width, canvas.height * 0.55);
+    gradTop.addColorStop(0, c1);
+    gradTop.addColorStop(1, c1);
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(canvas.width, 0);
+    ctx.lineTo(0, canvas.height);
+    ctx.closePath();
+    ctx.fillStyle = gradTop;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(canvas.width, 0);
+    ctx.lineTo(canvas.width, canvas.height);
+    ctx.lineTo(0, canvas.height);
+    ctx.closePath();
+    ctx.fillStyle = c2;
+    ctx.fill();
+
+    // Soft fabric highlight & center divider seam
+    const sheen = ctx.createRadialGradient(
+      canvas.width * 0.35,
+      canvas.height * 0.3,
+      20,
+      canvas.width * 0.5,
+      canvas.height * 0.5,
+      canvas.width * 0.75
+    );
+    sheen.addColorStop(0, "rgba(255,255,255,0.22)");
+    sheen.addColorStop(0.6, "rgba(255,255,255,0.03)");
+    sheen.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = "rgba(18, 220, 235, 0.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(canvas.width, 0);
+    ctx.lineTo(0, canvas.height);
+    ctx.stroke();
+  } else {
+    // Single color studio card
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grad.addColorStop(0, c1);
+    grad.addColorStop(1, c1);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const sheen = ctx.createRadialGradient(
+      canvas.width * 0.3,
+      canvas.height * 0.25,
+      15,
+      canvas.width * 0.5,
+      canvas.height * 0.5,
+      canvas.width * 0.75
+    );
+    sheen.addColorStop(0, "rgba(255,255,255,0.24)");
+    sheen.addColorStop(0.65, "rgba(255,255,255,0.02)");
+    sheen.addColorStop(1, "rgba(0,0,0,0.38)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Bottom label pill inside generated color image
+  ctx.fillStyle = "rgba(5, 9, 10, 0.78)";
+  ctx.beginPath();
+  ctx.roundRect(24, canvas.height - 74, canvas.width - 48, 50, 14);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(18, 220, 235, 0.45)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 24px Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(colorName || ""), canvas.width / 2, canvas.height - 49);
+
+  const dataUrl = canvas.toDataURL("image/png", 0.95);
+  generatedSwatchCache[cacheKey] = dataUrl;
+  return dataUrl;
 }
 
 const FALLBACK_PRODUCTS = [
@@ -1712,7 +1865,7 @@ const FALLBACK_PRODUCTS = [
     price: 250,
     image: "AEA118ED-F205-49AA-A050-8343F7330186.png",
     images: ["AEA118ED-F205-49AA-A050-8343F7330186.png"],
-    colorImages: ["AEA118ED-F205-49AA-A050-8343F7330186.png"],
+    colorImages: MASILYA_COLOR_IMAGES,
     colors: MASILYA_COLORS_BY_LANG.fr,
     sizes: FALLBACK_SIZES
   },
@@ -1878,6 +2031,7 @@ const UI_TEXT = {
     addToCart: "Ajouter au panier",
     subtotalPrefix: "Total : ",
     zoomHint: "🔍 Plein écran",
+    missingColorPhoto: (color) => `ℹ️ Photo dédiée non disponible pour "${color}" — affichage de l'aperçu par défaut.`,
     offerTier2: (d) => `2 pièces : -${d} DH / pièce`,
     offerTier10: (w) => `10 pièces : ${w} DH / pièce`,
     sizeModalTitle: "📏 Guide des tailles",
@@ -1954,6 +2108,7 @@ const UI_TEXT = {
     addToCart: "Add to cart",
     subtotalPrefix: "Total: ",
     zoomHint: "🔍 Fullscreen",
+    missingColorPhoto: (color) => `ℹ️ Dedicated photo not available for "${color}" — showing default preview.`,
     offerTier2: (d) => `2 items: -${d} DH / item`,
     offerTier10: (w) => `10 items: ${w} DH / item`,
     sizeModalTitle: "📏 Size guide",
@@ -2030,6 +2185,7 @@ const UI_TEXT = {
     addToCart: "أضف إلى السلة",
     subtotalPrefix: "المجموع : ",
     zoomHint: "🔍 ملء الشاشة",
+    missingColorPhoto: (color) => `ℹ️ صورة هذا اللون (${color}) غير متوفرة حالياً — تم الإبقاء على الصورة الافتراضية / التركيبية.`,
     offerTier2: (d) => `قطعتان : -${d} درهم / للقطعة`,
     offerTier10: (w) => `10 قطع : ${w} درهم / للقطعة`,
     sizeModalTitle: "📏 مقاسات مقترحة",
@@ -2079,7 +2235,7 @@ function getProductColors(product, lang = currentLang) {
   return Array.isArray(product.colors) ? product.colors : FALLBACK_COLORS;
 }
 
-function getColorImageSrc(product, colorName) {
+function getExplicitColorImageSrc(product, colorName) {
   if (!product) return "";
   const colors = getProductColors(product, currentLang);
   const idx = colors.indexOf(colorName);
@@ -2098,10 +2254,33 @@ function getColorImageSrc(product, colorName) {
       if (enColors[idx] && product.colorImages[enColors[idx]]) return product.colorImages[enColors[idx]];
     }
   }
-  if (Array.isArray(product.images) && idx >= 0 && product.images[idx]) {
-    return product.images[idx];
-  }
   return "";
+}
+
+function getColorPreviewMedia(product, colorName) {
+  const defaultImg = (product && (product.image || (Array.isArray(product.images) && product.images[0]))) || "";
+  const explicitSrc = getExplicitColorImageSrc(product, colorName);
+  if (explicitSrc) {
+    return { src: explicitSrc, hasDedicatedPhoto: true };
+  }
+  const compositeSrc = createCompositeColorDataUrl(colorName, defaultImg);
+  return {
+    src: compositeSrc || defaultImg,
+    hasDedicatedPhoto: false
+  };
+}
+
+function updateMissingColorNotice(product, colorName) {
+  const noticeEl = document.getElementById("colorMissingNotice");
+  if (!noticeEl || !product || !colorName) return;
+  const media = getColorPreviewMedia(product, colorName);
+  if (!media.hasDedicatedPhoto) {
+    noticeEl.textContent = t().missingColorPhoto(colorName);
+    noticeEl.classList.add("show");
+  } else {
+    noticeEl.textContent = "";
+    noticeEl.classList.remove("show");
+  }
 }
 
 function syncGalleryForSelectedColor(animate = true) {
@@ -2110,10 +2289,16 @@ function syncGalleryForSelectedColor(animate = true) {
     ? [...selectedProduct.images]
     : (selectedProduct.image ? [selectedProduct.image] : []);
 
-  const colorImg = getColorImageSrc(selectedProduct, selectedColor);
+  const media = getColorPreviewMedia(selectedProduct, selectedColor);
+  const chosenSrc = media.src;
 
-  if (colorImg) {
-    galleryImages = [colorImg, ...baseImages.filter(img => img && img !== colorImg)];
+  if (chosenSrc) {
+    if (media.hasDedicatedPhoto) {
+      galleryImages = [chosenSrc, ...baseImages.filter(img => img && img !== chosenSrc)];
+    } else {
+      const fallbackMain = baseImages[0] || "";
+      galleryImages = [chosenSrc, ...(fallbackMain ? [fallbackMain] : []), ...baseImages.filter(img => img && img !== fallbackMain)];
+    }
     galleryIndex = 0;
   } else {
     galleryImages = baseImages;
@@ -2122,6 +2307,7 @@ function syncGalleryForSelectedColor(animate = true) {
     }
   }
 
+  updateMissingColorNotice(selectedProduct, selectedColor);
   renderGallery(animate);
 }
 
@@ -2133,15 +2319,19 @@ function renderColorChips() {
   }
   document.getElementById("colorChips").innerHTML = colors.map(c => {
     const activeClass = c === selectedColor ? "active" : "";
-    const swatchBg = getColorSwatchStyle(c);
+    const media = getColorPreviewMedia(selectedProduct, c);
     const safeColor = c.replace(/'/g, "\\'");
+    const safeTitle = c.replace(/"/g, "&quot;");
     return `
       <button type="button" class="color-tile ${activeClass}" onclick="selectColor('${safeColor}', this)">
-        <span class="swatch-circle" style="background:${swatchBg}"></span>
+        <span class="color-thumb-frame">
+          <img class="color-thumb-img" src="${media.src}" alt="${safeTitle}" loading="lazy">
+        </span>
         <span class="color-name">${c}</span>
       </button>
     `;
   }).join("");
+  updateMissingColorNotice(selectedProduct, selectedColor);
 }
 
 function renderSizeChips() {
@@ -2545,7 +2735,8 @@ function renderGallery(animatePhoto = true) {
   }
 
   wrap.style.display = "flex";
-  mainImg.src = galleryImages[galleryIndex];
+  const currentSrc = galleryImages[galleryIndex];
+  mainImg.src = currentSrc;
   mainImg.alt = `${selectedProduct.name} - ${selectedColor}`;
 
   if (animatePhoto) {
