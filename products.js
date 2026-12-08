@@ -26,7 +26,7 @@ const MASILYA_COLOR_IMAGES = [
   "", // 6. Bordeaux Gris / كرونة رمادي
   "9EDC053E-8E01-4713-90F6-4CCAAF3B982C.png", // 7. Bordeaux Noir / كرونة أسود
   "", // 8. Noir Gris / أسود رمادي
-  "", // 9. Noir Bordeaux / أسود كرونة
+  "F9910045-4C9A-450C-B6AA-167DE7E7BBA9.png", // 9. Noir Bordeaux / أسود كرونة
   "", // 10. Blanc Gris / أبيض رمادي
   "", // 11. Blanc Bleu marine / أبيض بلومارين
   ""  // 12. Blanc Noir / أبيض أسود
