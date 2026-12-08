@@ -16,7 +16,7 @@ const MASILYA_COLORS_FR = [
   "Blanc Noir"
 ];
 
-// ضع أسماء ملفات صور كل لون هنا بالترتيب نفسه (12 صورة أو اترك "" للون الذي لم ترفع صورته بعد)
+// ضع أسماء صور كل لون هنا بالترتيب نفسه (12 صورة أو اترك "" للون غير المرفوع بعد)
 const MASILYA_COLOR_IMAGES = [
   "AEA118ED-F205-49AA-A050-8343F7330186.png", // 1. Olive Beige / زيتي بيج
   "", // 2. Sable Marron / رملي مارو
@@ -24,9 +24,9 @@ const MASILYA_COLOR_IMAGES = [
   "", // 4. Sable Bordeaux / رملي كرونة
   "", // 5. Sable Bleu marine / رملي بلومارين
   "", // 6. Bordeaux Gris / كرونة رمادي
-  "9EDC053E-8E01-4713-90F6-4CCAAF3B982C.png", // 7. Bordeaux Noir / كرونة أسود
+  "", // 7. Bordeaux Noir / كرونة أسود
   "", // 8. Noir Gris / أسود رمادي
-  "F9910045-4C9A-450C-B6AA-167DE7E7BBA9.png", // 9. Noir Bordeaux / أسود كرونة
+  "", // 9. Noir Bordeaux / أسود كرونة
   "", // 10. Blanc Gris / أبيض رمادي
   "", // 11. Blanc Bleu marine / أبيض بلومارين
   ""  // 12. Blanc Noir / أبيض أسود
