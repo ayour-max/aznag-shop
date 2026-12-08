@@ -1364,7 +1364,7 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
-<script src="products.js?v=4"></script>
+<script src="products.js?v=5"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
@@ -1443,6 +1443,7 @@ const FALLBACK_PRODUCTS = [
     price: 250,
     image: "AEA118ED-F205-49AA-A050-8343F7330186.png",
     images: ["AEA118ED-F205-49AA-A050-8343F7330186.png"],
+    colorImages: ["AEA118ED-F205-49AA-A050-8343F7330186.png"],
     colors: MASILYA_COLORS_BY_LANG.fr,
     sizes: FALLBACK_SIZES
   },
@@ -1809,6 +1810,53 @@ function getProductColors(product, lang = currentLang) {
   return Array.isArray(product.colors) ? product.colors : FALLBACK_COLORS;
 }
 
+function getColorImageSrc(product, colorName) {
+  if (!product) return "";
+  const colors = getProductColors(product, currentLang);
+  const idx = colors.indexOf(colorName);
+
+  if (Array.isArray(product.colorImages) && idx >= 0 && product.colorImages[idx]) {
+    return product.colorImages[idx];
+  }
+  if (product.colorImages && typeof product.colorImages === "object" && !Array.isArray(product.colorImages)) {
+    if (product.colorImages[colorName]) return product.colorImages[colorName];
+    const frColors = MASILYA_COLORS_BY_LANG.fr || [];
+    const arColors = MASILYA_COLORS_BY_LANG.ar || [];
+    const enColors = MASILYA_COLORS_BY_LANG.en || [];
+    if (idx >= 0) {
+      if (frColors[idx] && product.colorImages[frColors[idx]]) return product.colorImages[frColors[idx]];
+      if (arColors[idx] && product.colorImages[arColors[idx]]) return product.colorImages[arColors[idx]];
+      if (enColors[idx] && product.colorImages[enColors[idx]]) return product.colorImages[enColors[idx]];
+    }
+  }
+  if (Array.isArray(product.images) && idx >= 0 && product.images[idx]) {
+    return product.images[idx];
+  }
+  return "";
+}
+
+function syncGalleryForSelectedColor(animate = true) {
+  if (!selectedProduct) return;
+  const baseImages = (selectedProduct.images && selectedProduct.images.length)
+    ? [...selectedProduct.images]
+    : (selectedProduct.image ? [selectedProduct.image] : []);
+
+  const colorImg = getColorImageSrc(selectedProduct, selectedColor);
+
+  if (colorImg) {
+    const merged = [colorImg, ...baseImages.filter(img => img && img !== colorImg)];
+    galleryImages = merged;
+    galleryIndex = 0;
+  } else {
+    galleryImages = baseImages;
+    if (galleryIndex >= galleryImages.length) {
+      galleryIndex = 0;
+    }
+  }
+
+  renderGallery(animate);
+}
+
 function renderColorChips() {
   if (!selectedProduct) return;
   const colors = getProductColors(selectedProduct, currentLang);
@@ -2109,6 +2157,7 @@ function setLanguage(lang) {
   updateCart();
   updatePickerPricing();
   renderColorChips();
+  syncGalleryForSelectedColor(false);
 }
 
 function getUnitPrice(basePrice, qty) {
@@ -2175,17 +2224,12 @@ function choose(id) {
   selectedSize = selectedProduct.sizes[0] || "";
   selectedQty = 1;
 
-  galleryImages = (selectedProduct.images && selectedProduct.images.length)
-    ? selectedProduct.images
-    : (selectedProduct.image ? [selectedProduct.image] : []);
-  galleryIndex = 0;
-
   document.getElementById("pickerTitle").textContent = selectedProduct.name;
   document.getElementById("pickerQty").textContent = selectedQty;
   updatePickerPricing();
 
-  renderGallery(false);
   renderColorChips();
+  syncGalleryForSelectedColor(false);
 
   document.getElementById("sizeChips").innerHTML = selectedProduct.sizes.map((s, idx) =>
     `<button type="button" class="chip ${s === selectedSize ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectSize('${s}', this)">${s}</button>`
@@ -2209,7 +2253,7 @@ function renderGallery(animatePhoto = true) {
 
   wrap.style.display = "flex";
   mainImg.src = galleryImages[galleryIndex];
-  mainImg.alt = selectedProduct.name;
+  mainImg.alt = `${selectedProduct.name} - ${selectedColor}`;
 
   if (animatePhoto) {
     mainImg.classList.remove("photo-swap");
@@ -2242,6 +2286,7 @@ function selectColor(color, btn) {
   selectedColor = color;
   document.querySelectorAll("#colorChips .chip").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
+  syncGalleryForSelectedColor(true);
 }
 
 function selectSize(size, btn) {
