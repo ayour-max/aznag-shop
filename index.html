@@ -30,7 +30,7 @@ body.rtl {
   font-family: Tahoma, Arial, sans-serif;
 }
 button { cursor: pointer; border: 0; font: inherit; }
-button, a, .thumb, .gallery-wrap, .picker-box, .modal, .drawer {
+button, a, .thumb, .gallery-wrap, .picker-box, .modal, .drawer, .color-tile {
   touch-action: manipulation;
 }
 
@@ -678,16 +678,27 @@ body.rtl footer b { letter-spacing: 0; }
 }
 .modal h2 { color: var(--cyan); margin-bottom: 18px; }
 .close {
-  float: right;
-  background: #20292A;
-  color: white;
+  background: #1a2426;
+  color: #c9d8da;
+  border: 1px solid #2b3f42;
   border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+.modal .close {
+  float: right;
   width: 32px;
   height: 32px;
-  transition: transform .2s ease, background .2s ease, color .2s ease;
+  font-size: 15px;
 }
-.close:hover { background: #2c3a3c; color: var(--cyan); transform: rotate(90deg); }
-body.rtl .close { float: left; }
+body.rtl .modal .close { float: left; }
+.close:hover { background: #263638; color: var(--cyan); border-color: var(--cyan); transform: rotate(90deg); }
 label { display: block; margin: 13px 0 6px; font-size: 14px; color: #D4E0E1; }
 input, select, textarea {
   width: 100%;
@@ -705,14 +716,16 @@ input::placeholder, textarea::placeholder { color: #829194; }
   width: 100%;
   background: var(--cyan);
   color: #001114;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 18px;
+  padding: 13px 16px;
+  border-radius: 11px;
   font-weight: 900;
+  font-size: 15px;
   transition: transform .18s ease, background .2s ease, box-shadow .2s ease;
 }
 .primary:hover { background: white; box-shadow: 0 0 18px #12DCEB40; }
 .primary:active { transform: scale(.98); }
+#checkout .primary { margin-top: 18px; padding: 15px; }
+
 .cartline {
   display: flex;
   justify-content: space-between;
@@ -742,8 +755,8 @@ input::placeholder, textarea::placeholder { color: #829194; }
 body.rtl .total { text-align: left; }
 .empty { text-align: center; color: var(--muted); padding: 20px; }
 
-/* PROFESSIONAL OPTION & GALLERY MODAL WITH ANIMATION */
-.picker-overlay, .size-overlay {
+/* REFINED COMPACT OPTION & GALLERY MODAL */
+.picker-overlay, .size-overlay, .zoom-overlay {
   display: flex;
   position: fixed;
   inset: 0;
@@ -752,229 +765,420 @@ body.rtl .total { text-align: left; }
   z-index: 35;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 10px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .28s ease, background .28s ease, backdrop-filter .28s ease, visibility .28s ease;
+  transition: opacity .26s ease, background .26s ease, backdrop-filter .26s ease, visibility .26s ease;
 }
-.size-overlay {
-  z-index: 45;
-}
-.picker-overlay.show, .size-overlay.show {
-  display: flex;
+.size-overlay { z-index: 45; }
+.zoom-overlay { z-index: 60; }
+
+.picker-overlay.show, .size-overlay.show, .zoom-overlay.show {
   opacity: 1;
   visibility: visible;
-  background: #000000cc;
+  background: #000000d6;
   backdrop-filter: blur(4px);
 }
-.picker-box, .size-box {
+
+.picker-box {
+  background: #0e1213;
+  color: #FFFFFF;
+  border: 1px solid #23474c;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 44px #000000c4;
+  opacity: 0;
+  transform: translateY(20px) scale(.96);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
+}
+.picker-overlay.show .picker-box {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.size-box {
   background: #101010;
   color: #FFFFFF;
   border: 1px solid #245057;
   width: 100%;
   max-width: 440px;
-  max-height: 92vh;
+  max-height: 90vh;
   overflow-y: auto;
   border-radius: 18px;
   padding: 18px;
   box-shadow: 0 16px 42px #000000b8;
   opacity: 0;
-  transform: translateY(26px) scale(.94);
-  transition: transform .34s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
+  transform: translateY(22px) scale(.95);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
 }
-.picker-overlay.show .picker-box, .size-overlay.show .size-box {
+.size-overlay.show .size-box {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
-.picker-head {
+
+.picker-top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #090d0e;
+  border-bottom: 1px solid #1b3135;
+  flex-shrink: 0;
 }
-.picker-head h3 { color: var(--cyan); font-size: 18px; }
+.picker-title-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.picker-title-price h3 {
+  color: var(--white);
+  font-size: 15.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.picker-top-price {
+  color: var(--cyan);
+  font-size: 17px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.picker-scroll-body {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  flex: 1;
+}
+.picker-scroll-body::-webkit-scrollbar { width: 4px; }
+.picker-scroll-body::-webkit-scrollbar-thumb { background: #1f3c41; border-radius: 8px; }
+
 .gallery-wrap {
   position: relative;
   width: 100%;
-  height: 230px;
-  background: #080B0C;
-  border: 1px solid #26383A;
-  border-radius: 12px;
+  height: 250px;
+  background: #070a0b;
+  border: 1px solid #22393d;
+  border-radius: 13px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
+  cursor: zoom-in;
 }
 .gallery-wrap img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #080B0C;
-  transition: transform .28s ease, opacity .25s ease;
+  background: #070a0b;
+  transition: transform .25s ease, opacity .22s ease;
 }
+.gallery-wrap:hover img { transform: scale(1.02); }
 .gallery-wrap img.photo-swap {
-  animation: photoFade .28s cubic-bezier(.22, 1, .36, 1);
+  animation: photoFade .25s cubic-bezier(.22, 1, .36, 1);
 }
+.zoom-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(5, 10, 11, 0.82);
+  color: var(--cyan);
+  border: 1px solid rgba(18, 220, 235, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+body.rtl .zoom-hint { right: auto; left: 8px; }
+
 @keyframes photoFade {
-  0% { opacity: .25; transform: scale(.96); }
+  0% { opacity: .35; transform: scale(.97); }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes popIn {
-  0% { opacity: 0; transform: translateY(8px) scale(.97); }
+  0% { opacity: 0; transform: translateY(6px) scale(.98); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
+
 .gal-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: #000000bb;
+  background: rgba(0, 0, 0, 0.72);
   color: #FFFFFF;
   border: 1px solid #2c474b;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   font-weight: 900;
+  font-size: 16px;
+  z-index: 2;
   transition: transform .2s ease, background .2s ease, border-color .2s ease;
 }
 .gal-nav:hover {
   background: var(--cyan);
   color: #001114;
   border-color: var(--cyan);
-  transform: translateY(-50%) scale(1.08);
+  transform: translateY(-50%) scale(1.06);
 }
 .gal-prev { left: 8px; }
 .gal-next { right: 8px; }
+
 .thumbs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
-  margin-bottom: 12px;
-  padding-bottom: 4px;
+  margin-top: 8px;
+  padding-bottom: 2px;
 }
 .thumb {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   object-fit: contain;
-  background: #080B0C;
+  background: #070a0b;
   border: 2px solid transparent;
   opacity: 0.65;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform .2s ease, opacity .2s ease, border-color .2s ease;
+  transition: transform .18s ease, opacity .18s ease, border-color .18s ease;
 }
-.thumb:hover { transform: translateY(-2px); opacity: .92; }
+.thumb:hover { transform: translateY(-1px); opacity: .95; }
 .thumb.active {
   border-color: var(--cyan);
   opacity: 1;
-  transform: scale(1.05);
 }
+
+/* OFFERS BOX UNDER PRICE */
+.offers-strip {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.offer-pill {
+  background: #09181a;
+  border: 1px solid #1c4247;
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--cyan);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* SECTION LABELS INSIDE MODAL */
 .picker-label-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin: 12px 0 7px;
 }
 .picker-label {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--muted);
   margin: 12px 0 7px;
-  font-weight: 700;
-}
-.picker-label-row .picker-label {
-  margin: 0;
-}
-.inline-guide-btn {
-  background: #12292d;
-  color: var(--cyan);
-  border: 1px solid #255056;
-  padding: 5px 10px;
-  border-radius: 14px;
-  font-size: 12px;
   font-weight: 800;
-  transition: .2s ease;
+}
+.picker-label-row .picker-label { margin: 0; }
+
+.inline-guide-btn {
+  background: #101d1f;
+  color: var(--cyan);
+  border: 1px solid #23474c;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .18s ease;
 }
 .inline-guide-btn:hover {
   background: var(--cyan);
   color: #001114;
 }
-.chips {
+
+/* 3-COLUMN COLOR GRID WITH SWATCHES */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.color-tile {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 5px;
+  border-radius: 11px;
+  background: #111819;
+  color: #e6f0f1;
+  border: 1px solid #24383b;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
-.chip {
-  padding: 9px 14px;
-  border-radius: 20px;
-  background: #162022;
-  color: #FFFFFF;
-  border: 1px solid #2c474b;
-  font-size: 13px;
-  transition: transform .2s cubic-bezier(.22, 1, .36, 1), background .2s ease, border-color .2s ease, box-shadow .2s ease;
-  animation: popIn .25s ease backwards;
+.color-tile:hover {
+  border-color: #3c6b72;
+  background: #152022;
+  transform: translateY(-1px);
 }
-.chip:hover {
-  transform: translateY(-2px);
+.color-tile.active {
+  background: #0c2327;
   border-color: var(--cyan);
-  background: #1b2a2d;
+  box-shadow: 0 0 0 1px var(--cyan), 0 4px 12px rgba(18, 220, 235, 0.22);
+  color: var(--white);
 }
-.chip:active {
-  transform: scale(.94);
+.swatch-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.chip.active {
+.color-tile.active .swatch-circle {
+  border-color: var(--cyan);
+  transform: scale(1.06);
+}
+.color-name {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* EQUAL SIZE BUTTONS ROW */
+.size-row-equal {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.size-btn-equal {
+  padding: 9px 4px;
+  border-radius: 9px;
+  background: #0d1112;
+  color: #cfdadb;
+  border: 1px solid #2b3a3c;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .15s ease;
+}
+.size-btn-equal:hover {
+  border-color: #4d7378;
+  color: var(--white);
+}
+.size-btn-equal.active {
   background: var(--cyan);
   color: #001114;
   border-color: var(--cyan);
-  font-weight: 800;
-  transform: scale(1.04);
-  box-shadow: 0 0 14px #12DCEB45;
+  font-weight: 900;
 }
+
+/* QUANTITY & LIVE SUBTOTAL */
 .qty-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
 }
 .qty-box {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: #080B0C;
-  border: 1px solid #34494C;
+  gap: 10px;
+  background: #080c0d;
+  border: 1px solid #2c4347;
   border-radius: 10px;
-  padding: 6px 12px;
+  padding: 4px 10px;
 }
 .qty-box button {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 7px;
-  background: #1d2b2d;
+  background: #172325;
   color: #FFFFFF;
   font-weight: 900;
-  transition: transform .16s ease, background .2s ease, color .2s ease;
+  transition: transform .15s ease, background .18s ease, color .18s ease;
 }
 .qty-box button:hover { background: var(--cyan); color: #001114; }
-.qty-box button:active { transform: scale(.88); }
+.qty-box button:active { transform: scale(.9); }
 .qty-box b {
-  min-width: 20px;
+  min-width: 18px;
   text-align: center;
   color: var(--cyan);
-  transition: transform .18s ease;
+  font-size: 14px;
+  transition: transform .16s ease;
 }
-.qty-box b.bump { transform: scale(1.25); }
-.promo-note {
-  font-size: 12px;
+.qty-box b.bump { transform: scale(1.22); }
+.picker-subtotal-box {
+  font-weight: 900;
+  color: var(--white);
+  font-size: 15px;
+}
+.picker-subtotal-box span {
   color: var(--cyan);
-  background: #0b2225;
-  border: 1px solid #1d4a50;
-  padding: 7px 10px;
-  border-radius: 8px;
-  margin-top: 8px;
-  transition: background .25s ease, border-color .25s ease;
 }
+
+/* STICKY BOTTOM ACTION BAR IN PICKER */
+.picker-sticky-footer {
+  padding: 10px 14px 12px;
+  background: #090d0e;
+  border-top: 1px solid #1d363a;
+  flex-shrink: 0;
+}
+
+/* FULLSCREEN ZOOM LIGHTBOX */
+.zoom-box {
+  position: relative;
+  max-width: 96vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zoom-box img {
+  max-width: 94vw;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid #2a5359;
+  background: #050708;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+.zoom-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #142224;
+  color: var(--cyan);
+  border: 1px solid #2e5960;
+  font-size: 16px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body.rtl .zoom-close { right: auto; left: 16px; }
 
 /* SIZE GUIDE TABLE */
 .size-sub {
@@ -1007,12 +1211,8 @@ body.rtl .total { text-align: left; }
   color: var(--white);
   border-bottom: 1px solid #1b2f32;
 }
-.size-table tr:last-child td {
-  border-bottom: 0;
-}
-.size-table tr:nth-child(even) {
-  background: #0d1415;
-}
+.size-table tr:last-child td { border-bottom: 0; }
+.size-table tr:nth-child(even) { background: #0d1415; }
 .size-badge {
   display: inline-block;
   min-width: 44px;
@@ -1055,9 +1255,11 @@ body.rtl .total { text-align: left; }
   .photo { height: 250px; }
   .overlay { align-items: center; }
   .modal { border-radius: 20px; }
+  .gallery-wrap { height: 270px; }
 }
 @media (max-width: 380px) {
   .cartbtn { padding: 9px 12px; font-size: 13px; }
+  .size-btn-equal { font-size: 11.5px; padding: 8px 2px; }
 }
 
 </style>
@@ -1261,43 +1463,62 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
+<!-- COMPACT PRODUCT PICKER MODAL WITH STICKY FOOTER -->
 <div class="picker-overlay" id="pickerOverlay" onclick="handlePickerBackdropClick(event)">
   <div class="picker-box">
-    <div class="picker-head">
-      <h3 id="pickerTitle">Choisir les options</h3>
-      <button type="button" class="close" onclick="closePicker()">✕</button>
-    </div>
-
-    <div class="gallery-wrap" id="galleryWrap">
-      <button type="button" class="gal-nav gal-prev" id="galPrev" onclick="stepPhoto(-1)">‹</button>
-      <img id="pickerMainImg" src="" alt="">
-      <button type="button" class="gal-nav gal-next" id="galNext" onclick="stepPhoto(1)">›</button>
-    </div>
-    <div class="thumbs" id="pickerThumbs"></div>
-
-    <div id="pickerPrice" class="price" style="margin-bottom:4px;"></div>
-    <div id="pickerPromoNote" class="promo-note"></div>
-
-    <span class="picker-label" id="lblColor">Couleur</span>
-    <div class="chips" id="colorChips"></div>
-
-    <div class="picker-label-row">
-      <span class="picker-label" id="lblSize">Taille</span>
-      <button type="button" class="inline-guide-btn" id="inlineGuideBtn" onclick="openSizeGuide(false)">📏 Guide des tailles</button>
-    </div>
-    <div class="chips" id="sizeChips"></div>
-
-    <span class="picker-label" id="lblQty">Quantité</span>
-    <div class="qty-row">
-      <div class="qty-box">
-        <button type="button" onclick="changeQty(-1)">−</button>
-        <b id="pickerQty">1</b>
-        <button type="button" onclick="changeQty(1)">+</button>
+    <div class="picker-top-bar">
+      <div class="picker-title-price">
+        <h3 id="pickerTitle">ENSEMBLE MASILYA</h3>
+        <div id="pickerPrice" class="picker-top-price">250 DH</div>
       </div>
-      <div id="pickerSubtotal" style="font-weight:800;color:var(--white);font-size:15px;"></div>
+      <button type="button" class="close" aria-label="Fermer" onclick="closePicker()">✕</button>
     </div>
 
-    <button type="button" class="primary" id="addToCartBtn" onclick="confirmPicker()">Ajouter au panier</button>
+    <div class="picker-scroll-body">
+      <div class="gallery-wrap" id="galleryWrap" onclick="openZoomModal(event)">
+        <button type="button" class="gal-nav gal-prev" id="galPrev" onclick="event.stopPropagation(); stepPhoto(-1)">‹</button>
+        <img id="pickerMainImg" src="" alt="">
+        <button type="button" class="gal-nav gal-next" id="galNext" onclick="event.stopPropagation(); stepPhoto(1)">›</button>
+        <span class="zoom-hint" id="zoomHintText">🔍 Plein écran</span>
+      </div>
+      <div class="thumbs" id="pickerThumbs"></div>
+
+      <div class="offers-strip">
+        <div class="offer-pill" id="offerTier2">2 pièces : -25 DH / pièce</div>
+        <div class="offer-pill" id="offerTier10">10 pièces : 120 DH / pièce</div>
+      </div>
+
+      <span class="picker-label" id="lblColor">Couleur</span>
+      <div class="color-grid" id="colorChips"></div>
+
+      <div class="picker-label-row">
+        <span class="picker-label" id="lblSize">Taille</span>
+        <button type="button" class="inline-guide-btn" id="inlineGuideBtn" onclick="openSizeGuide(false)">📏 Guide des tailles</button>
+      </div>
+      <div class="size-row-equal" id="sizeChips"></div>
+
+      <span class="picker-label" id="lblQty">Quantité</span>
+      <div class="qty-row">
+        <div class="qty-box">
+          <button type="button" onclick="changeQty(-1)">−</button>
+          <b id="pickerQty">1</b>
+          <button type="button" onclick="changeQty(1)">+</button>
+        </div>
+        <div id="pickerSubtotal" class="picker-subtotal-box"></div>
+      </div>
+    </div>
+
+    <div class="picker-sticky-footer">
+      <button type="button" class="primary" id="addToCartBtn" onclick="confirmPicker()">Ajouter au panier</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULLSCREEN ZOOM LIGHTBOX -->
+<div class="zoom-overlay" id="zoomOverlay" onclick="closeZoomModal()">
+  <button type="button" class="zoom-close" aria-label="Fermer" onclick="closeZoomModal()">✕</button>
+  <div class="zoom-box" onclick="event.stopPropagation()">
+    <img id="zoomImg" src="" alt="">
   </div>
 </div>
 
@@ -1364,7 +1585,7 @@ body.rtl .total { text-align: left; }
   </div>
 </div>
 
-<script src="products.js?v=5"></script>
+<script src="products.js?v=6"></script>
 <script>
 const WHATSAPP = "212642149046";
 const MULTI_DISCOUNT = 25;
@@ -1418,6 +1639,54 @@ const MASILYA_COLORS_BY_LANG = {
     "أبيض أسود"
   ]
 };
+
+const COLOR_SWATCH_MAP = {
+  "olive beige": "linear-gradient(135deg, #556b2f 50%, #e5d6b8 50%)",
+  "زيتي بيج": "linear-gradient(135deg, #556b2f 50%, #e5d6b8 50%)",
+  "sable marron": "linear-gradient(135deg, #d8c39e 50%, #6b3e26 50%)",
+  "sand brown": "linear-gradient(135deg, #d8c39e 50%, #6b3e26 50%)",
+  "رملي مارو": "linear-gradient(135deg, #d8c39e 50%, #6b3e26 50%)",
+  "sable olive": "linear-gradient(135deg, #d8c39e 50%, #556b2f 50%)",
+  "sand olive": "linear-gradient(135deg, #d8c39e 50%, #556b2f 50%)",
+  "رملي زيتي": "linear-gradient(135deg, #d8c39e 50%, #556b2f 50%)",
+  "sable bordeaux": "linear-gradient(135deg, #d8c39e 50%, #6e1b2a 50%)",
+  "sand burgundy": "linear-gradient(135deg, #d8c39e 50%, #6e1b2a 50%)",
+  "رملي كرونة": "linear-gradient(135deg, #d8c39e 50%, #6e1b2a 50%)",
+  "sable bleu marine": "linear-gradient(135deg, #d8c39e 50%, #14284b 50%)",
+  "sand navy": "linear-gradient(135deg, #d8c39e 50%, #14284b 50%)",
+  "رملي بلومارين": "linear-gradient(135deg, #d8c39e 50%, #14284b 50%)",
+  "bordeaux gris": "linear-gradient(135deg, #6e1b2a 50%, #7d858a 50%)",
+  "burgundy grey": "linear-gradient(135deg, #6e1b2a 50%, #7d858a 50%)",
+  "كرونة رمادي": "linear-gradient(135deg, #6e1b2a 50%, #7d858a 50%)",
+  "bordeaux noir": "linear-gradient(135deg, #6e1b2a 50%, #181a1b 50%)",
+  "burgundy black": "linear-gradient(135deg, #6e1b2a 50%, #181a1b 50%)",
+  "كرونة أسود": "linear-gradient(135deg, #6e1b2a 50%, #181a1b 50%)",
+  "noir gris": "linear-gradient(135deg, #181a1b 50%, #7d858a 50%)",
+  "black grey": "linear-gradient(135deg, #181a1b 50%, #7d858a 50%)",
+  "أسود رمادي": "linear-gradient(135deg, #181a1b 50%, #7d858a 50%)",
+  "noir bordeaux": "linear-gradient(135deg, #181a1b 50%, #6e1b2a 50%)",
+  "black burgundy": "linear-gradient(135deg, #181a1b 50%, #6e1b2a 50%)",
+  "أسود كرونة": "linear-gradient(135deg, #181a1b 50%, #6e1b2a 50%)",
+  "blanc gris": "linear-gradient(135deg, #f5f7f8 50%, #7d858a 50%)",
+  "white grey": "linear-gradient(135deg, #f5f7f8 50%, #7d858a 50%)",
+  "أبيض رمادي": "linear-gradient(135deg, #f5f7f8 50%, #7d858a 50%)",
+  "blanc bleu marine": "linear-gradient(135deg, #f5f7f8 50%, #14284b 50%)",
+  "white navy": "linear-gradient(135deg, #f5f7f8 50%, #14284b 50%)",
+  "أبيض بلومارين": "linear-gradient(135deg, #f5f7f8 50%, #14284b 50%)",
+  "blanc noir": "linear-gradient(135deg, #f5f7f8 50%, #181a1b 50%)",
+  "white black": "linear-gradient(135deg, #f5f7f8 50%, #181a1b 50%)",
+  "أبيض أسود": "linear-gradient(135deg, #f5f7f8 50%, #181a1b 50%)",
+  "noir": "#181a1b",
+  "beige": "#e5d6b8",
+  "marron": "#6b3e26",
+  "bordeaux": "#6e1b2a",
+  "bleu marine": "#14284b"
+};
+
+function getColorSwatchStyle(colorName) {
+  const key = String(colorName || "").trim().toLowerCase();
+  return COLOR_SWATCH_MAP[key] || "#29464b";
+}
 
 const FALLBACK_PRODUCTS = [
   {
@@ -1604,10 +1873,13 @@ const UI_TEXT = {
     whatsappBtn: "Commander sur WhatsApp",
     lblColor: "Couleur",
     lblSize: "Taille",
-    inlineGuideBtn: "📏 Guide des tailles",
+    inlineGuideBtn: "Guide des tailles",
     lblQty: "Quantité",
     addToCart: "Ajouter au panier",
-    subtotalPrefix: "Sous-total : ",
+    subtotalPrefix: "Total : ",
+    zoomHint: "🔍 Plein écran",
+    offerTier2: (d) => `2 pièces : -${d} DH / pièce`,
+    offerTier10: (w) => `10 pièces : ${w} DH / pièce`,
     sizeModalTitle: "📏 Guide des tailles",
     sizeModalSub: "Choisissez votre taille recommandée selon votre hauteur et votre poids :",
     thSize: "Taille",
@@ -1621,10 +1893,7 @@ const UI_TEXT = {
     sendComplaintBtn: "Envoyer sur WhatsApp",
     normalTag: "Prix normal",
     wholesaleTag: "Prix gros (10+)",
-    discountTag: (d) => `-${d} DH/pièce`,
-    tierWholesale: (w) => `Prix gros (10+ pièces) : ${w} DH / pièce`,
-    tierDiscount: (d, u) => `Remise -${d} DH / pièce (2 à 9 pièces) : ${u} DH / pièce`,
-    tierBase: (d, w) => `À partir de 2 pièces : -${d} DH/pièce • Dès 10 pièces : ${w} DH/pièce`
+    discountTag: (d) => `-${d} DH/pièce`
   },
   en: {
     cartLabel: "Cart",
@@ -1680,10 +1949,13 @@ const UI_TEXT = {
     whatsappBtn: "Order on WhatsApp",
     lblColor: "Color",
     lblSize: "Size",
-    inlineGuideBtn: "📏 Size guide",
+    inlineGuideBtn: "Size guide",
     lblQty: "Quantity",
     addToCart: "Add to cart",
-    subtotalPrefix: "Subtotal: ",
+    subtotalPrefix: "Total: ",
+    zoomHint: "🔍 Fullscreen",
+    offerTier2: (d) => `2 items: -${d} DH / item`,
+    offerTier10: (w) => `10 items: ${w} DH / item`,
     sizeModalTitle: "📏 Size guide",
     sizeModalSub: "Choose your recommended size based on your height and weight:",
     thSize: "Size",
@@ -1697,10 +1969,7 @@ const UI_TEXT = {
     sendComplaintBtn: "Send via WhatsApp",
     normalTag: "Regular price",
     wholesaleTag: "Wholesale (10+)",
-    discountTag: (d) => `-${d} DH/item`,
-    tierWholesale: (w) => `Wholesale (10+ items): ${w} DH / item`,
-    tierDiscount: (d, u) => `Discount -${d} DH / item (2 to 9 items): ${u} DH / item`,
-    tierBase: (d, w) => `From 2 items: -${d} DH/item • From 10 items: ${w} DH/item`
+    discountTag: (d) => `-${d} DH/item`
   },
   ar: {
     cartLabel: "السلة",
@@ -1756,10 +2025,13 @@ const UI_TEXT = {
     whatsappBtn: "إتمام الطلب عبر واتساب",
     lblColor: "اللون",
     lblSize: "المقاس",
-    inlineGuideBtn: "📏 دليل المقاسات",
+    inlineGuideBtn: "دليل المقاسات",
     lblQty: "الكمية",
     addToCart: "أضف إلى السلة",
-    subtotalPrefix: "المجموع الجزئي : ",
+    subtotalPrefix: "المجموع : ",
+    zoomHint: "🔍 ملء الشاشة",
+    offerTier2: (d) => `قطعتان : -${d} درهم / للقطعة`,
+    offerTier10: (w) => `10 قطع : ${w} درهم / للقطعة`,
     sizeModalTitle: "📏 مقاسات مقترحة",
     sizeModalSub: "اختاري المقاس المناسب لك حسب الطول الكلي والوزن :",
     thSize: "المقاس المقترح",
@@ -1773,10 +2045,7 @@ const UI_TEXT = {
     sendComplaintBtn: "إرسال الشكاية عبر واتساب",
     normalTag: "الثمن العادي",
     wholesaleTag: "ثمن الجملة (+10)",
-    discountTag: (d) => `-${d} درهم/للقطعة`,
-    tierWholesale: (w) => `ثمن الجملة (10 قطع فأكثر) : ${w} درهم / للقطعة`,
-    tierDiscount: (d, u) => `تخفيض -${d} درهم / للقطعة (من 2 إلى 9 قطع) : ${u} درهم / للقطعة`,
-    tierBase: (d, w) => `ابتداءً من قطعتين : -${d} درهم/للقطعة • من 10 قطع : ${w} درهم/للقطعة`
+    discountTag: (d) => `-${d} درهم/للقطعة`
   }
 };
 
@@ -1844,8 +2113,7 @@ function syncGalleryForSelectedColor(animate = true) {
   const colorImg = getColorImageSrc(selectedProduct, selectedColor);
 
   if (colorImg) {
-    const merged = [colorImg, ...baseImages.filter(img => img && img !== colorImg)];
-    galleryImages = merged;
+    galleryImages = [colorImg, ...baseImages.filter(img => img && img !== colorImg)];
     galleryIndex = 0;
   } else {
     galleryImages = baseImages;
@@ -1863,9 +2131,44 @@ function renderColorChips() {
   if (!colors.includes(selectedColor)) {
     selectedColor = colors[0] || "";
   }
-  document.getElementById("colorChips").innerHTML = colors.map((c, idx) =>
-    `<button type="button" class="chip ${c === selectedColor ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectColor('${c.replace(/'/g, "\\'")}', this)">${c}</button>`
-  ).join("");
+  document.getElementById("colorChips").innerHTML = colors.map(c => {
+    const activeClass = c === selectedColor ? "active" : "";
+    const swatchBg = getColorSwatchStyle(c);
+    const safeColor = c.replace(/'/g, "\\'");
+    return `
+      <button type="button" class="color-tile ${activeClass}" onclick="selectColor('${safeColor}', this)">
+        <span class="swatch-circle" style="background:${swatchBg}"></span>
+        <span class="color-name">${c}</span>
+      </button>
+    `;
+  }).join("");
+}
+
+function renderSizeChips() {
+  if (!selectedProduct) return;
+  const sizes = Array.isArray(selectedProduct.sizes) && selectedProduct.sizes.length
+    ? selectedProduct.sizes
+    : FALLBACK_SIZES;
+  if (!sizes.includes(selectedSize)) {
+    selectedSize = sizes[0] || "";
+  }
+  document.getElementById("sizeChips").innerHTML = sizes.map(s => {
+    const activeClass = s === selectedSize ? "active" : "";
+    const safeSize = s.replace(/'/g, "\\'");
+    return `<button type="button" class="size-btn-equal ${activeClass}" onclick="selectSize('${safeSize}', this)">${s}</button>`;
+  }).join("");
+}
+
+function openZoomModal(e) {
+  if (e && e.target && e.target.closest(".gal-nav")) return;
+  const src = galleryImages[galleryIndex] || (selectedProduct && selectedProduct.image);
+  if (!src) return;
+  document.getElementById("zoomImg").src = src;
+  document.getElementById("zoomOverlay").classList.add("show");
+}
+
+function closeZoomModal() {
+  document.getElementById("zoomOverlay").classList.remove("show");
 }
 
 function syncViewportCards() {
@@ -2144,6 +2447,9 @@ function setLanguage(lang) {
   document.getElementById("inlineGuideBtn").textContent = tr.inlineGuideBtn;
   document.getElementById("lblQty").textContent = tr.lblQty;
   document.getElementById("addToCartBtn").textContent = tr.addToCart;
+  document.getElementById("zoomHintText").textContent = tr.zoomHint;
+  document.getElementById("offerTier2").textContent = tr.offerTier2(MULTI_DISCOUNT);
+  document.getElementById("offerTier10").textContent = tr.offerTier10(WHOLESALE_PRICE);
 
   document.getElementById("sizeModalTitle").textContent = tr.sizeModalTitle;
   document.getElementById("sizeModalSub").textContent = tr.sizeModalSub;
@@ -2168,17 +2474,6 @@ function getUnitPrice(basePrice, qty) {
     return Math.max(0, basePrice - MULTI_DISCOUNT);
   }
   return basePrice;
-}
-
-function getTierLabel(basePrice, qty) {
-  const tr = t();
-  if (qty >= WHOLESALE_MIN_QTY) {
-    return tr.tierWholesale(WHOLESALE_PRICE);
-  }
-  if (qty >= 2) {
-    return tr.tierDiscount(MULTI_DISCOUNT, getUnitPrice(basePrice, qty));
-  }
-  return tr.tierBase(MULTI_DISCOUNT, WHOLESALE_PRICE);
 }
 
 function render() {
@@ -2212,8 +2507,9 @@ function updatePickerPricing() {
   const lineTotal = unitPrice * selectedQty;
 
   document.getElementById("pickerPrice").textContent = unitPrice + " DH";
-  document.getElementById("pickerPromoNote").textContent = getTierLabel(selectedProduct.price, selectedQty);
-  document.getElementById("pickerSubtotal").textContent = `${tr.subtotalPrefix}${lineTotal} DH`;
+  document.getElementById("offerTier2").textContent = tr.offerTier2(MULTI_DISCOUNT);
+  document.getElementById("offerTier10").textContent = tr.offerTier10(WHOLESALE_PRICE);
+  document.getElementById("pickerSubtotal").innerHTML = `${tr.subtotalPrefix}<span>${lineTotal} DH</span>`;
 }
 
 function choose(id) {
@@ -2221,7 +2517,7 @@ function choose(id) {
   if (!selectedProduct) return;
 
   selectedColor = getProductColors(selectedProduct, currentLang)[0] || "";
-  selectedSize = selectedProduct.sizes[0] || "";
+  selectedSize = (selectedProduct.sizes && selectedProduct.sizes[0]) || FALLBACK_SIZES[0];
   selectedQty = 1;
 
   document.getElementById("pickerTitle").textContent = selectedProduct.name;
@@ -2229,11 +2525,8 @@ function choose(id) {
   updatePickerPricing();
 
   renderColorChips();
+  renderSizeChips();
   syncGalleryForSelectedColor(false);
-
-  document.getElementById("sizeChips").innerHTML = selectedProduct.sizes.map((s, idx) =>
-    `<button type="button" class="chip ${s === selectedSize ? "active" : ""}" style="animation-delay:${idx * 0.04}s" onclick="selectSize('${s}', this)">${s}</button>`
-  ).join("");
 
   document.getElementById("pickerOverlay").classList.add("show");
 }
@@ -2284,14 +2577,14 @@ function setPhoto(idx) {
 
 function selectColor(color, btn) {
   selectedColor = color;
-  document.querySelectorAll("#colorChips .chip").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll("#colorChips .color-tile").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   syncGalleryForSelectedColor(true);
 }
 
 function selectSize(size, btn) {
   selectedSize = size;
-  document.querySelectorAll("#sizeChips .chip").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll("#sizeChips .size-btn-equal").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
 }
 
